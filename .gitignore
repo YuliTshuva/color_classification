@@ -12,3 +12,6 @@ aside/plots_old/
 *.log
 *.out
 *.synctex.gz
+
+# Cloned repositories of other papers (GLASS, S2N); our own GLASS runner is glass_toy.py
+external/

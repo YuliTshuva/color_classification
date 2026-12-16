@@ -1,0 +1,16 @@
+{
+ "aggregation": "{\"name\": \"CategoricalDistribution\", \"attributes\": {\"choices\": [\"gcn\", \"mean\", \"sum\"]}}",
+ "pooling": "{\"name\": \"CategoricalDistribution\", \"attributes\": {\"choices\": [\"gated_attn\", \"mean\", \"size\", \"sum\"]}}",
+ "hidden": "{\"name\": \"CategoricalDistribution\", \"attributes\": {\"choices\": [32, 64, 128, 256]}}",
+ "batch": "{\"name\": \"CategoricalDistribution\", \"attributes\": {\"choices\": [1.0, 2.0]}}",
+ "weight_decay": "{\"name\": \"CategoricalDistribution\", \"attributes\": {\"choices\": [0.0, 1e-05, 0.001]}}",
+ "norm": "{\"name\": \"CategoricalDistribution\", \"attributes\": {\"choices\": [\"batch\", \"layer\", \"none\"]}}",
+ "jk": "{\"name\": \"CategoricalDistribution\", \"attributes\": {\"choices\": [false, true]}}",
+ "head": "{\"name\": \"CategoricalDistribution\", \"attributes\": {\"choices\": [64]}}",
+ "lr": "{\"name\": \"FloatDistribution\", \"attributes\": {\"step\": null, \"low\": 0.00019635607031426216, \"high\": 0.004649020785663252, \"log\": true}}",
+ "dropout": "{\"name\": \"FloatDistribution\", \"attributes\": {\"step\": 0.1, \"low\": 0.0, \"high\": 0.6, \"log\": false}}",
+ "input_dropout": "{\"name\": \"FloatDistribution\", \"attributes\": {\"step\": 0.1, \"low\": 0.0, \"high\": 0.6, \"log\": false}}",
+ "layers": "{\"name\": \"IntDistribution\", \"attributes\": {\"log\": false, \"step\": 1, \"low\": 1, \"high\": 6}}",
+ "residual": "{\"name\": \"CategoricalDistribution\", \"attributes\": {\"choices\": [false, true]}}",
+ "recipe": "{\"name\": \"CategoricalDistribution\", \"attributes\": {\"choices\": [\"glass\", \"full\"]}}"
+}

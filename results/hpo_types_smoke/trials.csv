@@ -1,0 +1,8 @@
+dataset,trial,state,start,oom,score,type,pooling,hidden,layers,lr,dropout,input_dropout,batch,weight_decay,norm,jk,head,aggregation,residual,heads
+cut_ratio,0,COMPLETE,paper,,96.77,,,,,,,,,,,,,,,
+cut_ratio,1,COMPLETE,current,,95.16,,,,,,,,,,,,,,,
+cut_ratio,2,COMPLETE,gnn_types_ours,,91.94,ours,sum,16.0,1.0,0.00043022503006563407,0.2,0.0,1.0,0.0,graph,True,64.0,sum,True,
+cut_ratio,3,COMPLETE,gnn_types_gat,,69.35,gat,mean,16.0,4.0,0.0040698999633347,0.0,0.2,2.0,0.0001,graph,True,0.0,,,1.0
+cut_ratio,4,COMPLETE,gnn_types_gin,,90.32,gin,gated_attn,32.0,2.0,0.001485087398157501,0.1,0.0,1.0,0.0,graph,False,0.0,,False,
+cut_ratio,5,COMPLETE,gnn_types_sage,,46.77,sage,mean,64.0,4.0,0.0011423254155608373,0.30000000000000004,0.6,1.0,0.001,graph,True,0.0,,False,
+cut_ratio,6,WAITING,gnn_types_sgc,,,,,,,,,,,,,,,,,

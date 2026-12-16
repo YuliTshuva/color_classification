@@ -1,0 +1,6 @@
+dataset,trial,start,cv_mean,paper_cv_mean,adopt,paper_test,layers,residual,test_mean,test_std,seeds_from
+hpo_neuro,6,search_65,83.78,82.94,True,67.57,1,False,67.85,1.19,this run
+em_user,66,,82.36,76.73,True,87.55,2,True,87.55,4.46,this run
+ppi_bp,75,,62.36,60.09,True,60.63,1,False,62.08,2.97,this run
+coreness,59,,91.27,90.67,True,83.27,1,True,87.09,5.58,this run
+cut_ratio,46,,98.39,97.05,True,91.43,2,True,89.36,3.89,this run

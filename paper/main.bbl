@@ -1,0 +1,113 @@
+\begin{thebibliography}{17}
+\providecommand{\natexlab}[1]{#1}
+\providecommand{\url}[1]{\texttt{#1}}
+\expandafter\ifx\csname urlstyle\endcsname\relax
+  \providecommand{\doi}[1]{doi: #1}\else
+  \providecommand{\doi}{doi: \begingroup \urlstyle{rm}\Url}\fi
+
+\bibitem[Adhikari et~al.(2018)Adhikari, Zhang, Ramakrishnan, and
+  Prakash]{adhikari2018sub2vec}
+Adhikari, B., Zhang, Y., Ramakrishnan, N., and Prakash, B.~A.
+\newblock Sub2vec: Feature learning for subgraphs.
+\newblock In \emph{Pacific-Asia Conference on Knowledge Discovery and Data
+  Mining}, pp.\  170--182, 2018.
+
+\bibitem[Akiba et~al.(2019)Akiba, Sano, Yanase, Ohta, and
+  Koyama]{akiba2019optuna}
+Akiba, T., Sano, S., Yanase, T., Ohta, T., and Koyama, M.
+\newblock Optuna: A next-generation hyperparameter optimization framework.
+\newblock In \emph{Proceedings of the 25th ACM SIGKDD International Conference
+  on Knowledge Discovery and Data Mining}, 2019.
+
+\bibitem[Alsentzer et~al.(2020)Alsentzer, Finlayson, Li, and
+  Zitnik]{alsentzer2020subgnn}
+Alsentzer, E., Finlayson, S.~G., Li, M.~M., and Zitnik, M.
+\newblock Subgraph neural networks.
+\newblock In \emph{Advances in Neural Information Processing Systems},
+  volume~33, pp.\  8017--8029, 2020.
+
+\bibitem[Bevilacqua et~al.(2022)Bevilacqua, Frasca, Lim, Srinivasan, Cai,
+  Balamurugan, Bronstein, and Maron]{bevilacqua2022esan}
+Bevilacqua, B., Frasca, F., Lim, D., Srinivasan, B., Cai, C., Balamurugan, G.,
+  Bronstein, M.~M., and Maron, H.
+\newblock Equivariant subgraph aggregation networks.
+\newblock In \emph{International Conference on Learning Representations}, 2022.
+
+\bibitem[Cai et~al.(2021)Cai, Luo, Xu, He, Liu, and Wang]{cai2021graphnorm}
+Cai, T., Luo, S., Xu, K., He, D., Liu, T.-Y., and Wang, L.
+\newblock {GraphNorm}: A principled approach to accelerating graph neural
+  network training.
+\newblock In \emph{International Conference on Machine Learning}, 2021.
+
+\bibitem[Jacob et~al.(2023)Jacob, Louis, and Salehi-Abari]{jacob2023ssnp}
+Jacob, S.~A., Louis, P., and Salehi-Abari, A.
+\newblock Stochastic subgraph neighborhood pooling for subgraph classification.
+\newblock In \emph{Proceedings of the 32nd ACM International Conference on
+  Information and Knowledge Management}, pp.\  3963--3967, 2023.
+
+\bibitem[Kim \& Oh(2024)Kim and Oh]{kim2024s2n}
+Kim, D. and Oh, A.
+\newblock Translating subgraphs to nodes makes simple {GNN}s strong and
+  efficient for subgraph representation learning.
+\newblock In \emph{International Conference on Machine Learning}, 2024.
+
+\bibitem[Kipf \& Welling(2017)Kipf and Welling]{kipf2017gcn}
+Kipf, T.~N. and Welling, M.
+\newblock Semi-supervised classification with graph convolutional networks.
+\newblock In \emph{International Conference on Learning Representations}, 2017.
+
+\bibitem[Li et~al.(2020)Li, Wang, Wang, and Leskovec]{li2020distance}
+Li, P., Wang, Y., Wang, H., and Leskovec, J.
+\newblock Distance encoding: Design provably more powerful neural networks for
+  graph representation learning.
+\newblock In \emph{Advances in Neural Information Processing Systems}, 2020.
+
+\bibitem[Schlichtkrull et~al.(2018)Schlichtkrull, Kipf, Bloem, van~den Berg,
+  Titov, and Welling]{schlichtkrull2018rgcn}
+Schlichtkrull, M., Kipf, T.~N., Bloem, P., van~den Berg, R., Titov, I., and
+  Welling, M.
+\newblock Modeling relational data with graph convolutional networks.
+\newblock In \emph{European Semantic Web Conference}, 2018.
+
+\bibitem[Wang \& Zhang(2022)Wang and Zhang]{wang2022glass}
+Wang, X. and Zhang, M.
+\newblock {GLASS}: {GNN} with labeling tricks for subgraph representation
+  learning.
+\newblock In \emph{International Conference on Learning Representations}, 2022.
+
+\bibitem[Wu et~al.(2025)Wu, Huang, Zhao, Chen, and Wang]{wu2025gpen}
+Wu, N., Huang, Y., Zhao, Y., Chen, J., and Wang, W.
+\newblock {GPEN}: Global position encoding network for enhanced subgraph
+  representation learning.
+\newblock In \emph{International Conference on Machine Learning}, 2025.
+
+\bibitem[Ying et~al.(2018)Ying, You, Morris, Ren, Hamilton, and
+  Leskovec]{ying2018diffpool}
+Ying, R., You, J., Morris, C., Ren, X., Hamilton, W.~L., and Leskovec, J.
+\newblock Hierarchical graph representation learning with differentiable
+  pooling.
+\newblock In \emph{Advances in Neural Information Processing Systems}, 2018.
+
+\bibitem[You et~al.(2021)You, Gomes-Selman, Ying, and Leskovec]{you2021idgnn}
+You, J., Gomes-Selman, J.~M., Ying, R., and Leskovec, J.
+\newblock Identity-aware graph neural networks.
+\newblock In \emph{Proceedings of the AAAI Conference on Artificial
+  Intelligence}, 2021.
+
+\bibitem[Zhang \& Chen(2018)Zhang and Chen]{zhang2018seal}
+Zhang, M. and Chen, Y.
+\newblock Link prediction based on graph neural networks.
+\newblock In \emph{Advances in Neural Information Processing Systems}, 2018.
+
+\bibitem[Zhang \& Li(2021)Zhang and Li]{zhang2021ngnn}
+Zhang, M. and Li, P.
+\newblock Nested graph neural networks.
+\newblock In \emph{Advances in Neural Information Processing Systems}, 2021.
+
+\bibitem[Zhang et~al.(2021)Zhang, Li, Xia, Wang, and Jin]{zhang2021labeling}
+Zhang, M., Li, P., Xia, Y., Wang, K., and Jin, L.
+\newblock Labeling trick: A theory of using graph neural networks for
+  multi-node representation learning.
+\newblock In \emph{Advances in Neural Information Processing Systems}, 2021.
+
+\end{thebibliography}

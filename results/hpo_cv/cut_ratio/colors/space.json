@@ -1,0 +1,15 @@
+{
+ "aggregation": "{\"name\": \"CategoricalDistribution\", \"attributes\": {\"choices\": [\"sum\"]}}",
+ "pooling": "{\"name\": \"CategoricalDistribution\", \"attributes\": {\"choices\": [\"size\"]}}",
+ "hidden": "{\"name\": \"CategoricalDistribution\", \"attributes\": {\"choices\": [8]}}",
+ "batch": "{\"name\": \"CategoricalDistribution\", \"attributes\": {\"choices\": [0.5, 1.0, 2.0]}}",
+ "weight_decay": "{\"name\": \"CategoricalDistribution\", \"attributes\": {\"choices\": [0.0, 1e-05]}}",
+ "norm": "{\"name\": \"CategoricalDistribution\", \"attributes\": {\"choices\": [\"graph\"]}}",
+ "jk": "{\"name\": \"CategoricalDistribution\", \"attributes\": {\"choices\": [true]}}",
+ "head": "{\"name\": \"CategoricalDistribution\", \"attributes\": {\"choices\": [0]}}",
+ "lr": "{\"name\": \"FloatDistribution\", \"attributes\": {\"step\": null, \"low\": 0.0017158369545675054, \"high\": 0.01, \"log\": true}}",
+ "dropout": "{\"name\": \"FloatDistribution\", \"attributes\": {\"step\": 0.1, \"low\": 0.0, \"high\": 0.4, \"log\": false}}",
+ "input_dropout": "{\"name\": \"FloatDistribution\", \"attributes\": {\"step\": 0.1, \"low\": 0.0, \"high\": 0.6, \"log\": false}}",
+ "layers": "{\"name\": \"IntDistribution\", \"attributes\": {\"log\": false, \"step\": 1, \"low\": 1, \"high\": 6}}",
+ "residual": "{\"name\": \"CategoricalDistribution\", \"attributes\": {\"choices\": [false, true]}}"
+}

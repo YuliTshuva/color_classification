@@ -1,0 +1,324 @@
+[
+ {
+  "id": "paper",
+  "params": {
+   "aggregation": "sum",
+   "pooling": "size",
+   "hidden": 8,
+   "layers": 2,
+   "lr": 0.007499091798140278,
+   "dropout": 0.1,
+   "input_dropout": 0.30000000000000004,
+   "batch": 2.0,
+   "weight_decay": 0.0,
+   "norm": "graph",
+   "jk": true,
+   "head": 0,
+   "residual": false
+  },
+  "key": "{\"attn_pool_dropout\": 0.0, \"attn_pool_hidden_dim\": 32, \"backbone\": \"rgcn\", \"batch_size\": 6, \"color_mlp_hidden_dims\": 0, \"coloring\": [[\"I\"], [\"O\"]], \"copies\": true, \"copy_clique\": false, \"feature_norm\": \"none\", \"glass_stop\": true, \"gnn_dropout_rate\": 0.1, \"gnn_embedding_dim\": 8, \"gnn_hidden_dim\": 8, \"gnn_mlp_hidden_dims\": 64, \"graph_agg\": \"sum\", \"input_dropout\": 0.3, \"input_norm\": null, \"jk\": true, \"k_gnn_layers\": 2, \"lr\": 0.007499091798, \"lr_factor\": 0.9, \"lr_on\": \"train\", \"mlp_dropout_rate\": 0.0, \"msg_dropout\": 0.1, \"node_input\": \"one\", \"node_input_dim\": 8, \"node_loss_weight\": 0.0, \"norm\": \"graph\", \"num_heads\": 4, \"pma_heads\": 4, \"pma_sabs\": 1, \"readout\": \"size\", \"weight_decay\": 0.0}",
+  "cv_csv": "results/cv_select/cut_ratio/cv/paper.csv",
+  "csvs": [
+   "results/hpo/cut_ratio/colors_fair/trials/134.csv"
+  ]
+ },
+ {
+  "id": "search_290",
+  "params": {
+   "aggregation": "sum",
+   "pooling": "size",
+   "hidden": 8,
+   "layers": 2,
+   "lr": 0.006744279314336304,
+   "dropout": 0.1,
+   "input_dropout": 0.5,
+   "batch": 1.0,
+   "weight_decay": 1e-05,
+   "norm": "graph",
+   "jk": true,
+   "head": 0,
+   "residual": false
+  },
+  "key": "{\"attn_pool_dropout\": 0.0, \"attn_pool_hidden_dim\": 32, \"backbone\": \"rgcn\", \"batch_size\": 3, \"color_mlp_hidden_dims\": 0, \"coloring\": [[\"I\"], [\"O\"]], \"copies\": true, \"copy_clique\": false, \"feature_norm\": \"none\", \"glass_stop\": true, \"gnn_dropout_rate\": 0.1, \"gnn_embedding_dim\": 8, \"gnn_hidden_dim\": 8, \"gnn_mlp_hidden_dims\": 64, \"graph_agg\": \"sum\", \"input_dropout\": 0.5, \"input_norm\": null, \"jk\": true, \"k_gnn_layers\": 2, \"lr\": 0.006744279314, \"lr_factor\": 0.9, \"lr_on\": \"train\", \"mlp_dropout_rate\": 0.0, \"msg_dropout\": 0.1, \"node_input\": \"one\", \"node_input_dim\": 8, \"node_loss_weight\": 0.0, \"norm\": \"graph\", \"num_heads\": 4, \"pma_heads\": 4, \"pma_sabs\": 1, \"readout\": \"size\", \"weight_decay\": 1e-05}",
+  "cv_csv": "results/cv_select/cut_ratio/cv/search_290.csv",
+  "csvs": [
+   "results/hpo/cut_ratio/colors_fair/trials/290.csv"
+  ]
+ },
+ {
+  "id": "search_287",
+  "params": {
+   "aggregation": "sum",
+   "pooling": "size",
+   "hidden": 8,
+   "layers": 2,
+   "lr": 0.00864128603552255,
+   "dropout": 0.1,
+   "input_dropout": 0.5,
+   "batch": 2.0,
+   "weight_decay": 1e-05,
+   "norm": "graph",
+   "jk": true,
+   "head": 0,
+   "residual": false
+  },
+  "key": "{\"attn_pool_dropout\": 0.0, \"attn_pool_hidden_dim\": 32, \"backbone\": \"rgcn\", \"batch_size\": 6, \"color_mlp_hidden_dims\": 0, \"coloring\": [[\"I\"], [\"O\"]], \"copies\": true, \"copy_clique\": false, \"feature_norm\": \"none\", \"glass_stop\": true, \"gnn_dropout_rate\": 0.1, \"gnn_embedding_dim\": 8, \"gnn_hidden_dim\": 8, \"gnn_mlp_hidden_dims\": 64, \"graph_agg\": \"sum\", \"input_dropout\": 0.5, \"input_norm\": null, \"jk\": true, \"k_gnn_layers\": 2, \"lr\": 0.008641286036, \"lr_factor\": 0.9, \"lr_on\": \"train\", \"mlp_dropout_rate\": 0.0, \"msg_dropout\": 0.1, \"node_input\": \"one\", \"node_input_dim\": 8, \"node_loss_weight\": 0.0, \"norm\": \"graph\", \"num_heads\": 4, \"pma_heads\": 4, \"pma_sabs\": 1, \"readout\": \"size\", \"weight_decay\": 1e-05}",
+  "cv_csv": "results/cv_select/cut_ratio/cv/search_287.csv",
+  "csvs": [
+   "results/hpo/cut_ratio/colors_fair/trials/287.csv"
+  ]
+ },
+ {
+  "id": "search_275",
+  "params": {
+   "aggregation": "sum",
+   "pooling": "size",
+   "hidden": 8,
+   "layers": 2,
+   "lr": 0.005122733038969358,
+   "dropout": 0.2,
+   "input_dropout": 0.4,
+   "batch": 2.0,
+   "weight_decay": 1e-05,
+   "norm": "graph",
+   "jk": true,
+   "head": 0,
+   "residual": false
+  },
+  "key": "{\"attn_pool_dropout\": 0.0, \"attn_pool_hidden_dim\": 32, \"backbone\": \"rgcn\", \"batch_size\": 6, \"color_mlp_hidden_dims\": 0, \"coloring\": [[\"I\"], [\"O\"]], \"copies\": true, \"copy_clique\": false, \"feature_norm\": \"none\", \"glass_stop\": true, \"gnn_dropout_rate\": 0.2, \"gnn_embedding_dim\": 8, \"gnn_hidden_dim\": 8, \"gnn_mlp_hidden_dims\": 64, \"graph_agg\": \"sum\", \"input_dropout\": 0.4, \"input_norm\": null, \"jk\": true, \"k_gnn_layers\": 2, \"lr\": 0.005122733039, \"lr_factor\": 0.9, \"lr_on\": \"train\", \"mlp_dropout_rate\": 0.0, \"msg_dropout\": 0.2, \"node_input\": \"one\", \"node_input_dim\": 8, \"node_loss_weight\": 0.0, \"norm\": \"graph\", \"num_heads\": 4, \"pma_heads\": 4, \"pma_sabs\": 1, \"readout\": \"size\", \"weight_decay\": 1e-05}",
+  "cv_csv": "results/cv_select/cut_ratio/cv/search_275.csv",
+  "csvs": [
+   "results/hpo/cut_ratio/colors_fair/trials/275.csv"
+  ]
+ },
+ {
+  "id": "search_296",
+  "params": {
+   "aggregation": "sum",
+   "pooling": "size",
+   "hidden": 8,
+   "layers": 2,
+   "lr": 0.009105903083875856,
+   "dropout": 0.1,
+   "input_dropout": 0.5,
+   "batch": 2.0,
+   "weight_decay": 1e-05,
+   "norm": "graph",
+   "jk": true,
+   "head": 0,
+   "residual": false
+  },
+  "key": "{\"attn_pool_dropout\": 0.0, \"attn_pool_hidden_dim\": 32, \"backbone\": \"rgcn\", \"batch_size\": 6, \"color_mlp_hidden_dims\": 0, \"coloring\": [[\"I\"], [\"O\"]], \"copies\": true, \"copy_clique\": false, \"feature_norm\": \"none\", \"glass_stop\": true, \"gnn_dropout_rate\": 0.1, \"gnn_embedding_dim\": 8, \"gnn_hidden_dim\": 8, \"gnn_mlp_hidden_dims\": 64, \"graph_agg\": \"sum\", \"input_dropout\": 0.5, \"input_norm\": null, \"jk\": true, \"k_gnn_layers\": 2, \"lr\": 0.009105903084, \"lr_factor\": 0.9, \"lr_on\": \"train\", \"mlp_dropout_rate\": 0.0, \"msg_dropout\": 0.1, \"node_input\": \"one\", \"node_input_dim\": 8, \"node_loss_weight\": 0.0, \"norm\": \"graph\", \"num_heads\": 4, \"pma_heads\": 4, \"pma_sabs\": 1, \"readout\": \"size\", \"weight_decay\": 1e-05}",
+  "cv_csv": "results/cv_select/cut_ratio/cv/search_296.csv",
+  "csvs": [
+   "results/hpo/cut_ratio/colors_fair/trials/296.csv"
+  ]
+ },
+ {
+  "id": "search_231",
+  "params": {
+   "aggregation": "sum",
+   "pooling": "size",
+   "hidden": 8,
+   "layers": 2,
+   "lr": 0.008357467415691105,
+   "dropout": 0.2,
+   "input_dropout": 0.5,
+   "batch": 2.0,
+   "weight_decay": 1e-05,
+   "norm": "graph",
+   "jk": true,
+   "head": 0,
+   "residual": false
+  },
+  "key": "{\"attn_pool_dropout\": 0.0, \"attn_pool_hidden_dim\": 32, \"backbone\": \"rgcn\", \"batch_size\": 6, \"color_mlp_hidden_dims\": 0, \"coloring\": [[\"I\"], [\"O\"]], \"copies\": true, \"copy_clique\": false, \"feature_norm\": \"none\", \"glass_stop\": true, \"gnn_dropout_rate\": 0.2, \"gnn_embedding_dim\": 8, \"gnn_hidden_dim\": 8, \"gnn_mlp_hidden_dims\": 64, \"graph_agg\": \"sum\", \"input_dropout\": 0.5, \"input_norm\": null, \"jk\": true, \"k_gnn_layers\": 2, \"lr\": 0.008357467416, \"lr_factor\": 0.9, \"lr_on\": \"train\", \"mlp_dropout_rate\": 0.0, \"msg_dropout\": 0.2, \"node_input\": \"one\", \"node_input_dim\": 8, \"node_loss_weight\": 0.0, \"norm\": \"graph\", \"num_heads\": 4, \"pma_heads\": 4, \"pma_sabs\": 1, \"readout\": \"size\", \"weight_decay\": 1e-05}",
+  "cv_csv": "results/cv_select/cut_ratio/cv/search_231.csv",
+  "csvs": [
+   "results/hpo/cut_ratio/colors_fair/trials/231.csv"
+  ]
+ },
+ {
+  "id": "search_244",
+  "params": {
+   "aggregation": "sum",
+   "pooling": "size",
+   "hidden": 8,
+   "layers": 2,
+   "lr": 0.006286414690744615,
+   "dropout": 0.1,
+   "input_dropout": 0.1,
+   "batch": 2.0,
+   "weight_decay": 0.0,
+   "norm": "graph",
+   "jk": true,
+   "head": 0,
+   "residual": false
+  },
+  "key": "{\"attn_pool_dropout\": 0.0, \"attn_pool_hidden_dim\": 32, \"backbone\": \"rgcn\", \"batch_size\": 6, \"color_mlp_hidden_dims\": 0, \"coloring\": [[\"I\"], [\"O\"]], \"copies\": true, \"copy_clique\": false, \"feature_norm\": \"none\", \"glass_stop\": true, \"gnn_dropout_rate\": 0.1, \"gnn_embedding_dim\": 8, \"gnn_hidden_dim\": 8, \"gnn_mlp_hidden_dims\": 64, \"graph_agg\": \"sum\", \"input_dropout\": 0.1, \"input_norm\": null, \"jk\": true, \"k_gnn_layers\": 2, \"lr\": 0.006286414691, \"lr_factor\": 0.9, \"lr_on\": \"train\", \"mlp_dropout_rate\": 0.0, \"msg_dropout\": 0.1, \"node_input\": \"one\", \"node_input_dim\": 8, \"node_loss_weight\": 0.0, \"norm\": \"graph\", \"num_heads\": 4, \"pma_heads\": 4, \"pma_sabs\": 1, \"readout\": \"size\", \"weight_decay\": 0.0}",
+  "cv_csv": "results/cv_select/cut_ratio/cv/search_244.csv",
+  "csvs": [
+   "results/hpo/cut_ratio/colors_fair/trials/244.csv"
+  ]
+ },
+ {
+  "id": "search_261",
+  "params": {
+   "aggregation": "sum",
+   "pooling": "size",
+   "hidden": 8,
+   "layers": 2,
+   "lr": 0.006418436105963228,
+   "dropout": 0.1,
+   "input_dropout": 0.1,
+   "batch": 2.0,
+   "weight_decay": 0.0,
+   "norm": "graph",
+   "jk": true,
+   "head": 0,
+   "residual": false
+  },
+  "key": "{\"attn_pool_dropout\": 0.0, \"attn_pool_hidden_dim\": 32, \"backbone\": \"rgcn\", \"batch_size\": 6, \"color_mlp_hidden_dims\": 0, \"coloring\": [[\"I\"], [\"O\"]], \"copies\": true, \"copy_clique\": false, \"feature_norm\": \"none\", \"glass_stop\": true, \"gnn_dropout_rate\": 0.1, \"gnn_embedding_dim\": 8, \"gnn_hidden_dim\": 8, \"gnn_mlp_hidden_dims\": 64, \"graph_agg\": \"sum\", \"input_dropout\": 0.1, \"input_norm\": null, \"jk\": true, \"k_gnn_layers\": 2, \"lr\": 0.006418436106, \"lr_factor\": 0.9, \"lr_on\": \"train\", \"mlp_dropout_rate\": 0.0, \"msg_dropout\": 0.1, \"node_input\": \"one\", \"node_input_dim\": 8, \"node_loss_weight\": 0.0, \"norm\": \"graph\", \"num_heads\": 4, \"pma_heads\": 4, \"pma_sabs\": 1, \"readout\": \"size\", \"weight_decay\": 0.0}",
+  "cv_csv": "results/cv_select/cut_ratio/cv/search_261.csv",
+  "csvs": [
+   "results/hpo/cut_ratio/colors_fair/trials/261.csv"
+  ]
+ },
+ {
+  "id": "search_223",
+  "params": {
+   "aggregation": "sum",
+   "pooling": "size",
+   "hidden": 8,
+   "layers": 2,
+   "lr": 0.006653861870140868,
+   "dropout": 0.2,
+   "input_dropout": 0.5,
+   "batch": 2.0,
+   "weight_decay": 1e-05,
+   "norm": "graph",
+   "jk": true,
+   "head": 0,
+   "residual": false
+  },
+  "key": "{\"attn_pool_dropout\": 0.0, \"attn_pool_hidden_dim\": 32, \"backbone\": \"rgcn\", \"batch_size\": 6, \"color_mlp_hidden_dims\": 0, \"coloring\": [[\"I\"], [\"O\"]], \"copies\": true, \"copy_clique\": false, \"feature_norm\": \"none\", \"glass_stop\": true, \"gnn_dropout_rate\": 0.2, \"gnn_embedding_dim\": 8, \"gnn_hidden_dim\": 8, \"gnn_mlp_hidden_dims\": 64, \"graph_agg\": \"sum\", \"input_dropout\": 0.5, \"input_norm\": null, \"jk\": true, \"k_gnn_layers\": 2, \"lr\": 0.00665386187, \"lr_factor\": 0.9, \"lr_on\": \"train\", \"mlp_dropout_rate\": 0.0, \"msg_dropout\": 0.2, \"node_input\": \"one\", \"node_input_dim\": 8, \"node_loss_weight\": 0.0, \"norm\": \"graph\", \"num_heads\": 4, \"pma_heads\": 4, \"pma_sabs\": 1, \"readout\": \"size\", \"weight_decay\": 1e-05}",
+  "cv_csv": "results/cv_select/cut_ratio/cv/search_223.csv",
+  "csvs": [
+   "results/hpo/cut_ratio/colors_fair/trials/223.csv"
+  ]
+ },
+ {
+  "id": "search_246",
+  "params": {
+   "aggregation": "sum",
+   "pooling": "size",
+   "hidden": 8,
+   "layers": 2,
+   "lr": 0.003431673909135011,
+   "dropout": 0.0,
+   "input_dropout": 0.0,
+   "batch": 0.5,
+   "weight_decay": 0.0,
+   "norm": "graph",
+   "jk": true,
+   "head": 0,
+   "residual": false
+  },
+  "key": "{\"attn_pool_dropout\": 0.0, \"attn_pool_hidden_dim\": 32, \"backbone\": \"rgcn\", \"batch_size\": 2, \"color_mlp_hidden_dims\": 0, \"coloring\": [[\"I\"], [\"O\"]], \"copies\": true, \"copy_clique\": false, \"feature_norm\": \"none\", \"glass_stop\": true, \"gnn_dropout_rate\": 0.0, \"gnn_embedding_dim\": 8, \"gnn_hidden_dim\": 8, \"gnn_mlp_hidden_dims\": 64, \"graph_agg\": \"sum\", \"input_dropout\": 0.0, \"input_norm\": null, \"jk\": true, \"k_gnn_layers\": 2, \"lr\": 0.003431673909, \"lr_factor\": 0.9, \"lr_on\": \"train\", \"mlp_dropout_rate\": 0.0, \"msg_dropout\": 0.0, \"node_input\": \"one\", \"node_input_dim\": 8, \"node_loss_weight\": 0.0, \"norm\": \"graph\", \"num_heads\": 4, \"pma_heads\": 4, \"pma_sabs\": 1, \"readout\": \"size\", \"weight_decay\": 0.0}",
+  "cv_csv": "results/cv_select/cut_ratio/cv/search_246.csv",
+  "csvs": [
+   "results/hpo/cut_ratio/colors_fair/trials/246.csv"
+  ]
+ },
+ {
+  "id": "search_147",
+  "params": {
+   "aggregation": "sum",
+   "pooling": "size",
+   "hidden": 8,
+   "layers": 2,
+   "lr": 0.006546519997512683,
+   "dropout": 0.1,
+   "input_dropout": 0.30000000000000004,
+   "batch": 2.0,
+   "weight_decay": 0.0,
+   "norm": "graph",
+   "jk": true,
+   "head": 0,
+   "residual": false
+  },
+  "key": "{\"attn_pool_dropout\": 0.0, \"attn_pool_hidden_dim\": 32, \"backbone\": \"rgcn\", \"batch_size\": 6, \"color_mlp_hidden_dims\": 0, \"coloring\": [[\"I\"], [\"O\"]], \"copies\": true, \"copy_clique\": false, \"feature_norm\": \"none\", \"glass_stop\": true, \"gnn_dropout_rate\": 0.1, \"gnn_embedding_dim\": 8, \"gnn_hidden_dim\": 8, \"gnn_mlp_hidden_dims\": 64, \"graph_agg\": \"sum\", \"input_dropout\": 0.3, \"input_norm\": null, \"jk\": true, \"k_gnn_layers\": 2, \"lr\": 0.006546519998, \"lr_factor\": 0.9, \"lr_on\": \"train\", \"mlp_dropout_rate\": 0.0, \"msg_dropout\": 0.1, \"node_input\": \"one\", \"node_input_dim\": 8, \"node_loss_weight\": 0.0, \"norm\": \"graph\", \"num_heads\": 4, \"pma_heads\": 4, \"pma_sabs\": 1, \"readout\": \"size\", \"weight_decay\": 0.0}",
+  "cv_csv": "results/cv_select/cut_ratio/cv/search_147.csv",
+  "csvs": [
+   "results/hpo/cut_ratio/colors_fair/trials/147.csv"
+  ]
+ },
+ {
+  "id": "deep_33",
+  "params": {
+   "aggregation": "sum",
+   "pooling": "size",
+   "hidden": 8,
+   "layers": 4,
+   "lr": 0.008762724104345636,
+   "dropout": 0.2,
+   "input_dropout": 0.30000000000000004,
+   "batch": 2.0,
+   "weight_decay": 0.0,
+   "norm": "graph",
+   "jk": true,
+   "head": 0,
+   "residual": true
+  },
+  "key": "{\"attn_pool_dropout\": 0.0, \"attn_pool_hidden_dim\": 32, \"backbone\": \"rgcn\", \"batch_size\": 6, \"color_mlp_hidden_dims\": 0, \"coloring\": [[\"I\"], [\"O\"]], \"copies\": true, \"copy_clique\": false, \"feature_norm\": \"none\", \"glass_stop\": true, \"gnn_dropout_rate\": 0.2, \"gnn_embedding_dim\": 8, \"gnn_hidden_dim\": 8, \"gnn_mlp_hidden_dims\": 64, \"graph_agg\": \"sum\", \"input_dropout\": 0.3, \"input_norm\": null, \"jk\": true, \"k_gnn_layers\": 4, \"lr\": 0.008762724104, \"lr_factor\": 0.9, \"lr_on\": \"train\", \"mlp_dropout_rate\": 0.0, \"msg_dropout\": 0.2, \"node_input\": \"one\", \"node_input_dim\": 8, \"node_loss_weight\": 0.0, \"norm\": \"graph\", \"num_heads\": 4, \"pma_heads\": 4, \"pma_sabs\": 1, \"readout\": \"size\", \"residual\": true, \"weight_decay\": 0.0}",
+  "cv_csv": null,
+  "csvs": [
+   "results/hpo_deep/cut_ratio/colors/trials/33.csv"
+  ]
+ },
+ {
+  "id": "deep_24",
+  "params": {
+   "aggregation": "sum",
+   "pooling": "size",
+   "hidden": 8,
+   "layers": 4,
+   "lr": 0.006719660267271778,
+   "dropout": 0.30000000000000004,
+   "input_dropout": 0.30000000000000004,
+   "batch": 2.0,
+   "weight_decay": 0.0,
+   "norm": "graph",
+   "jk": true,
+   "head": 0,
+   "residual": false
+  },
+  "key": "{\"attn_pool_dropout\": 0.0, \"attn_pool_hidden_dim\": 32, \"backbone\": \"rgcn\", \"batch_size\": 6, \"color_mlp_hidden_dims\": 0, \"coloring\": [[\"I\"], [\"O\"]], \"copies\": true, \"copy_clique\": false, \"feature_norm\": \"none\", \"glass_stop\": true, \"gnn_dropout_rate\": 0.3, \"gnn_embedding_dim\": 8, \"gnn_hidden_dim\": 8, \"gnn_mlp_hidden_dims\": 64, \"graph_agg\": \"sum\", \"input_dropout\": 0.3, \"input_norm\": null, \"jk\": true, \"k_gnn_layers\": 4, \"lr\": 0.006719660267, \"lr_factor\": 0.9, \"lr_on\": \"train\", \"mlp_dropout_rate\": 0.0, \"msg_dropout\": 0.3, \"node_input\": \"one\", \"node_input_dim\": 8, \"node_loss_weight\": 0.0, \"norm\": \"graph\", \"num_heads\": 4, \"pma_heads\": 4, \"pma_sabs\": 1, \"readout\": \"size\", \"weight_decay\": 0.0}",
+  "cv_csv": null,
+  "csvs": [
+   "results/hpo_deep/cut_ratio/colors/trials/24.csv"
+  ]
+ },
+ {
+  "id": "deep_12",
+  "params": {
+   "aggregation": "sum",
+   "pooling": "size",
+   "hidden": 8,
+   "layers": 4,
+   "lr": 0.007598958964366765,
+   "dropout": 0.2,
+   "input_dropout": 0.30000000000000004,
+   "batch": 2.0,
+   "weight_decay": 0.0,
+   "norm": "graph",
+   "jk": true,
+   "head": 0,
+   "residual": true
+  },
+  "key": "{\"attn_pool_dropout\": 0.0, \"attn_pool_hidden_dim\": 32, \"backbone\": \"rgcn\", \"batch_size\": 6, \"color_mlp_hidden_dims\": 0, \"coloring\": [[\"I\"], [\"O\"]], \"copies\": true, \"copy_clique\": false, \"feature_norm\": \"none\", \"glass_stop\": true, \"gnn_dropout_rate\": 0.2, \"gnn_embedding_dim\": 8, \"gnn_hidden_dim\": 8, \"gnn_mlp_hidden_dims\": 64, \"graph_agg\": \"sum\", \"input_dropout\": 0.3, \"input_norm\": null, \"jk\": true, \"k_gnn_layers\": 4, \"lr\": 0.007598958964, \"lr_factor\": 0.9, \"lr_on\": \"train\", \"mlp_dropout_rate\": 0.0, \"msg_dropout\": 0.2, \"node_input\": \"one\", \"node_input_dim\": 8, \"node_loss_weight\": 0.0, \"norm\": \"graph\", \"num_heads\": 4, \"pma_heads\": 4, \"pma_sabs\": 1, \"readout\": \"size\", \"residual\": true, \"weight_decay\": 0.0}",
+  "cv_csv": null,
+  "csvs": [
+   "results/hpo_deep/cut_ratio/colors/trials/12.csv"
+  ]
+ }
+]

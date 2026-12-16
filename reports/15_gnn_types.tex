@@ -1,0 +1,106 @@
+\documentclass[11pt]{article}
+\usepackage[margin=2cm]{geometry}
+\usepackage{booktabs}
+\usepackage{enumitem}
+\usepackage[bidi=basic, layout=lists.captions]{babel}
+\babelprovide[main, import]{hebrew}
+\babelprovide[import]{english}
+\babelfont{rm}{Times New Roman}
+\babelfont{tt}{Courier New}
+\pagestyle{empty}
+\newcommand{\en}[1]{\foreignlanguage{english}{#1}}
+\newcommand{\pmsd}[1]{{\scriptsize$\pm$#1}}
+\newcommand{\N}{\textsuperscript{N}}
+\newcommand{\W}{\textsuperscript{W}}
+
+\usepackage{xcolor}
+\begin{document}
+
+\begin{center}
+{\Large \textbf{דוח 15: סוגי שכבות \en{GNN} אחרים}}\\[2pt]
+13 בדצמבר 2026
+\end{center}
+
+\textbf{שאלה.} האם שכבה אחרת (\en{GAT, GIN, SAGE, SGC}) עוקפת את שלנו, כשכולן מקבלות אותו חיפוש?
+
+\textbf{ניסוי} (קוד: \en{\texttt{run\_types\_table.py}})
+\begin{enumerate}[nosep]
+  \item המודל שלנו על גרף העותקים \en{I\_O}. רק שכבת ה-\en{GNN} מתחלפת.
+  \item \textbf{חיפוש צר} (טבלה 1): מתחילים מהתצורה של המאמר עם השכבה מוחלפת, ומחפשים רק קרוב אליה:
+        שכבות $\pm1$, רוחב צעד אחד, קצב למידה $\times0.5$ עד $\times2$, \en{dropout} $\pm0.2$, \en{weight decay} צעד אחד.
+  \item \textbf{חיפוש חופשי}: כל סוג מחפש בטווח המלא, החל מהתצורות הטובות שלו מריצות קודמות.
+  \item ניקוד לפי ה-\en{validation} של \en{GLASS} על \en{seeds 0--2}. אותו מספר ניסיונות לכל סוג, 48 שעות לכל חיפוש.
+  \item 2 הניסיונות הטובים של כל סוג רצים על \en{seeds 3--9}, והמנצח נבחר לפי ה-\en{validation} שם. המבחן: \en{seeds 0--9}.
+\end{enumerate}
+
+\begin{table}[h]
+\centering
+\caption{מבחן (\en{micro-F1}, ממוצע $\pm$ סטיית תקן על 10 \en{seeds}). \en{Paper}: התצורה של המאמר, רק השכבה
+מוחלפת. \en{Near}: המנצח בחיפוש הצר. מודגש: הטוב בשורה.}
+\begin{otherlanguage}{english}
+\small
+\begin{tabular}{l|l|ccccc}
+\toprule
+Dataset & Config & Ours & GAT & GIN & SAGE & SGC \\
+\midrule
+ppi-bp    & Paper & \textbf{61.6}\pmsd{1.8} & 61.0\pmsd{1.4} & 49.9\pmsd{2.0} & 61.3\pmsd{1.5} & 61.3\pmsd{2.2} \\
+          & Near  & 61.3\pmsd{2.0} & \textbf{62.2}\pmsd{1.9} & 55.9\pmsd{2.2} & 62.0\pmsd{1.5} & 60.9\pmsd{1.8} \\
+\midrule
+hpo-metab & Paper & \textbf{64.1}\pmsd{2.3} & 59.3\pmsd{2.0} & 61.2\pmsd{3.4} & 56.4\pmsd{1.8} & 58.7\pmsd{1.9} \\
+          & Near  & \textbf{61.6}\pmsd{0.6} & 58.5\pmsd{2.7} & 61.4\pmsd{2.3} & 56.9\pmsd{2.3} & 58.2\pmsd{0.9} \\
+\midrule
+hpo-neuro & Paper & 67.5\pmsd{0.9} & 66.3\pmsd{0.8} & 19.0\pmsd{10.5} & 65.6\pmsd{1.1} & \textbf{68.2}\pmsd{0.5} \\
+          & Near  & 67.5\pmsd{0.6} & 67.4\pmsd{0.9} & 54.9\pmsd{2.0} & 64.1\pmsd{1.1} & \textbf{67.8}\pmsd{0.9} \\
+\midrule
+em-user   & Paper & \textbf{87.6}\pmsd{2.6} & 85.1\pmsd{2.6} & 58.4\pmsd{8.1} & 84.1\pmsd{2.5} & \textbf{87.6}\pmsd{2.6} \\
+          & Near  & 85.9\pmsd{3.7} & 87.2\pmsd{3.2} & 63.5\pmsd{10.1} & 83.9\pmsd{3.9} & \textbf{89.2}\pmsd{1.7} \\
+\midrule
+cut-ratio & Paper & \textbf{92.1}\pmsd{3.5} & 66.0\pmsd{7.7} & 87.3\pmsd{2.9} & 63.2\pmsd{5.1} & 87.3\pmsd{3.4} \\
+          & Near  & \textbf{90.5}\pmsd{3.3} & 66.0\pmsd{6.3} & 88.7\pmsd{3.5} & 62.2\pmsd{6.5} & 87.0\pmsd{3.7} \\
+\midrule
+coreness  & Paper & 86.0\pmsd{4.1} & 36.0\pmsd{6.2} & \textbf{86.4}\pmsd{3.4} & 32.0\pmsd{4.8} & 60.4\pmsd{3.8} \\
+          & Near  & 84.6\pmsd{5.2} & 40.9\pmsd{15.4} & \textbf{87.5}\pmsd{3.9} & 34.7\pmsd{5.3} & 62.6\pmsd{5.6} \\
+\bottomrule
+\end{tabular}
+\end{otherlanguage}
+\end{table}
+
+\begin{table}[h]
+\centering
+\caption{הטוב מבין שני החיפושים, לפי ה-\en{validation}. \en{N}: מהחיפוש הצר, \en{W}: מהחיפוש החופשי. \en{Paper}: המספר של המודל שלנו בטבלת התוצאות של המאמר. \en{Trials}: ניסיונות \en{HPO} לכל סוג, צר + חופשי (בין הסוגים הפרש של 1 לכל היותר). שורה אפורה: \en{validation} של אותו מודל, על אותם 10 \en{seeds}; מודגש: הטוב בשורה.}
+\begin{otherlanguage}{english}
+\small
+\begin{tabular}{l|c|c|ccccc}
+\toprule
+Dataset & Trials & Paper & Ours & GAT & GIN & SAGE & SGC \\
+\midrule
+ppi-bp    & 57+20 & 60.6\pmsd{2.3} & \textbf{61.7}\pmsd{2.0}\W & 58.7\pmsd{1.7}\W & 59.8\pmsd{2.2}\W & 60.5\pmsd{1.3}\W & 61.1\pmsd{1.7}\W \\
+\textcolor{gray}{\small val}& & \textcolor{gray}{67.6\pmsd{1.8}} & \textcolor{gray}{69.0\pmsd{2.3}} & \textcolor{gray}{\textbf{71.0}\pmsd{1.7}} & \textcolor{gray}{69.0\pmsd{1.3}} & \textcolor{gray}{66.7\pmsd{1.7}} & \textcolor{gray}{70.2\pmsd{1.4}} \\
+\midrule
+hpo-metab & 27+14 & 65.0\pmsd{2.1} & \textbf{64.1}\pmsd{2.3}\N & 58.5\pmsd{2.7}\N & 61.4\pmsd{2.3}\N & 56.2\pmsd{1.4}\W & 57.3\pmsd{3.4}\W \\
+\textcolor{gray}{\small val}& & \textcolor{gray}{68.7\pmsd{0.9}} & \textcolor{gray}{\textbf{68.2}\pmsd{1.5}} & \textcolor{gray}{63.8\pmsd{1.2}} & \textcolor{gray}{67.7\pmsd{0.7}} & \textcolor{gray}{58.8\pmsd{1.2}} & \textcolor{gray}{62.9\pmsd{1.7}} \\
+\midrule
+hpo-neuro & 16+12 & 67.6\pmsd{1.1} & 67.5\pmsd{0.6}\N & 67.4\pmsd{0.9}\N & 60.6\pmsd{2.9}\W & 64.1\pmsd{1.1}\N & \textbf{67.8}\pmsd{0.9}\N \\
+\textcolor{gray}{\small val}& & \textcolor{gray}{58.7\pmsd{0.9}} & \textcolor{gray}{59.3\pmsd{0.4}} & \textcolor{gray}{\textbf{60.3}\pmsd{0.7}} & \textcolor{gray}{51.2\pmsd{4.7}} & \textcolor{gray}{57.6\pmsd{1.1}} & \textcolor{gray}{59.3\pmsd{0.4}} \\
+\midrule
+em-user   & 128+29 & 87.6\pmsd{2.5} & 85.9\pmsd{3.7}\N & 80.6\pmsd{5.9}\W & 75.9\pmsd{4.8}\W & 83.9\pmsd{3.9}\N & \textbf{89.2}\pmsd{1.7}\N \\
+\textcolor{gray}{\small val}& & \textcolor{gray}{82.5\pmsd{1.7}} & \textcolor{gray}{83.9\pmsd{2.0}} & \textcolor{gray}{\textbf{85.7}\pmsd{3.0}} & \textcolor{gray}{81.2\pmsd{1.9}} & \textcolor{gray}{82.2\pmsd{1.0}} & \textcolor{gray}{83.3\pmsd{1.6}} \\
+\midrule
+cut-ratio & 78+62 & 91.4\pmsd{4.5} & \textbf{92.1}\pmsd{3.5}\N & 71.0\pmsd{8.3}\W & 90.0\pmsd{1.5}\W & 63.2\pmsd{5.1}\N & 87.0\pmsd{3.7}\N \\
+\textcolor{gray}{\small val}& & \textcolor{gray}{95.3\pmsd{3.6}} & \textcolor{gray}{\textbf{95.6}\pmsd{3.0}} & \textcolor{gray}{74.7\pmsd{4.1}} & \textcolor{gray}{94.8\pmsd{3.2}} & \textcolor{gray}{67.6\pmsd{3.5}} & \textcolor{gray}{93.7\pmsd{2.2}} \\
+\midrule
+coreness  & 72+41 & 83.3\pmsd{5.4} & 86.0\pmsd{4.1}\N & 45.1\pmsd{7.2}\W & \textbf{87.5}\pmsd{3.9}\N & 46.0\pmsd{5.6}\W & 65.3\pmsd{3.0}\W \\
+\textcolor{gray}{\small val}& & \textcolor{gray}{92.9\pmsd{4.2}} & \textcolor{gray}{92.2\pmsd{4.6}} & \textcolor{gray}{56.4\pmsd{7.8}} & \textcolor{gray}{\textbf{93.1}\pmsd{4.3}} & \textcolor{gray}{52.2\pmsd{5.1}} & \textcolor{gray}{76.9\pmsd{4.0}} \\
+\bottomrule
+\end{tabular}
+\end{otherlanguage}
+\end{table}
+
+\textbf{תוצאות}
+\begin{itemize}[nosep]
+  \item עם ההיפר-פרמטרים של המאמר, אף שכבה לא טובה בבירור משלנו.
+  \item \en{GIN} נכשל על הנתונים האמיתיים, ו-\en{GAT} ו-\en{SAGE} על הסינתטיים.
+  \item בטבלה 2 \en{SGC} ו-\en{GIN} מובילים בשלושה \en{datasets}, אבל בפער שבתוך הרעש.
+\end{itemize}
+
+\end{document}
