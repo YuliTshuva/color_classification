@@ -883,9 +883,17 @@ def node_input_choices(prep):
 def build_input(prep, hps):
     """
     :return: (x, module, in_dim). x is a fixed tensor, module an nn.Embedding
-             whose weight is the input; with both (gin_cat) the input is [x, weight].
+             whose weight is the input (its one row for every node with "one");
+             with both (gin_cat) the input is [x, weight].
     """
     kind, n = hps["node_input"], prep["n_nodes"]
+    if kind == "one":
+        # GLASS's start on the synthetic datasets (--use_one): one learned vector shared by every
+        # node (train() repeats the single row). GraphNorm turns identical rows into zeros, and
+        # our layers have no bias before the aggregation, so every node would aggregate to zero
+        if hps.get("input_norm"):
+            raise ValueError("node_input 'one' needs input_norm None")
+        return None, nn.Embedding(1, hps["node_input_dim"]), hps["node_input_dim"]
     if kind in ("learned", "gin_cat"):
         emb = nn.Embedding(n, hps["node_input_dim"])
         nn.init.normal_(emb.weight, std=0.1)
@@ -1006,7 +1014,7 @@ def train(prep, hps, epochs=EPOCHS, seed=SEED):
                               out_dim=hps["gnn_embedding_dim"], num_relations=num_relations,
                               num_layers=hps["k_gnn_layers"], dropout=hps["gnn_dropout_rate"], directed=directed,
                               sum_relations=sum_relations, norm=hps.get("norm"), jk=hps.get("jk", False),
-                              msg_dropout=hps.get("msg_dropout", 0.0))
+                              msg_dropout=hps.get("msg_dropout", 0.0), residual=hps.get("residual", False))
     else:
         # RGAT has no sum mode: its softmax renormalizes, so the weights only bias the attention
         modules["gnn"] = RGAT(in_dim=feat_dim, hidden_dim=hps["gnn_hidden_dim"],
@@ -1092,6 +1100,8 @@ def train(prep, hps, epochs=EPOCHS, seed=SEED):
             x = feat
         elif feat is None:
             x = modules["node_input"].weight
+            if x.size(0) == 1:  # node_input "one": the shared vector, once per node
+                x = x.expand(n_nodes, -1)
         else:
             x = torch.cat([feat, modules["node_input"].weight], dim=1)  # gin_cat
         if "input_norm" in modules:

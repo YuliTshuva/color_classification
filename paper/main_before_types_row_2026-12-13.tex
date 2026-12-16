@@ -1,0 +1,1011 @@
+%%%%%%%% ICML DRAFT (built on the ICML 2026 style; switch to the 2027 style when it is released) %%%%%%%%
+\documentclass{article}
+
+\usepackage{microtype}
+\usepackage{graphicx}
+\usepackage{subcaption}
+\usepackage{booktabs}
+\usepackage{hyperref}
+
+\newcommand{\theHalgorithm}{\arabic{algorithm}}
+
+% Blind submission. For a preprint use [preprint], for camera-ready [accepted].
+\usepackage{icml2026}
+
+\usepackage{amsmath}
+\usepackage{amssymb}
+\usepackage{mathtools}
+\usepackage{amsthm}
+\usepackage{multirow}
+\usepackage{tikz}
+\usetikzlibrary{positioning}
+\usepackage{enumitem}
+\usepackage[capitalize,noabbrev]{cleveref}
+
+\theoremstyle{plain}
+\newtheorem{theorem}{Theorem}
+\newtheorem{proposition}[theorem]{Proposition}
+\newtheorem{lemma}[theorem]{Lemma}
+\theoremstyle{remark}
+\newtheorem{remark}{Remark}
+
+% Draft notes. Turn off with [disable].
+\usepackage[textsize=tiny]{todonotes}
+\newcommand{\note}[1]{\todo[inline,color=yellow!30]{#1}}
+
+\newcommand{\Gc}{\widehat{G}}
+\newcommand{\Vc}{\widehat{V}}
+\newcommand{\Ec}{\widehat{E}}
+\newcommand{\inn}{\mathrm{in}}
+\newcommand{\out}{\mathrm{out}}
+\newcommand{\cut}{\mathrm{cut}}
+\newcommand{\cc}{\mathrm{cc}}
+\newcommand{\I}{\mathcal{I}}
+\newcommand{\B}{\mathcal{B}}
+\newcommand{\mset}[1]{\{\!\!\{#1\}\!\!\}}
+
+\icmltitlerunning{One Copy per Subgraph}
+
+\begin{document}
+
+\twocolumn[
+  \icmltitle{One Copy per Subgraph: Exact Inside/Outside Message Passing \\
+    for Subgraph Representation Learning}
+
+  \begin{icmlauthorlist}
+    \icmlauthor{Yuli Tshuva}{biu}
+    \icmlauthor{Yoram Louzoun}{biu}
+  \end{icmlauthorlist}
+
+  \icmlaffiliation{biu}{Department of Mathematics, Bar-Ilan University, Ramat Gan, Israel}
+  \icmlcorrespondingauthor{Yuli Tshuva}{TODO@biu.ac.il}
+
+  \icmlkeywords{Graph Neural Networks, Subgraph Representation Learning, Labeling Trick}
+
+  \vskip 0.3in
+]
+
+\printAffiliationsAndNotice{}
+
+\begin{abstract}
+A subgraph of a large graph is given to us as a set of nodes. To represent it, a model must
+see how these nodes are linked to each other and how they are linked to the rest of the graph.
+The difficulty is that a node has no single role: the same node is inside one subgraph and
+outside another, and the same edge is an inside edge for one subgraph and a boundary edge for
+the next. We show that existing methods handle this by dropping information. Methods that
+collapse every subgraph into one node keep only counts of edges, so they cannot tell apart
+subgraphs with the same nodes and a different structure. Methods that mark the nodes of a batch
+of subgraphs with one shared label cannot tell an edge inside a subgraph from an edge between
+two subgraphs of the batch. We prove both with small examples. The problem resembles the
+representation of a bag of words, with one difference: in a graph built from bags every bag is
+a clique and nothing lies outside the bags, so the bags tell everything, while in a general
+graph the structure is free. From language we borrow one idea, contextual embeddings: a word
+gets a different vector in every sentence. We give every subgraph its own copy of each of its
+nodes, and encode the copy in the context of that subgraph. We prove that the copied graph
+keeps the inside structure of every subgraph exactly, for all subgraphs at once, and that
+copies separate examples on which every model with one embedding per node fails. A relational
+GNN on the copied graph computes all subgraph representations in a single pass, and the
+copied graph is never built. On eight standard benchmarks the method is the best on
+\textsc{hpo-metab} and \textsc{density}, and close to the strongest baselines elsewhere.
+\note{Abstract numbers and claims to be finalized with the last runs.}
+\end{abstract}
+
+\section{Introduction}
+\label{sec:intro}
+
+Many prediction problems ask about a \emph{set} of nodes rather than a single node, an edge or a
+whole graph: the cellular function of a group of proteins, the disease behind a set of
+phenotypes, or a property of the user who performed a set of workouts
+\citep{alsentzer2020subgnn}. These are subgraph-level tasks: given a large graph $G$ and many
+sets of its nodes $V_1,\dots,V_M$, predict a label for the subgraph $S_i$ that each set induces.
+
+\textbf{The problem.}
+A subgraph is given to us only as a list of nodes. Its representation must still reflect three
+things: which nodes it has, how they are linked to each other \emph{inside} the subgraph, and
+how the subgraph is linked to the rest of the graph, other subgraphs included. What makes this
+hard is that a node has no single role. Real subgraphs overlap and touch each other; in
+\textsc{em-user}, for example, most member nodes belong to more than one
+subgraph.\note{Exact share of shared member nodes per dataset; em\_user analysis gave 96\%.}
+The same node is then a member of one subgraph and a neighbor of another, and the same edge is
+an inside edge for one subgraph and a boundary edge for the next. A model that gives every node
+one role is wrong for some subgraph.
+
+\textbf{What existing methods give up.}
+Existing methods avoid the conflict by dropping part of the information
+(\cref{sec:missing}). One family \emph{collapses} each subgraph into a single unit. S2N
+\citep{kim2024s2n} turns every subgraph into one node of a small new graph, and SubGNN
+\citep{alsentzer2020subgnn} keeps one vector per connected component. We show that after such
+a collapse only counts of edges are left: two subgraphs with the same nodes and a different
+structure, or with a different boundary, get the same representation (\cref{thm:collapse}).
+The second family stays at the node level. GLASS \citep{wang2022glass} marks every node with a
+0/1 label for ``inside the target subgraph'' (a labeling trick, \citealp{zhang2021labeling}).
+This is exact for one subgraph at a time, but costs one full pass per subgraph. To train in
+batches, GLASS marks a node if it is inside \emph{any} subgraph of the current batch. We show
+that under this shared label an edge between two subgraphs of the batch looks exactly like an
+edge inside one of them, so even the density of a subgraph cannot be computed, and that the
+representation of a subgraph changes with the random batch it falls in (\cref{thm:glass}).
+
+\textbf{Bags of words, and why subgraphs are different.}
+The closest familiar problem is the representation of a bag, such as a sentence seen as the set
+of its words. One can build a graph from bags by linking two words when they share a sentence
+\citep{yao2019textgcn}. In that graph every sentence is a clique, and two words that never share
+a sentence are never linked. The bags tell everything: the structure inside a subgraph is always
+the same, and there is no edge outside the subgraphs to model (\cref{prop:bags}). In a general
+graph neither is true. The edges inside a subgraph can form any structure, and most edges join
+nodes that share no subgraph. A method that treats a subgraph as a bag of its nodes is
+therefore exact for bags and blind for subgraphs.
+
+One idea from language does carry over. A static word embedding gives a word one vector for
+all sentences. A contextual embedding \citep{peters2018elmo,devlin2019bert} gives every
+occurrence of the word its own vector, computed from its sentence, so the same word can mean
+different things in different sentences. A node that belongs to several subgraphs is in the
+same position as a word with several meanings.
+
+\textbf{Our approach.}
+\textbf{We give each subgraph its own copy of every node it contains}, and encode each copy in
+the context of its subgraph. A node that belongs to $k$ subgraphs becomes $k$ nodes, one per
+subgraph, each keeping all of the original node's edges. On this copied graph every node
+belongs to at most one subgraph, so every edge is either \emph{inside} (both ends are copies of
+the same subgraph) or \emph{outside}, and this coloring holds for all subgraphs at the same
+time. We prove that the inside edges of the copied graph are exactly the subgraphs
+themselves, with no dependence on a batch (\cref{thm:exact}), and that the copies separate
+instances on which every model with one embedding per node fails (\cref{thm:static}). A
+relational GNN \citep{schlichtkrull2018rgcn} with one weight matrix per color then computes
+every subgraph's representation in one forward pass, and each subgraph pools only its own
+copies. The copied graph can be much larger than the original, but for sum, mean and
+GCN-normalized aggregation the outside messages can be computed exactly from per-node sums on
+the original graph, so the copied graph is never built.
+
+\textbf{Contributions.}
+\begin{itemize}
+  \item An analysis of what existing methods lose: collapsing a subgraph keeps only edge
+        counts, and a label shared by a batch mixes the subgraphs of the batch
+        (\cref{thm:collapse,thm:glass}). We also state exactly how the problem differs from
+        the representation of bags (\cref{prop:bags}).
+  \item Per-subgraph copies of nodes, the graph counterpart of contextual embeddings. They keep
+        the inside structure of all subgraphs exactly and at once, and separate instances on
+        which every model with one embedding per node fails (\cref{thm:exact,thm:static}).
+  \item An exact factored computation of the outside messages whose cost does not depend on the
+        number of copied edges.
+  \item An evaluation on the eight standard benchmarks with a single model family, plus an
+        ablation showing that the copies give +3 to +5 points on the real datasets.
+\end{itemize}
+
+\section{Related Work}
+\label{sec:related}
+
+\textbf{Subgraph representation learning.}
+\citet{alsentzer2020subgnn} defined the task, released the eight benchmarks used here and
+proposed SubGNN, which passes messages from sampled anchor patches to the components of each
+subgraph through position, neighborhood and structure channels, each with an internal and a
+border part. Sub2Vec \citep{adhikari2018sub2vec} embeds subgraphs from random walks inside them.
+GLASS \citep{wang2022glass} replaced the channels with a node-level GNN plus a zero-one labeling
+trick, and handles a batch of subgraphs with the max-zero-one label. SSNP
+\citep{jacob2023ssnp} samples neighboring nodes of each subgraph during the readout to bring in
+outside context cheaply. S2N \citep{kim2024s2n} turns every subgraph into a single node of a new,
+much smaller graph, in which the weight of an edge is the number of edges between the two
+subgraphs, and runs a GNN on that graph.
+GPEN \citep{wu2025gpen} adds a global position encoding based on distances in a spanning tree
+and a boundary-aware convolution. Our method stays at the node level like GLASS, but removes
+the conflict between overlapping subgraphs by copying nodes rather than by merging labels.
+
+\textbf{Bags, sets and contextual embeddings.}
+A bag-of-words model represents a text by the set of its words \citep{harris1954distributional},
+and set models such as Deep Sets \citep{zaheer2017deepsets} are the general form of this idea.
+TextGCN \citep{yao2019textgcn} and related models build a graph from bags by linking words
+that occur together. Static word embeddings \citep{mikolov2013word2vec} give each word one
+vector; contextual embeddings \citep{peters2018elmo,devlin2019bert} give each occurrence of a
+word a vector that depends on its sentence. We show that subgraphs of a given graph are a
+strictly richer object than bags (\cref{prop:bags}), and that the step from static to contextual
+embeddings has a direct counterpart for nodes.
+
+\textbf{Labeling tricks.}
+SEAL \citep{zhang2018seal} labels nodes by their distance to a target link; ID-GNN
+\citep{you2021idgnn} gives the target node its own message weights; Distance Encoding
+\citep{li2020distance} uses distances to a target set. \citet{zhang2021labeling} show that
+labeling the target node set makes GNNs able to learn the most expressive multi-node
+representations. All of these label one target at a time. Our copies can be seen as a labeling
+trick in which each target subgraph has a private copy of its nodes, so all targets are labeled
+at once.
+
+\textbf{Subgraph-based GNNs.}
+A separate line uses subgraphs to make graph-level GNNs more expressive, for example nested GNNs
+\citep{zhang2021ngnn} and ESAN \citep{bevilacqua2022esan}, which run a GNN on many subgraphs of
+each input graph. Hierarchical pooling methods such as DiffPool \citep{ying2018diffpool} learn
+groups of nodes. These works build subgraphs to classify a whole graph; here the subgraphs are
+given and are themselves the objects to classify.
+
+\section{Problem Definition}
+\label{sec:setup}
+
+\textbf{Subgraphs given by their nodes.}
+Let $G=(V,E)$ be an undirected graph with adjacency matrix $A$ and node features $X$. We are
+given node sets $V_1,\dots,V_M\subseteq V$ with labels $y_1,\dots,y_M$. Each set defines the
+subgraph $S_i=G[V_i]$ that it induces. We call $\I=(G,X,V_1,\dots,V_M)$ an \emph{instance}. The
+sets may overlap, and a subgraph may have several connected components. A \emph{method} maps an
+instance to one representation $z_i$ per subgraph, from which $y_i$ is predicted. As in prior
+work, the setting is transductive: the graph and all node sets are available, and only the
+labels of the validation and test subgraphs are hidden.
+
+\textbf{What a representation has to see.}
+Relative to a subgraph $S_i$, an edge of $G$ has one of three roles. It is an \emph{inside} edge
+if both ends are in $V_i$, a \emph{boundary} edge if exactly one end is, and an \emph{outer}
+edge otherwise. We write $E(S_i)$ for the inside edges and $\partial S_i$ for the boundary
+edges, and use three simple properties to test what a representation keeps:
+\begin{equation*}
+  e(S_i)=|E(S_i)|,\qquad \cut(S_i)=|\partial S_i|,\qquad \cc(S_i),
+\end{equation*}
+the last being the number of connected components of $S_i$. The density
+$2e(S_i)/(|V_i|(|V_i|-1))$ and the cut ratio follow from the first two; these are the properties
+behind the synthetic benchmarks of \citet{alsentzer2020subgnn}. For two subgraphs,
+$e(S_i,S_j)=\sum_{u\in V_i}\sum_{v\in V_j}A_{uv}$ counts the edges between them, so that
+$e(S_i,S_i)=2e(S_i)$.
+
+\textbf{Roles are relative.}
+The role of an edge is defined per subgraph. One edge can be inside $S_i$, on the boundary of
+$S_j$ and outer for $S_k$, and the same holds for nodes. For a node $v$ let
+$m(v)=|\{i : v\in V_i\}|$ be the number of subgraphs that contain it; $v$ is \emph{shared} if
+$m(v)\ge 2$. A method that computes all $z_i$ together must keep all these roles apart. This is
+the point on which the methods below differ.
+
+\textbf{Telling instances apart.}
+We say that a method \emph{cannot distinguish} two instances $\I$ and $\I'$ at subgraph $i$ if
+$z_i=z'_i$ for every choice of its parameters. If a property takes different values on $S_i$ and
+$S'_i$ in two such instances, no classifier on top of the method computes this property.
+
+\section{What Existing Methods Lose}
+\label{sec:missing}
+
+\begin{figure}[t]
+\centering
+\begin{tikzpicture}[
+    vx/.style={circle, draw, fill=white, minimum size=4.4mm, inner sep=0pt, font=\scriptsize},
+    hull/.style={line width=15pt, line cap=round, opacity=.45},
+    lab/.style={font=\footnotesize},
+    ed/.style={thick}]
+  % ---- (a) instances of Theorem 2 ----
+  \begin{scope}
+    \draw[hull, blue!40]   (0,1)--(1,1);
+    \draw[hull, orange!55] (0,0)--(1,0);
+    \node[vx] (a) at (0,1) {$a$}; \node[vx] (b) at (1,1) {$b$};
+    \node[vx] (c) at (0,0) {$c$}; \node[vx] (d) at (1,0) {$d$};
+    \draw[ed] (a)--(b); \draw[ed] (c)--(d);
+    \node[lab] at (0.5,-0.75) {$\I$};
+  \end{scope}
+  \begin{scope}[xshift=1.9cm]
+    \draw[hull, blue!40]   (0,1)--(1,1);
+    \draw[hull, orange!55] (0,0)--(1,0);
+    \node[vx] (a) at (0,1) {$a$}; \node[vx] (b) at (1,1) {$b$};
+    \node[vx] (c) at (0,0) {$c$}; \node[vx] (d) at (1,0) {$d$};
+    \draw[ed] (a)--(c); \draw[ed] (b)--(d);
+    \node[lab] at (0.5,-0.75) {$\I'$};
+  \end{scope}
+  \node[lab] at (1.45,-1.3) {(a) \cref{thm:glass}};
+  \draw[gray!60] (3.55,-1.0)--(3.55,1.45);
+  % ---- (b) instances of Theorem 5 ----
+  \begin{scope}[xshift=4.2cm]
+    \draw[hull, blue!40]   (0,1)--(1,1);
+    \draw[hull, orange!55] (0,0)--(1,0);
+    \draw[hull, green!45!black!40]  (0,0)--(0,1);
+    \draw[hull, violet!40] (1,0)--(1,1);
+    \node[vx] (u) at (0,1) {$u$}; \node[vx] (v) at (1,1) {$v$};
+    \node[vx] (w) at (0,0) {$w$}; \node[vx] (t) at (1,0) {$t$};
+    \draw[ed] (u)--(v); \draw[ed] (w)--(t);
+    \node[lab] at (0.5,-0.75) {$\I$};
+  \end{scope}
+  \begin{scope}[xshift=6.1cm]
+    \draw[hull, blue!40]   (0,1)--(1,1);
+    \draw[hull, orange!55] (0,0)--(1,0);
+    \draw[hull, green!45!black!40]  (0,0)--(0,1);
+    \draw[hull, violet!40] (1,0)--(1,1);
+    \node[vx] (u) at (0,1) {$u$}; \node[vx] (v) at (1,1) {$v$};
+    \node[vx] (w) at (0,0) {$w$}; \node[vx] (t) at (1,0) {$t$};
+    \draw[ed] (u)--(w); \draw[ed] (v)--(t);
+    \node[lab] at (0.5,-0.75) {$\I'$};
+  \end{scope}
+  \node[lab] at (5.65,-1.3) {(b) \cref{thm:static}};
+\end{tikzpicture}
+\caption{Colored bands are subgraphs, black lines are edges. (a) $S_1=\{a,b\}$ (blue) and
+$S_2=\{c,d\}$ (orange). With both in the batch every node has the label 1 and one neighbor, in
+$\I$ and in $\I'$, so GLASS gives $S_1$ the same representation; yet $S_1$ has one inside edge in
+$\I$ and none in $\I'$. (b) Four subgraphs, each node in two of them: $S_1=\{u,v\}$,
+$S_2=\{w,t\}$, $S_3=\{u,w\}$, $S_4=\{v,t\}$. In both instances every edge joins two nodes that
+share a subgraph, so a model with one embedding per node cannot tell them apart; the copies
+can.}
+\label{fig:examples}
+\end{figure}
+
+Existing methods fall into two families. We describe each by what it keeps of the instance, and
+show what is lost. All proofs are in Appendix~\ref{app:proofs}.
+
+\subsection{Collapsing a subgraph into one node}
+\label{sec:collapse}
+
+S2N \citep{kim2024s2n} replaces every subgraph by one node of a new graph with $M$ nodes. The
+weight of the edge between nodes $i$ and $j$ is the count $\hat A_{ij}=e(S_i,S_j)$. The input
+vector of node $i$ comes in two versions,
+\begin{align*}
+  \text{S2N+0:}\quad & \hat x_i=\textstyle\sum_{v\in V_i}\alpha_{iv}\,x_v, \\
+  \text{S2N+A:}\quad & \hat x_i=\textstyle\sum_{v\in V_i}\alpha_{iv}\,
+       \mathrm{GNN}_{\mathrm{node}}\big(X[V_i],S_i\big)_v ,
+\end{align*}
+where the weights $\alpha_{iv}$ are constants or learned, and in S2N+A a GNN runs on $S_i$ cut
+out of $G$. A second GNN on $(\hat X,\hat A)$ gives the representations $z_i$.
+
+\begin{theorem}[Collapsing keeps only counts]
+\label{thm:collapse}
+Let $\I$ and $\I'$ be two instances with the same nodes, features and node sets, and with
+$e(S_i,S_j)=e(S'_i,S'_j)$ for all $i,j$.
+\begin{enumerate}[leftmargin=*,nosep]
+  \item S2N+0 cannot distinguish $\I$ from $\I'$ at any subgraph. There are such instances in
+        which $S_1$ is connected and $S'_1$ is not.
+  \item If in addition $S_i=S'_i$ for all $i$, S2N+A cannot distinguish them either. There are
+        such instances with $\cut(S_1)\neq\cut(S'_1)$.
+\end{enumerate}
+\end{theorem}
+
+S2N+0 is thus a bag model with edge counts; \citet{kim2024s2n} themselves describe it as
+treating the subgraph ``as a set''. S2N+A sees the inside of each subgraph, but only in
+isolation. Of the edges that leave a subgraph it keeps one number per pair of subgraphs, not
+which nodes they join, and edges to nodes that are in no subgraph disappear altogether. In
+practice S2N adds positional encodings computed on $G$ to the features, which returns part of
+this information as node features; \cref{thm:collapse} is about what the collapsed structure
+itself keeps.
+
+SubGNN \citep{alsentzer2020subgnn} also works on collapsed units. It keeps one vector per
+connected component of a subgraph and updates it with messages from sampled anchor patches. No
+message passes along the edges inside a component. Its structure enters only through a fixed
+similarity score between sorted degree sequences, which decides how much each anchor patch
+counts.\note{The meeting note says S2N and SubGNN ignore the structure altogether. That is true
+for S2N+0. S2N+A runs a GNN inside each subgraph (in isolation), and SubGNN uses degree
+sequences in its structure channel, so the text states the weaker, exact claim. No theorem is
+given for SubGNN: its random anchor patches make a formal statement hard.}
+
+\subsection{One label per node}
+\label{sec:onelabel}
+
+GLASS \citep{wang2022glass} keeps the whole graph and labels its nodes. For one target subgraph
+$S_i$, node $v$ gets the label $\mathbf 1[v\in V_i]$, a message-passing network runs on the
+labeled graph, and $z_i$ pools the embeddings of the nodes of $V_i$. This is exact, and with it
+GLASS can compute density and cut ratio \citep{wang2022glass}, but it needs one pass over $G$
+per subgraph. For a batch $B$ of subgraphs GLASS therefore uses the \emph{max-zero-one} label
+\begin{equation*}
+  \ell^B_v=\mathbf 1[v\in U_B],\qquad U_B=\textstyle\bigcup_{j\in B}V_j ,
+\end{equation*}
+runs the network once on $(G,X,\ell^B)$, and pools each $z_i$, $i\in B$, over its own nodes.
+
+\begin{theorem}[One shared label mixes the subgraphs of a batch]
+\label{thm:glass}
+Consider GLASS with max-zero-one labels and a batch $B$.
+\begin{enumerate}[leftmargin=*,nosep]
+  \item \emph{What the label counts.} For $i\in B$, the number of pairs $(v,u)$ with $v\in V_i$,
+        $u$ a neighbor of $v$ and $\ell^B_u=1$ is $2e(S_i)+e(V_i,\,U_B\setminus V_i)$, where the
+        second term is the number of edges between $V_i$ and the other nodes of the batch.
+  \item \emph{Inseparability.} There are instances $\I,\I'$ with two disjoint subgraphs
+        (\cref{fig:examples}a) that GLASS with $B=\{1,2\}$ cannot distinguish at $S_1$, although
+        $S_1$ has density $1$ and cut $0$ in $\I$, and density $0$ and cut $2$ in $\I'$.
+  \item \emph{Batch dependence.} In the instance $\I'$ of item 2 there is a GLASS model that
+        gives $S_1$ different representations for $B=\{1\}$ and for $B=\{1,2\}$.
+\end{enumerate}
+\end{theorem}
+
+Item 1 says how GLASS uses the edges between subgraphs: only in part. An edge to a subgraph
+that is in the batch is counted as an inside edge. An edge to a subgraph that is not in the
+batch is an ordinary boundary edge. In neither case does the model know that the edge leads to
+another subgraph, or to which one. Item 2 shows that this is not a matter of overlap: the
+guarantee for density and cut ratio is lost as soon as two subgraphs of a batch are adjacent.
+Item 3 says that the representation of a subgraph is not a function of the instance, but of
+the random batch. \citet{wang2022glass} note the conflict themselves, and report that accuracy
+drops as the batch grows.
+
+\subsection{Bags versus subgraphs}
+\label{sec:bags}
+
+Both families can be read against the simplest relative of our problem. A \emph{bag instance}
+consists of bags $B_1,\dots,B_M\subseteq V$, for example sentences as sets of words, and no
+graph. The bag graph $G_{\B}$ links two distinct nodes when some bag contains both.
+
+\begin{proposition}[Bags are the structure-free case]
+\label[proposition]{prop:bags}
+In the bag graph $G_{\B}$ with the bags as subgraphs:
+\begin{enumerate}[leftmargin=*,nosep]
+  \item every subgraph is a clique: $e(S_i)=\binom{|B_i|}{2}$ and $\cc(S_i)=1$;
+  \item every edge is an inside edge of at least one subgraph; two nodes that share no bag
+        are not adjacent;
+  \item $G_{\B}$ is a function of the bags, so every property of the instance is a function of
+        the features and the bags alone.
+\end{enumerate}
+In contrast, for fixed node sets $V_1,\dots,V_M$ on $n$ nodes there are $2^{\binom n2}$ instances,
+one for each graph on $V$. Exactly one of them is the bag graph of these sets, and a method that
+reads only the features and the node sets gives the same representations on all of them.
+\end{proposition}
+
+In a bag graph a set model loses nothing, because the graph only repeats the bags. A general
+instance differs in two ways: the inside of a subgraph can be any graph on its nodes, and there
+are edges between nodes that share no subgraph. The collapsing methods of \cref{sec:collapse}
+treat a subgraph as a bag with counts. That is exact for bags and blind beyond them.
+
+One idea from bags does carry over. In $G_{\B}$ the neighbors of a word $w$ are all the words of
+all its sentences, $N(w)=\bigcup_{i:\,w\in B_i}B_i\setminus\{w\}$. One embedding of $w$ computed
+on this graph mixes its sentences, which is the weakness of static word embeddings. A
+contextual model embeds each occurrence of $w$ from its own sentence. The method below does
+the same for nodes: an occurrence of a node in a subgraph becomes a node of its own.
+
+\section{Method}
+\label{sec:method}
+
+\begin{figure}[t]
+\centering
+\begin{tikzpicture}[
+    every node/.style={circle, draw, minimum size=5.5mm, inner sep=0pt, font=\scriptsize},
+    sa/.style={fill=blue!20}, sb/.style={fill=orange!30}, sn/.style={fill=white},
+    inE/.style={very thick}, outE/.style={dashed, gray}]
+  % original graph
+  \node[sa] (a) at (0,1.2) {$a$};
+  \node[sa] (b) at (0,0) {$b$};
+  \node[sa, draw=orange!80!black, line width=1.2pt] (c) at (1.1,0.6) {$c$};
+  \node[sb] (d) at (2.2,0.6) {$d$};
+  \node[sn] (e) at (2.2,1.8) {$e$};
+  \draw (a)--(b); \draw (b)--(c); \draw (a)--(c); \draw (c)--(d); \draw (d)--(e); \draw (a)--(e);
+  \node[draw=none, font=\footnotesize] at (1.1,-0.7) {(a) $G$};
+  % copied graph
+  \begin{scope}[xshift=3.6cm]
+    \node[sa] (a2) at (0,1.2) {$a$};
+    \node[sa] (b2) at (0,0) {$b$};
+    \node[sa] (c1) at (1.1,0.2) {$c_1$};
+    \node[sb] (c2) at (1.1,1.2) {$c_2$};
+    \node[sb] (d2) at (2.2,0.6) {$d$};
+    \node[sn] (e2) at (2.2,1.8) {$e$};
+    \draw[inE] (a2)--(b2); \draw[inE] (b2)--(c1); \draw[inE] (a2)--(c1);
+    \draw[outE] (b2)--(c2); \draw[outE] (a2)--(c2);
+    \draw[inE] (c2)--(d2); \draw[outE] (c1)--(d2);
+    \draw[outE] (d2)--(e2); \draw[outE] (a2)--(e2);
+    \node[draw=none, font=\footnotesize] at (1.1,-0.7) {(b) copied graph $\Gc$};
+  \end{scope}
+\end{tikzpicture}
+\caption{(a) Two subgraphs, $S_1=\{a,b,c\}$ (blue) and $S_2=\{c,d\}$ (orange), share node $c$.
+(b) $c$ is replaced by one copy per subgraph, $c_1\in S_1$ and $c_2\in S_2$, each with all of
+$c$'s edges. Solid edges are inside one subgraph, dashed edges are outside. The edge $b$--$c_2$
+is outside for $S_2$ although $b$--$c$ is inside $S_1$ in $G$; one mark on $c$ could not express
+both.}
+\label{fig:copies}
+\end{figure}
+
+\subsection{Copies: a node in the context of a subgraph}
+
+A contextual embedding has one vector per occurrence of a word. We do the same with nodes: the
+unit that gets an embedding is not the node $v$ but the pair $(v,i)$, the node $v$ as a member
+of the subgraph $S_i$. We build a graph $\Gc=(\Vc,\Ec)$ on these pairs, in which every node
+belongs to at most one subgraph (\cref{fig:copies}). Every membership becomes its own node, and
+every node outside all subgraphs is kept once:
+\begin{equation}
+  \Vc = \{(v,i) : v\in V_i\} \;\cup\; \{(v,\varnothing) : m(v)=0\}.
+\end{equation}
+Let $\pi(v,\cdot)=v$ map a copy to its original node, and $\pi^{-1}(v)$ be the copies of $v$.
+There are $\tilde m(v)=\max(m(v),1)$ of them. Every edge of $G$ joins every copy of one end to every copy
+of the other end:
+\begin{equation}
+  \Ec = \{\{x,y\} : x,y\in\Vc,\ \{\pi(x),\pi(y)\}\in E\}.
+\end{equation}
+Thus each copy keeps the full neighborhood of its node. An edge $\{(u,i),(v,j)\}$ is colored
+\emph{inside} if $i=j\neq\varnothing$ and \emph{outside} otherwise. We write
+$N_\inn(x)$ and $N_\out(x)$ for the inside and outside neighbors of $x$ in $\Gc$.
+
+The next theorem states what the copied graph keeps. Write $\Vc_i=\{(v,i):v\in V_i\}$ for the
+copies of $S_i$, and $\deg_{S_i}(v)$ for the number of neighbors of $v$ inside $S_i$.
+
+\begin{theorem}[Copies keep every subgraph exactly, all at once]
+\label{thm:exact}
+For the copied graph $\Gc$ of any instance:
+\begin{enumerate}[leftmargin=*,nosep]
+  \item The sets $\Vc_1,\dots,\Vc_M$ are pairwise disjoint. Hence the color of every edge is
+        fixed by the instance alone, and does not depend on a target subgraph or on a batch.
+  \item For every $i$, $\pi$ is an isomorphism from $\Vc_i$ with its inside edges onto $S_i$,
+        and no inside edge joins copies of two different subgraphs. The inside edges of $\Gc$
+        are therefore the disjoint union of $S_1,\dots,S_M$.
+  \item For every copy $x=(v,i)$,
+        $N_\inn(x)=\{(u,i):u\in N(v)\cap V_i\}$ and $N_\out(x)=\pi^{-1}(N(v))\setminus N_\inn(x)$.
+        In particular $|N_\inn(x)|=\deg_{S_i}(v)$ and
+        $|N_\out(x)|=\sum_{u\in N(v)}\tilde m(u)-\deg_{S_i}(v)$.
+\end{enumerate}
+\end{theorem}
+
+Items 1 and 2 are what the methods of \cref{sec:missing} lack. Unlike a collapse, the copied
+graph holds every inside edge of every subgraph. Unlike a shared label, it holds them for all
+subgraphs at once: the inside messages of the copy $(v,i)$ come from the members of $S_i$ that
+are neighbors of $v$ and from no other node, whichever other subgraphs contain $v$ or its
+neighbors. These are the messages that $v$ receives from its label-1 neighbors under the exact
+zero-one label of $S_i$ alone. In the bag graph of \cref{sec:bags} the inside neighbors of the
+copy $(w,i)$ are exactly $B_i\setminus\{w\}$: the copy is the word in its sentence.
+
+Item 3 states the price. A copy receives its outside messages from \emph{all} copies of its
+neighbors, so a neighbor that lies in several subgraphs is counted several times, and an
+outside node is encoded in the context of its own subgraph, not of the target. The copies are
+exact for the inside of every subgraph; for the outside they give one view that is shared by
+all subgraphs, where the exact zero-one label gives a separate view per subgraph at the cost of
+a separate pass.\note{An example of what this costs, for the advisors to decide on: let $a,b$
+be non-adjacent, $S_1=\{a,b\}$ the only subgraph. In $\I$ there is a path $a$--$w$--$b$ and a
+path $q$--$w'$--$q'$; in $\I'$ the paths are $a$--$w$--$q$ and $b$--$w'$--$q'$. $S_1$ has no
+inside edge, so the copied graph has outside edges only and the copy model cannot distinguish
+$\I$ from $\I'$ at $S_1$, while GLASS with the exact label can ($w$ has two label-1 neighbors in
+$\I$ and one in $\I'$). A membership flag on the copies would fix this example.}
+
+\subsection{Model}
+
+Every copy starts from the input vector of its original node, $h^{(0)}_{(v,i)}=x_v$. A layer of
+our model is a relational GCN \citep{schlichtkrull2018rgcn} with the two colors as relations:
+\begin{equation}
+  h^{(\ell+1)}_x = \sigma\Big( W_0^{(\ell)} h^{(\ell)}_x
+     + \sum_{c\in\{\inn,\out\}} \operatorname*{AGG}_{y\in N_c(x)} W_c^{(\ell)} h^{(\ell)}_y \Big),
+  \label{eq:layer}
+\end{equation}
+where AGG is a sum, a mean, or the symmetric GCN normalization \citep{kipf2017gcn}, applied
+separately per color. Normalization (GraphNorm \citealp{cai2021graphnorm}, batch or layer norm),
+dropout and jumping knowledge are optional and chosen per dataset. The representation of
+$S_i$ pools only its own copies,
+\begin{equation}
+  z_i = \operatorname{POOL}\big(\{h^{(L)}_{(v,i)} : v\in V_i\}\big),
+\end{equation}
+with POOL chosen among mean, sum, max, size-normalized sum ($\sum/\sqrt{|V_i|}$), and
+gated attention, and $z_i$ is fed to a linear or one-hidden-layer MLP classifier. Since the
+colors are fixed for all subgraphs, one forward pass over $\Gc$ produces every $z_i$; batches
+only decide which subgraphs enter the loss.
+
+\subsection{Exact outside messages without building $\Gc$}
+
+The copied graph has $\sum_{\{u,v\}\in E}\tilde m(u)\tilde m(v)$ edges. On datasets with many
+shared nodes this reaches $10^7$--$10^9$
+edges.\note{Report the exact edge counts of $\Gc$ per dataset in a table.} The inside edges are
+few: by \cref{thm:exact} there are exactly $\sum_i e(S_i)$ of them. The outside edges are the
+many ones, and we never materialize them.
+
+For a node $x=(u,i)$, its outside neighbors are all copies of all neighbors of $u$ in $G$, except
+the copies $(v,i)$ that are inside edges. Let $A$ be the adjacency matrix of $G$ and define the
+per-node sum of copies $\bar h_v=\sum_{y\in\pi^{-1}(v)} W_\out h_y$. Then
+\begin{equation}
+  \sum_{y\in N_\out(x)} W_\out h_y
+  = (A\bar H)_u \;-\; \sum_{y\in N_\inn(x)} W_\out h_y ,
+  \label{eq:factor}
+\end{equation}
+where $\bar H$ stacks the $\bar h_v$. The first term is one sparse product on the original graph,
+shared by all copies of $u$; the second runs over inside edges only. The outside degree needed by
+mean and GCN aggregation follows in the same way with $h\equiv 1$. The cost of a layer is
+$O\big((|E|+|\Ec_\inn|+|\Vc|)\,d\big)$, independent of the number of outside edges.
+Attention-based aggregation does not factor this way, so we do not use it. We checked
+\cref{eq:factor} against the explicit $\Gc$ on \textsc{ppi-bp}: across all aggregations the
+largest relative difference was $1.7\cdot10^{-6}$.
+
+\subsection{What the copies can express}
+
+We first show that the model reads the inside of every subgraph in one pass, and then that
+this is out of reach for any model that keeps one embedding per node.
+
+\begin{proposition}[Density for all subgraphs in one pass]
+\label[proposition]{prop:density}
+Let all nodes start from the same nonzero vector. There is a one-layer model of the form
+\cref{eq:layer} with sum aggregation and sum pooling whose representation $z_i$ determines
+$|V_i|$ and $e(S_i)$ for every subgraph $i$ at once, and hence its density.
+\end{proposition}
+
+The proof sets coordinate 1 of every copy to $1$ and coordinate 2 to its number of inside
+neighbors, which by \cref{thm:exact} is $\deg_{S_i}(v)$; the sum over $\Vc_i$ is
+$(|V_i|,2e(S_i))$. A plain GNN cannot compute $e(S_i)$ in general, since it does not know which
+neighbors are in $S_i$ \citep{wang2022glass}. GLASS can, but only when $S_i$ is labeled alone
+(\cref{thm:glass}).
+
+To compare with models that do not copy, call a model \emph{static} if it runs one
+message-passing network on $G$ itself, where the label of a node is a function of the number of
+subgraphs of the batch that contain it, the color of an edge is a function of the number of
+subgraphs of the batch that contain both of its ends, and $z_i$ pools the embeddings of the
+nodes of $V_i$. A static model has one embedding per node, like a static word embedding. Plain
+GNNs, GLASS with max-zero-one labels, and the two-color model without copies that we use as an
+ablation in \cref{sec:experiments} are all static.
+
+\begin{theorem}[One embedding per node is not enough]
+\label{thm:static}
+There are instances $\I,\I'$ with four overlapping subgraphs (\cref{fig:examples}b) such that:
+\begin{enumerate}[leftmargin=*,nosep]
+  \item no static model whose batch holds all four subgraphs can distinguish $\I$ from $\I'$ at
+        $S_1$, although $e(S_1)=1$ and $e(S'_1)=0$;
+  \item the one-layer model of \cref{prop:density} distinguishes $\I$ from $\I'$ at every
+        subgraph, in one pass.
+\end{enumerate}
+\end{theorem}
+
+In \cref{fig:examples}b the node $u$ lies in $S_1$ and in $S_3$. A static model gives $u$ one
+embedding, which must serve both. In $\I'$ the edge $u$--$w$ is inside $S_3$, and nothing in the
+single embedding of $u$ says that this edge is not inside $S_1$. With copies, $(u,1)$ and
+$(u,3)$ are two nodes: the edge is an inside edge of $(u,3)$ and an outside edge of $(u,1)$.
+The instances of \cref{thm:glass} are separated in the same way, there without any shared node.
+
+\begin{remark}[The boundary]
+\label{rem:cut}
+By \cref{thm:exact}, the outside degrees of the copies of $S_i$ sum to
+$\sum_{v\in V_i}\sum_{u\in N(v)}\tilde m(u)-2e(S_i)$. This equals $\cut(S_i)$ when no neighbor
+of a node of $S_i$ is shared. Otherwise every neighbor $u$ is counted $\tilde m(u)$ times, so
+the model sees a boundary weighted by the number of copies.
+\end{remark}
+\note{Cut ratio: the remark states what the present model computes. For an exact count the
+model needs $\deg_G(v)$, since $\cut(S_i)=\sum_{v\in V_i}\deg_G(v)-2e(S_i)$. One aggregation
+over all neighbors in which the message of a copy is divided by $\tilde m$ of its node gives
+$\deg_G(v)$, and the factored computation still applies. Decide whether to add this to the
+model or to keep it as a limitation.}
+
+\section{Experiments}
+\label{sec:experiments}
+
+\subsection{Setup}
+
+\textbf{Datasets.} We use the eight benchmarks of \citet{alsentzer2020subgnn} with the splits of
+\citet{wang2022glass} (\cref{tab:data}). \textsc{ppi-bp}: proteins in a biological process,
+labeled by cellular function. \textsc{hpo-metab} and \textsc{hpo-neuro}: sets of phenotypes of a
+rare disease in a knowledge graph, labeled by disease type (\textsc{hpo-neuro} is multi-label).
+\textsc{em-user}: the workouts of a user, labeled by gender. The four synthetic datasets
+(\textsc{density}, \textsc{cut-ratio}, \textsc{coreness}, \textsc{component}) plant subgraphs
+whose label is the named property.
+
+\begin{table}[t]
+\caption{Dataset statistics \citep{alsentzer2020subgnn,kim2024s2n}. Nodes and edges are of the
+whole graph $G$; ``size'' is the mean number of nodes per subgraph.}
+\label{tab:data}
+\centering
+\small
+\setlength{\tabcolsep}{3pt}
+\begin{tabular}{lrrrrr}
+\toprule
+Dataset & Nodes & Edges & Subgraphs & Size & Classes \\
+\midrule
+ppi-bp     & 17{,}080 & 316{,}951    & 1{,}591 & 10.2  & 6 \\
+hpo-metab  & 14{,}587 & 3{,}238{,}174 & 2{,}400 & 14.4  & 6 \\
+hpo-neuro  & 14{,}587 & 3{,}238{,}174 & 4{,}000 & 14.8  & 10 \\
+em-user    & 57{,}333 & 4{,}573{,}417 & 324     & 155.4 & 2 \\
+\midrule
+density    & 5{,}000  & 29{,}521  & 250 & 20.0 & 3 \\
+cut-ratio  & 5{,}000  & 83{,}969  & 250 & 20.0 & 3 \\
+coreness   & 5{,}000  & 118{,}785 & 221 & 20.0 & 3 \\
+component  & 19{,}555 & 43{,}701  & 250 & 74.2 & 2 \\
+\bottomrule
+\end{tabular}
+\end{table}
+
+\textbf{Inputs.} On the real datasets every node starts from the pretrained 64-dimensional
+embedding released with GLASS, fine-tuned during training. On the synthetic datasets every node
+starts from one shared learned vector, as in GLASS, so all structure must come from message
+passing. No hand-made features (degrees, edge counts, sizes) are given to the model.
+
+\textbf{Training and selection.} We use the training procedure of GLASS (its batch sizes up to a
+factor, learning-rate decay, early stopping on validation micro-F1). For each dataset we run a
+TPE search \citep{akiba2019optuna} over aggregation, pooling, hidden size, number of layers
+(1--3), learning rate, dropout, batch size, weight decay, normalization, jumping knowledge and
+classifier head (\cref{app:hpo}). Each trial is scored by the mean validation micro-F1 of three
+seeds; the three best trials are rerun on ten seeds and the one with the best ten-seed validation
+score is reported. The test set is never used for selection. We report the mean and standard
+deviation of test micro-F1 over the ten seeds.
+\note{em-user was selected from a 16-configuration grid (aggregation $\times$ pooling $\times$
+hidden size $\times$ training), not by the TPE search; ppi-bp and hpo-neuro use the hyperparameters
+of a search that also chose the edge coloring, with the coloring then fixed to inside/outside.
+Rerun all four real datasets with the single protocol before submission.}
+
+\textbf{Baselines.} MLP, GBDT, Sub2Vec \citep{adhikari2018sub2vec}, GNN-seg (a GNN on each
+subgraph cut out of $G$), SubGNN \citep{alsentzer2020subgnn}, GLASS \citep{wang2022glass} and
+S2N \citep{kim2024s2n}. Numbers are taken from the original papers. GLASS reports standard
+errors of the mean over ten seeds; we multiply them by $\sqrt{10}$ to report standard
+deviations. For S2N we report its best variant (S2N+A with GCNII and random-walk positional
+encoding).\note{Add SSNP numbers from its paper. GPEN is not in the table: no public code to
+reproduce it.}
+
+\subsection{Results}
+
+\begin{table*}[t]
+\caption{Test micro-F1 (\%), mean $\pm$ standard deviation over ten seeds. Baseline numbers are
+from the original papers. Bold: best in each column.}
+\label{tab:main}
+\centering
+\small
+\begin{tabular}{l|cccc|cccc}
+\toprule
+Method & ppi-bp & hpo-metab & hpo-neuro & em-user & density & cut-ratio & coreness & component \\
+\midrule
+MLP      & 44.5{\scriptsize$\pm$0.9} & 38.6{\scriptsize$\pm$3.5} & 40.4{\scriptsize$\pm$1.9} & 52.4{\scriptsize$\pm$6.0} & -- & -- & -- & -- \\
+GBDT     & 44.6{\scriptsize$\pm$0.0} & 40.4{\scriptsize$\pm$0.0} & 51.3{\scriptsize$\pm$0.0} & 69.4{\scriptsize$\pm$0.0} & -- & -- & -- & -- \\
+Sub2Vec  & 38.8{\scriptsize$\pm$0.3} & 47.2{\scriptsize$\pm$3.2} & 61.8{\scriptsize$\pm$0.9} & 77.9{\scriptsize$\pm$4.1} & 45.9{\scriptsize$\pm$3.8} & 35.4{\scriptsize$\pm$4.4} & 36.0{\scriptsize$\pm$6.0} & 65.7{\scriptsize$\pm$5.4} \\
+GNN-seg  & 36.1{\scriptsize$\pm$2.5} & 54.2{\scriptsize$\pm$2.8} & 64.7{\scriptsize$\pm$0.3} & 72.5{\scriptsize$\pm$0.9} & 95.2{\scriptsize$\pm$1.9} & 34.6{\scriptsize$\pm$3.5} & 59.3{\scriptsize$\pm$3.8} & \textbf{100.0}{\scriptsize$\pm$0.0} \\
+SubGNN   & 59.9{\scriptsize$\pm$2.4} & 53.7{\scriptsize$\pm$2.3} & 64.4{\scriptsize$\pm$1.9} & 81.6{\scriptsize$\pm$4.0} & 91.9{\scriptsize$\pm$1.6} & 62.9{\scriptsize$\pm$3.9} & 65.9{\scriptsize$\pm$9.2} & 95.8{\scriptsize$\pm$9.8} \\
+GLASS    & 61.9{\scriptsize$\pm$2.2} & 61.4{\scriptsize$\pm$1.6} & 68.5{\scriptsize$\pm$1.6} & 88.8{\scriptsize$\pm$1.9} & 93.0{\scriptsize$\pm$2.8} & \textbf{93.5}{\scriptsize$\pm$1.9} & \textbf{84.0}{\scriptsize$\pm$2.8} & \textbf{100.0}{\scriptsize$\pm$0.0} \\
+S2N      & \textbf{64.3}{\scriptsize$\pm$1.8} & 63.9{\scriptsize$\pm$1.7} & \textbf{68.6}{\scriptsize$\pm$0.8} & \textbf{89.0}{\scriptsize$\pm$3.1} & 93.6{\scriptsize$\pm$2.0} & 89.2{\scriptsize$\pm$2.6} & 72.6{\scriptsize$\pm$6.2} & \textbf{100.0}{\scriptsize$\pm$0.0} \\
+\midrule
+Ours     & 60.6{\scriptsize$\pm$2.3} & \textbf{65.0}{\scriptsize$\pm$2.1} & 67.6{\scriptsize$\pm$1.1} & 87.6{\scriptsize$\pm$2.5} & \textbf{98.3}{\scriptsize$\pm$1.4} & 91.4{\scriptsize$\pm$4.5} & 83.3{\scriptsize$\pm$5.4} & \textbf{100.0}{\scriptsize$\pm$0.0} \\
+\bottomrule
+\end{tabular}
+\end{table*}
+
+\Cref{tab:main} shows the results. On the synthetic datasets our model is the best on
+\textsc{density} (98.3, +4.7 over the next method) and solves \textsc{component}, as do GLASS,
+GNN-seg and S2N. On \textsc{cut-ratio} and \textsc{coreness} it is within one standard deviation
+of GLASS. On the real datasets it is the best on \textsc{hpo-metab} (65.0 vs.\ 63.9 for S2N),
+close to GLASS and S2N on \textsc{hpo-neuro} and \textsc{em-user}, and below them on
+\textsc{ppi-bp}.
+
+The \textsc{em-user} test set has 49 subgraphs, so one subgraph is worth two points of
+micro-F1, and differences of a few points there are within the seed noise.
+We also found that the released GLASS code reports, among the epochs that tie on validation
+score, the one with the best test score (\cref{app:protocol}); with the first tied epoch, as in
+our protocol, its \textsc{em-user} run drops by about two points.\note{Decide with the advisors
+whether this belongs in the paper.}
+
+\subsection{Ablation: do the copies help?}
+
+\begin{table}[t]
+\caption{Test micro-F1 (\%) with and without copies. ``No copies'' runs the same two-color
+model on $G$, with an edge inside if both ends are in a common subgraph; both rows are tuned by
+the same kind of search.}
+\label{tab:ablation}
+\centering
+\small
+\setlength{\tabcolsep}{3pt}
+\begin{tabular}{lcccc}
+\toprule
+ & ppi-bp & hpo-metab & hpo-neuro & em-user \\
+\midrule
+No copies & 55.3{\scriptsize$\pm$0.9} & 60.5{\scriptsize$\pm$2.8} & 64.6{\scriptsize$\pm$0.7} & 82.9{\scriptsize$\pm$7.3} \\
+Copies    & 60.6{\scriptsize$\pm$2.3} & 65.0{\scriptsize$\pm$2.1} & 67.6{\scriptsize$\pm$1.1} & 87.6{\scriptsize$\pm$2.5} \\
+\midrule
+Gain      & +5.3 & +4.5 & +3.0 & +4.7 \\
+\bottomrule
+\end{tabular}
+\end{table}
+
+Without copies, a node shared by two subgraphs has one embedding, and an edge between two
+members of different subgraphs must get a single color. This is a static model in the sense of
+\cref{thm:static}, the counterpart of a static word embedding. \Cref{tab:ablation} compares
+the model on $G$ with an inside/outside coloring against the model on $\Gc$. The copies improve all four
+real datasets by 3.0 to 5.3 points, and on \textsc{em-user} they also cut the standard deviation
+from 7.3 to 2.5.\note{The two rows were not selected by an identical protocol (see the note in
+Setup); rerun the no-copies row under the final protocol. Add the synthetic datasets.}
+
+\section{Limitations}
+\label{sec:limitations}
+
+The factored computation covers sum, mean and GCN-normalized aggregation but not attention.
+The number of nodes in $\Gc$ grows with $\sum_i|V_i|$, which is small on these benchmarks but
+can be large when subgraphs are big and heavily overlapping. Outside neighbors are counted once
+per copy, which weights shared outside nodes more than unshared ones (\cref{rem:cut}), and
+they are encoded in the context of their own subgraph, not of the target subgraph; the copies
+are exact for the inside of a subgraph only (\cref{thm:exact}). Our negative results concern
+what each method can represent; they do not say how much of the gap matters on a given
+dataset. Finally, as in all prior
+work, the setting is transductive; new subgraphs require adding their copies to $\Gc$.
+\note{Add runtime and memory against GLASS and S2N.}
+
+\section{Conclusion}
+\label{sec:conclusion}
+
+A node has no single role in subgraph representation: it is inside one subgraph and outside
+another. Collapsing a subgraph into one node avoids the conflict by keeping only counts, and a
+label shared by a batch avoids it by mixing the subgraphs of the batch; we showed what each
+loses. Bags are the special case in which nothing is lost, because their graph has no
+structure of its own. Our answer is the one that language models gave for words: one embedding
+per occurrence. Copying each node once per subgraph that contains it keeps the inside of every
+subgraph exactly, for all subgraphs at the same time. A two-relation GNN on the copied graph,
+computed without building it, matches or exceeds strong node-level baselines on most of the
+standard benchmarks and is best on \textsc{hpo-metab} and \textsc{density}.
+
+\section*{Software and Data}
+Code will be released at an anonymous link with the submission.\note{Anonymous repository link.}
+
+\section*{Impact Statement}
+This paper presents work whose goal is to advance the field of Machine Learning. There are many
+potential societal consequences of our work, none which we feel must be specifically
+highlighted here.
+
+\bibliography{refs}
+\bibliographystyle{icml2026}
+
+\newpage
+\appendix
+\onecolumn
+
+\section{Proofs}
+\label{app:proofs}
+
+\subsection{Message-passing networks}
+
+All node-level models in this paper are message-passing networks in the following sense. The
+input is a graph with a vector $p_v$ on every node (its features and, if there is one, its
+label) and a color $c_{uv}$ on every edge. The network computes $h^{(0)}_v=p_v$ and, for
+$t=0,\dots,L-1$,
+\begin{equation}
+  h^{(t+1)}_v=\phi_t\Big(h^{(t)}_v,\ \mset{(h^{(t)}_u,c_{uv}) : u\in N(v)},\
+     \mset{h^{(t)}_u : u\in V}\Big),
+  \label{eq:mpnn}
+\end{equation}
+where $\mset{\cdot}$ is a multiset and the $\phi_t$ are arbitrary functions. The last argument
+lets a layer use statistics of all node embeddings, as normalization layers do. Since
+$h^{(t)}_v$ can carry $p_v$ along, a layer may also use the label of the node. The
+representation of a subgraph is $z_i=\rho\big(\mset{h^{(L)}_v : v\in V_i}\big)$ for an arbitrary
+function $\rho$. GLASS has this form with $p_v=(x_v,\ell_v)$. So have plain GNNs (no labels), the
+static models of \cref{thm:static}, and our model on $\Gc$ (\cref{eq:layer}).
+
+\begin{lemma}
+\label[lemma]{lem:matching}
+Let $H$ and $H'$ be two graphs on the same node set. Assume that in both graphs every node has
+the same input vector $p$ and exactly one neighbor, and that all edges have the same color $c$.
+Then every network of the form \cref{eq:mpnn} gives all nodes of $H$ and all nodes of $H'$ the
+same embedding at every layer.
+\end{lemma}
+\begin{proof}
+By induction on $t$. For $t=0$ every embedding is $p$. Assume that every node of $H$ and of $H'$
+has the embedding $h^{(t)}$. Then for every node $v$ of either graph the three arguments of
+$\phi_t$ are $h^{(t)}$, the multiset $\mset{(h^{(t)},c)}$ with one element, and the multiset of
+$|V|$ copies of $h^{(t)}$. So $h^{(t+1)}_v$ is the same for all nodes of both graphs.
+\end{proof}
+
+\subsection{Proof of \cref{thm:collapse}}
+
+\begin{proof}
+\emph{Item 1.} The output of S2N+0 is a GNN applied to $(\hat X,\hat A)$. The vector
+$\hat x_i=\sum_{v\in V_i}\alpha_{iv}x_v$ depends on the features, on the set $V_i$ and on the
+weights $\alpha_{iv}$, which are constants or parameters attached to the pair $(i,v)$. The matrix
+$\hat A$ has the entries $e(S_i,S_j)$, and any normalization of it, such as the one of
+\citet{kim2024s2n}, is a function of $\hat A$. By assumption all of these are equal in $\I$ and
+$\I'$. So for every choice of the parameters the two inputs, and hence the two outputs, are
+equal.
+
+For the example let $M=1$ and $V=V_1=\{a,b,c,d\}$, with one feature vector for all nodes. In $\I$
+the edges are $ab,bc,cd$ (a path); in $\I'$ they are $ab,bc,ca$ (a triangle and the isolated node
+$d$). Both subgraphs have three edges, so $e(S_1,S_1)=e(S'_1,S'_1)=6$, but $\cc(S_1)=1$ and
+$\cc(S'_1)=2$.
+
+\emph{Item 2.} In S2N+A the vector $\hat x_i$ depends in addition on the graph $S_i$, through
+$\mathrm{GNN}_{\mathrm{node}}(X[V_i],S_i)$, and $S_i=S'_i$ by assumption. The rest of the
+argument is as in item 1.
+
+For the example let $M=1$, $V=\{a,b,w\}$ and $V_1=\{a,b\}$, with one feature vector for all
+nodes. In $\I$ the only edge is $ab$; in $\I'$ the edges are $ab$ and $aw$. Then $S_1=S'_1$ and
+$e(S_1,S_1)=e(S'_1,S'_1)=2$, because $w$ is in no subgraph, but $\cut(S_1)=0$ and
+$\cut(S'_1)=1$.
+\end{proof}
+
+\subsection{Proof of \cref{thm:glass}}
+
+\begin{proof}
+\emph{Item 1.} Fix $v\in V_i$. Its neighbors with label 1 are the nodes of $N(v)\cap U_B$, which
+split into $N(v)\cap V_i$ and $N(v)\cap(U_B\setminus V_i)$. Summing the sizes of the first sets
+over $v\in V_i$ gives $\sum_{v\in V_i}\deg_{S_i}(v)=2e(S_i)$. Summing the sizes of the second
+sets counts every edge between $V_i$ and $U_B\setminus V_i$ once.
+
+\emph{Item 2.} Let $V=\{a,b,c,d\}$ with one feature vector $x$ for all nodes, $V_1=\{a,b\}$ and
+$V_2=\{c,d\}$. The edges of $\I$ are $ab$ and $cd$; the edges of $\I'$ are $ac$ and $bd$. For
+$B=\{1,2\}$ we have $U_B=V$, so in both instances every node has the input $(x,1)$ and exactly
+one neighbor. By \cref{lem:matching} every network gives all nodes of both instances the same
+embedding $h$, so $z_1=\rho(\mset{h,h})=z'_1$. In $\I$ the subgraph $S_1$ is a single edge with no
+boundary edge: its density is $1$ and its cut is $0$. In $\I'$ the nodes $a,b$ are not adjacent
+and the edges $ac,bd$ leave $S_1$: its density is $0$ and its cut is $2$.
+
+\emph{Item 3.} Take the one-layer network in which $h_v$ is the number of neighbors of $v$
+with label 1, with sum pooling. In $\I'$ with $B=\{1\}$ the labels of $c$ and $d$ are 0, so
+$h_a=h_b=0$ and $z_1=0$. With $B=\{1,2\}$ all labels are 1, so $h_a=h_b=1$ and $z_1=2$.
+\end{proof}
+
+With the exact zero-one label of $S_1$ alone the two instances of item 2 are separated, since
+GLASS then computes the density \citep{wang2022glass}.
+
+\subsection{Proof of \cref{prop:bags}}
+
+\begin{proof}
+We assume that the bags are not empty. \emph{Item 1.} Two distinct nodes of $B_i$ share the bag
+$B_i$, so they are adjacent in $G_{\B}$. Hence $G_{\B}[B_i]$ is a clique; it has
+$\binom{|B_i|}{2}$ edges and is connected. \emph{Item 2.} By definition $\{u,v\}$ is an edge only
+if some bag $B_i$ contains $u$ and $v$, and then it is an inside edge of $S_i$. \emph{Item 3.}
+The definition of $G_{\B}$ uses the bags only. A property of the instance is a function of
+$(G_{\B},X,B_1,\dots,B_M)$, and so a function of $(X,B_1,\dots,B_M)$.
+
+For the last statement, an instance with given features and node sets is fixed by its graph,
+and there are $2^{\binom n2}$ graphs on $n$ labeled nodes. The bag graph of $V_1,\dots,V_M$ is one
+of them. A method that reads only the features and the node sets has the same input on all of
+these instances.
+\end{proof}
+
+\subsection{Proof of \cref{thm:exact}}
+
+\begin{proof}
+\emph{Item 1.} The nodes of $\Vc_i$ have $i$ as their second coordinate, so $\Vc_i$ and $\Vc_j$
+are disjoint for $i\neq j$. The edge $\{(u,i),(v,j)\}$ is inside exactly when
+$i=j\neq\varnothing$, which is a property of its two ends and of nothing else.
+
+\emph{Item 2.} The restriction of $\pi$ to $\Vc_i$ is the bijection $(v,i)\mapsto v$ onto $V_i$.
+For $u,v\in V_i$, the definition of $\Ec$ gives $\{(u,i),(v,i)\}\in\Ec$ exactly when
+$\{u,v\}\in E$, and every such edge is inside, since its ends have the same index $i$. So $\pi$
+maps the inside edges within $\Vc_i$ one-to-one onto $E(S_i)$. An inside edge has two ends with
+the same index $i\neq\varnothing$, so both ends lie in the same $\Vc_i$. Hence the inside edges
+of $\Gc$ are the disjoint union of the graphs $S_i$, and there are $\sum_i e(S_i)$ of them.
+
+\emph{Item 3.} By the definition of $\Ec$, the neighbors of $x=(v,i)$ are the nodes $y\in\Vc$
+with $\pi(y)\in N(v)$, that is, $\pi^{-1}(N(v))$. A neighbor $y=(u,j)$ is an inside neighbor
+exactly when $j=i$, and $(u,i)$ is a node of $\Vc$ exactly when $u\in V_i$. This gives
+$N_\inn(x)$; all other neighbors are outside. For the sizes,
+$|N_\inn(x)|=|N(v)\cap V_i|=\deg_{S_i}(v)$ and
+$|\pi^{-1}(N(v))|=\sum_{u\in N(v)}\tilde m(u)$.
+\end{proof}
+
+\subsection{Proof of \cref{prop:density}}
+
+\begin{proof}
+Let $x\neq 0$ be the common input vector. Since $x\neq0$, there are matrices $W_0$ and $W_\inn$
+with $W_0x=(1,0)$ and $W_\inn x=(0,1)$. Take $W_\out=0$, sum aggregation and a ReLU. Then
+\cref{eq:layer} gives $h_{(v,i)}=(1,|N_\inn((v,i))|)=(1,\deg_{S_i}(v))$ by item 3 of
+\cref{thm:exact}. Sum pooling over the copies of $S_i$ gives
+$z_i=\big(|V_i|,\sum_{v\in V_i}\deg_{S_i}(v)\big)=(|V_i|,2e(S_i))$. The same weights serve all
+subgraphs.
+\end{proof}
+
+\subsection{Proof of \cref{thm:static}}
+
+\begin{proof}
+Let $V=\{u,v,w,t\}$ with one feature vector for all nodes, and
+$V_1=\{u,v\}$, $V_2=\{w,t\}$, $V_3=\{u,w\}$, $V_4=\{v,t\}$. The edges of $\I$ are $uv$ and $wt$;
+the edges of $\I'$ are $uw$ and $vt$.
+
+\emph{Item 1.} Let the batch hold all four subgraphs. Every node lies in exactly two of them,
+so all nodes of both instances get the same label. In $\I$ the two ends of $uv$ lie together in
+exactly one subgraph, $S_1$, and the two ends of $wt$ in exactly one, $S_2$. In $\I'$ the same
+holds for $uw$ with $S_3$ and for $vt$ with $S_4$. So all edges of both instances get the same
+color. Every node has exactly one neighbor. By \cref{lem:matching} all nodes of both instances
+get the same embedding $h$, so $z_1=\rho(\mset{h,h})=z'_1$. But $e(S_1)=1$, since $uv$ is an edge
+of $\I$, and $e(S'_1)=0$.
+
+\emph{Item 2.} By item 2 of \cref{thm:exact}, the inside edges of a copied graph are the
+disjoint union of its subgraphs. In $\I$ these are one edge in $S_1$, one edge in $S_2$ and none
+in $S_3,S_4$; in $\I'$ none in $S_1,S_2$ and one edge in each of $S_3,S_4$. The model of
+\cref{prop:density} gives $z_i=(2,2e(S_i))$, that is $(2,2),(2,2),(2,0),(2,0)$ for
+$i=1,\dots,4$ in $\I$ and $(2,0),(2,0),(2,2),(2,2)$ in $\I'$. The two instances differ at every
+subgraph, and all eight values come from one pass per instance.
+\end{proof}
+
+The instances of \cref{thm:glass} have no shared node, so there the copied graph is $G$ itself
+with $ab$ and $cd$ colored inside in $\I$, and $ac$ and $bd$ colored outside in $\I'$. The same
+model gives $z_1=(2,2)$ in $\I$ and $z_1=(2,0)$ in $\I'$.
+
+\section{Hyperparameter Search}
+\label{app:hpo}
+
+\Cref{tab:space} lists the search space. Batch size is a multiple of GLASS's batch size for the
+dataset. The search ran 160 trials on each real dataset (80 on \textsc{hpo-neuro}) and 300 on each
+synthetic dataset, with median pruning on the first seed.\note{Check trial counts against the
+final runs; add the chosen configuration of each dataset.}
+
+\begin{table}[h]
+\caption{Search space.}
+\label{tab:space}
+\centering
+\small
+\begin{tabular}{ll}
+\toprule
+Hyperparameter & Values \\
+\midrule
+Aggregation & sum, mean, GCN \\
+Pooling & mean, sum, max, size-normalized sum, gated attention, multi-statistic \\
+Hidden size & \{32, 64, 128, 256\} (real), \{8, 16, 32, 64, 128\} (synthetic) \\
+Layers & 1--3 \\
+Learning rate & $10^{-4}$--$10^{-2}$ (log scale) \\
+Message dropout, input dropout & 0--0.6, step 0.1 \\
+Batch size & $\times 0.5$, $\times 1$, $\times 2$ GLASS's \\
+Weight decay & 0, $10^{-5}$, $10^{-4}$, $10^{-3}$ \\
+Normalization & GraphNorm, batch, layer, none \\
+Jumping knowledge & yes, no \\
+Classifier & linear, MLP with 64 hidden units \\
+\bottomrule
+\end{tabular}
+\end{table}
+
+\section{Evaluation Protocol}
+\label{app:protocol}
+
+We pick the epoch with the best validation micro-F1 and break ties by the lower validation loss.
+The released GLASS evaluation reports the best test score among the epochs that tie on
+validation. Replaying our reproduction logs of GLASS with the first tied epoch instead changes
+\textsc{em-user} from 88.2 to 86.1 and \textsc{ppi-bp} from 61.3 to 60.8; the other datasets
+change by less than one point, except \textsc{component} (100 to 97.6) and \textsc{coreness}
+(83.1 to 80.5).\note{Verify these numbers and the code line before including.}
+
+\end{document}

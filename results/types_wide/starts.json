@@ -1,0 +1,1363 @@
+{
+ "hpo_neuro": {
+  "ours": [
+   {
+    "label": "paper",
+    "params": {
+     "input_dropout": 0.5,
+     "norm": "batch",
+     "residual": false,
+     "lr": 0.0015441023748657102,
+     "batch": 2.0,
+     "weight_decay": 0.001,
+     "pooling": "size",
+     "jk": false,
+     "head": 64,
+     "aggregation": "gcn",
+     "dropout": 0.5,
+     "hidden": 256,
+     "layers": 1
+    }
+   },
+   {
+    "label": "hpo_types_10",
+    "params": {
+     "input_dropout": 0.6,
+     "norm": "graph",
+     "residual": true,
+     "lr": 0.005458193665418391,
+     "batch": 1.0,
+     "weight_decay": 0.0,
+     "pooling": "mean",
+     "jk": false,
+     "head": 0,
+     "aggregation": "gcn",
+     "dropout": 0.30000000000000004,
+     "hidden": 64,
+     "layers": 3
+    }
+   },
+   {
+    "label": "hpo_types_2",
+    "params": {
+     "input_dropout": 0.5,
+     "norm": "none",
+     "residual": false,
+     "lr": 0.008044480865895105,
+     "batch": 2.0,
+     "weight_decay": 0.001,
+     "pooling": "gated_attn",
+     "jk": true,
+     "head": 0,
+     "aggregation": "mean",
+     "dropout": 0.30000000000000004,
+     "hidden": 128,
+     "layers": 1
+    }
+   }
+  ],
+  "gat": [
+   {
+    "label": "hpo_types_22",
+    "params": {
+     "input_dropout": 0.6,
+     "norm": "graph",
+     "heads": 1,
+     "residual": false,
+     "lr": 0.003457023136012595,
+     "batch": 1.0,
+     "weight_decay": 0.0,
+     "pooling": "mean",
+     "jk": false,
+     "head": 0,
+     "dropout": 0.2,
+     "hidden": 128,
+     "attn_dropout": 0.4,
+     "layers": 4
+    }
+   },
+   {
+    "label": "hpo_types_3",
+    "params": {
+     "input_dropout": 0.5,
+     "norm": "graph",
+     "heads": 1,
+     "residual": true,
+     "lr": 0.002505870079649552,
+     "batch": 1.0,
+     "weight_decay": 0.0,
+     "pooling": "mean",
+     "jk": false,
+     "head": 0,
+     "dropout": 0.2,
+     "hidden": 128,
+     "attn_dropout": 0.1,
+     "layers": 4
+    }
+   },
+   {
+    "label": "hpo_types_37",
+    "params": {
+     "input_dropout": 0.6,
+     "norm": "graph",
+     "heads": 1,
+     "residual": false,
+     "lr": 0.005153151177095801,
+     "batch": 1.0,
+     "weight_decay": 0.0,
+     "pooling": "sum",
+     "jk": false,
+     "head": 0,
+     "dropout": 0.1,
+     "hidden": 128,
+     "attn_dropout": 0.4,
+     "layers": 4
+    }
+   }
+  ],
+  "gin": [
+   {
+    "label": "hpo_types_4",
+    "params": {
+     "input_dropout": 0.30000000000000004,
+     "norm": "graph",
+     "residual": false,
+     "lr": 0.0038322168504927897,
+     "batch": 0.5,
+     "weight_decay": 0.001,
+     "pooling": "mean",
+     "jk": false,
+     "head": 64,
+     "dropout": 0.30000000000000004,
+     "hidden": 256,
+     "layers": 2
+    }
+   }
+  ],
+  "sage": [
+   {
+    "label": "hpo_types_5",
+    "params": {
+     "input_dropout": 0.5,
+     "norm": "graph",
+     "residual": false,
+     "lr": 0.002482318741925866,
+     "batch": 1.0,
+     "weight_decay": 0.0001,
+     "pooling": "mean",
+     "jk": true,
+     "head": 64,
+     "dropout": 0.30000000000000004,
+     "hidden": 32,
+     "layers": 1
+    }
+   },
+   {
+    "label": "hpo_types_8",
+    "params": {
+     "input_dropout": 0.4,
+     "norm": "layer",
+     "residual": false,
+     "lr": 0.0002616697456085449,
+     "batch": 1.0,
+     "weight_decay": 0.0001,
+     "pooling": "mean",
+     "jk": true,
+     "head": 0,
+     "dropout": 0.1,
+     "hidden": 256,
+     "layers": 1
+    }
+   }
+  ],
+  "sgc": [
+   {
+    "label": "hpo_types_6",
+    "params": {
+     "input_dropout": 0.5,
+     "norm": "graph",
+     "residual": false,
+     "lr": 0.002482318741925866,
+     "batch": 1.0,
+     "weight_decay": 0.0001,
+     "pooling": "mean",
+     "jk": true,
+     "head": 64,
+     "dropout": 0.30000000000000004,
+     "hidden": 32,
+     "layers": 1
+    }
+   },
+   {
+    "label": "hpo_types_19",
+    "params": {
+     "input_dropout": 0.5,
+     "norm": "graph",
+     "residual": true,
+     "lr": 0.0006992379566603753,
+     "batch": 1.0,
+     "weight_decay": 0.001,
+     "pooling": "size",
+     "jk": false,
+     "head": 0,
+     "dropout": 0.2,
+     "hidden": 128,
+     "layers": 2
+    }
+   },
+   {
+    "label": "hpo_types_26",
+    "params": {
+     "input_dropout": 0.4,
+     "norm": "graph",
+     "residual": true,
+     "lr": 0.0023744291886418976,
+     "batch": 1.0,
+     "weight_decay": 0.0,
+     "pooling": "multistat",
+     "jk": false,
+     "head": 0,
+     "dropout": 0.0,
+     "hidden": 128,
+     "layers": 3
+    }
+   }
+  ]
+ },
+ "em_user": {
+  "ours": [
+   {
+    "label": "paper",
+    "params": {
+     "input_dropout": 0.0,
+     "norm": "none",
+     "residual": false,
+     "lr": 0.001,
+     "batch": 1.0,
+     "weight_decay": 0.0,
+     "pooling": "mean",
+     "jk": true,
+     "head": 64,
+     "aggregation": "gcn",
+     "dropout": 0.5,
+     "hidden": 128,
+     "recipe": "full",
+     "layers": 1
+    }
+   },
+   {
+    "label": "hpo_types_2",
+    "params": {
+     "input_dropout": 0.0,
+     "norm": "graph",
+     "residual": false,
+     "lr": 0.00102073433110746,
+     "batch": 1.0,
+     "weight_decay": 0.0001,
+     "pooling": "size",
+     "jk": false,
+     "head": 64,
+     "aggregation": "mean",
+     "dropout": 0.4,
+     "hidden": 128,
+     "recipe": "full",
+     "layers": 2
+    }
+   },
+   {
+    "label": "hpo_types_21",
+    "params": {
+     "input_dropout": 0.30000000000000004,
+     "norm": "batch",
+     "residual": true,
+     "lr": 0.004863883016446418,
+     "batch": 0.5,
+     "weight_decay": 0.001,
+     "pooling": "mean",
+     "jk": true,
+     "head": 64,
+     "aggregation": "sum",
+     "dropout": 0.4,
+     "hidden": 256,
+     "recipe": "full",
+     "layers": 2
+    }
+   }
+  ],
+  "gat": [
+   {
+    "label": "hpo_types_98",
+    "params": {
+     "input_dropout": 0.4,
+     "norm": "none",
+     "heads": 4,
+     "recipe": "glass",
+     "residual": true,
+     "lr": 0.0074608261765331755,
+     "batch": 1.0,
+     "weight_decay": 0.001,
+     "pooling": "mean",
+     "jk": false,
+     "head": 64,
+     "dropout": 0.1,
+     "hidden": 256,
+     "attn_dropout": 0.1,
+     "layers": 3
+    }
+   },
+   {
+    "label": "hpo_types_55",
+    "params": {
+     "input_dropout": 0.30000000000000004,
+     "norm": "none",
+     "heads": 4,
+     "recipe": "full",
+     "residual": true,
+     "lr": 0.006063908758967914,
+     "batch": 1.0,
+     "weight_decay": 0.001,
+     "pooling": "mean",
+     "jk": false,
+     "head": 64,
+     "dropout": 0.30000000000000004,
+     "hidden": 256,
+     "attn_dropout": 0.1,
+     "layers": 3
+    }
+   },
+   {
+    "label": "hpo_types_58",
+    "params": {
+     "input_dropout": 0.4,
+     "norm": "none",
+     "heads": 4,
+     "recipe": "full",
+     "residual": true,
+     "lr": 0.0016918359852313345,
+     "batch": 1.0,
+     "weight_decay": 0.001,
+     "pooling": "mean",
+     "jk": false,
+     "head": 64,
+     "dropout": 0.6,
+     "hidden": 256,
+     "attn_dropout": 0.1,
+     "layers": 2
+    }
+   }
+  ],
+  "gin": [
+   {
+    "label": "hpo_types_27",
+    "params": {
+     "input_dropout": 0.6,
+     "norm": "graph",
+     "residual": true,
+     "lr": 0.005617129056905544,
+     "batch": 0.5,
+     "weight_decay": 0.001,
+     "pooling": "mean",
+     "jk": false,
+     "head": 64,
+     "dropout": 0.5,
+     "hidden": 256,
+     "recipe": "full",
+     "layers": 2
+    }
+   },
+   {
+    "label": "hpo_types_4",
+    "params": {
+     "input_dropout": 0.5,
+     "norm": "graph",
+     "residual": false,
+     "lr": 0.0035998001227445747,
+     "batch": 1.0,
+     "weight_decay": 0.0,
+     "pooling": "mean",
+     "jk": false,
+     "head": 64,
+     "dropout": 0.2,
+     "hidden": 32,
+     "recipe": "glass",
+     "layers": 1
+    }
+   }
+  ],
+  "sage": [
+   {
+    "label": "hpo_types_5",
+    "params": {
+     "input_dropout": 0.2,
+     "norm": "graph",
+     "residual": false,
+     "lr": 0.0001559440429991103,
+     "batch": 2.0,
+     "weight_decay": 0.0,
+     "pooling": "mean",
+     "jk": false,
+     "head": 64,
+     "dropout": 0.1,
+     "hidden": 32,
+     "recipe": "glass",
+     "layers": 1
+    }
+   },
+   {
+    "label": "hpo_types_24",
+    "params": {
+     "input_dropout": 0.4,
+     "norm": "graph",
+     "residual": true,
+     "lr": 0.004152144101932438,
+     "batch": 0.5,
+     "weight_decay": 0.001,
+     "pooling": "size",
+     "jk": false,
+     "head": 64,
+     "dropout": 0.30000000000000004,
+     "hidden": 128,
+     "recipe": "full",
+     "layers": 2
+    }
+   }
+  ],
+  "sgc": [
+   {
+    "label": "hpo_types_30",
+    "params": {
+     "input_dropout": 0.30000000000000004,
+     "norm": "graph",
+     "residual": true,
+     "lr": 0.0010676814231830277,
+     "batch": 0.5,
+     "weight_decay": 0.001,
+     "pooling": "mean",
+     "jk": false,
+     "head": 0,
+     "dropout": 0.5,
+     "hidden": 256,
+     "recipe": "full",
+     "layers": 2
+    }
+   },
+   {
+    "label": "hpo_types_6",
+    "params": {
+     "input_dropout": 0.1,
+     "norm": "batch",
+     "residual": false,
+     "lr": 0.0004931784354603502,
+     "batch": 2.0,
+     "weight_decay": 0.0,
+     "pooling": "mean",
+     "jk": false,
+     "head": 0,
+     "dropout": 0.6,
+     "hidden": 32,
+     "recipe": "glass",
+     "layers": 2
+    }
+   }
+  ]
+ },
+ "hpo_metab": {
+  "ours": [
+   {
+    "label": "paper",
+    "params": {
+     "input_dropout": 0.5,
+     "norm": "graph",
+     "residual": false,
+     "lr": 0.0039021944040228697,
+     "batch": 2.0,
+     "weight_decay": 0.0,
+     "pooling": "gated_attn",
+     "jk": false,
+     "head": 0,
+     "aggregation": "sum",
+     "dropout": 0.2,
+     "hidden": 64,
+     "layers": 1
+    }
+   },
+   {
+    "label": "hpo_types_41",
+    "params": {
+     "input_dropout": 0.1,
+     "norm": "graph",
+     "residual": true,
+     "lr": 0.004631260346044665,
+     "batch": 2.0,
+     "weight_decay": 0.0,
+     "pooling": "sum",
+     "jk": true,
+     "head": 0,
+     "aggregation": "sum",
+     "dropout": 0.5,
+     "hidden": 256,
+     "layers": 3
+    }
+   },
+   {
+    "label": "hpo_types_12",
+    "params": {
+     "input_dropout": 0.0,
+     "norm": "batch",
+     "residual": true,
+     "lr": 0.0031570494073340015,
+     "batch": 2.0,
+     "weight_decay": 0.0,
+     "pooling": "sum",
+     "jk": true,
+     "head": 0,
+     "aggregation": "sum",
+     "dropout": 0.6,
+     "hidden": 256,
+     "layers": 4
+    }
+   }
+  ],
+  "gat": [
+   {
+    "label": "hpo_types_45",
+    "params": {
+     "input_dropout": 0.5,
+     "norm": "graph",
+     "heads": 4,
+     "residual": true,
+     "lr": 0.0011055609409571178,
+     "batch": 1.0,
+     "weight_decay": 0.0,
+     "pooling": "mean",
+     "jk": false,
+     "head": 0,
+     "dropout": 0.30000000000000004,
+     "hidden": 64,
+     "attn_dropout": 0.2,
+     "layers": 2
+    }
+   },
+   {
+    "label": "hpo_types_3",
+    "params": {
+     "input_dropout": 0.5,
+     "norm": "graph",
+     "heads": 1,
+     "residual": true,
+     "lr": 0.002505870079649552,
+     "batch": 1.0,
+     "weight_decay": 0.0,
+     "pooling": "mean",
+     "jk": false,
+     "head": 0,
+     "dropout": 0.2,
+     "hidden": 128,
+     "attn_dropout": 0.1,
+     "layers": 4
+    }
+   },
+   {
+    "label": "hpo_types_42",
+    "params": {
+     "input_dropout": 0.4,
+     "norm": "layer",
+     "heads": 2,
+     "residual": false,
+     "lr": 0.0007283775515738607,
+     "batch": 2.0,
+     "weight_decay": 0.0,
+     "pooling": "size",
+     "jk": true,
+     "head": 0,
+     "dropout": 0.1,
+     "hidden": 128,
+     "attn_dropout": 0.2,
+     "layers": 2
+    }
+   }
+  ],
+  "gin": [
+   {
+    "label": "hpo_types_4",
+    "params": {
+     "input_dropout": 0.30000000000000004,
+     "norm": "graph",
+     "residual": false,
+     "lr": 0.0038322168504927897,
+     "batch": 0.5,
+     "weight_decay": 0.001,
+     "pooling": "mean",
+     "jk": false,
+     "head": 64,
+     "dropout": 0.30000000000000004,
+     "hidden": 256,
+     "layers": 2
+    }
+   }
+  ],
+  "sage": [
+   {
+    "label": "hpo_types_5",
+    "params": {
+     "input_dropout": 0.5,
+     "norm": "batch",
+     "residual": false,
+     "lr": 0.002267947900021111,
+     "batch": 0.5,
+     "weight_decay": 0.001,
+     "pooling": "size",
+     "jk": true,
+     "head": 0,
+     "dropout": 0.1,
+     "hidden": 256,
+     "layers": 1
+    }
+   },
+   {
+    "label": "hpo_types_8",
+    "params": {
+     "input_dropout": 0.4,
+     "norm": "layer",
+     "residual": false,
+     "lr": 0.0002616697456085449,
+     "batch": 1.0,
+     "weight_decay": 0.0001,
+     "pooling": "mean",
+     "jk": true,
+     "head": 0,
+     "dropout": 0.1,
+     "hidden": 256,
+     "layers": 1
+    }
+   }
+  ],
+  "sgc": [
+   {
+    "label": "hpo_types_6",
+    "params": {
+     "input_dropout": 0.6,
+     "norm": "none",
+     "residual": true,
+     "lr": 0.008972612866432512,
+     "batch": 1.0,
+     "weight_decay": 0.0001,
+     "pooling": "sum",
+     "jk": true,
+     "head": 0,
+     "dropout": 0.30000000000000004,
+     "hidden": 256,
+     "layers": 1
+    }
+   }
+  ]
+ },
+ "cut_ratio": {
+  "ours": [
+   {
+    "label": "paper",
+    "params": {
+     "input_dropout": 0.3,
+     "norm": "graph",
+     "residual": false,
+     "lr": 0.007499091798140278,
+     "batch": 2.0,
+     "weight_decay": 0.0,
+     "pooling": "size",
+     "jk": true,
+     "head": 0,
+     "aggregation": "sum",
+     "dropout": 0.1,
+     "hidden": 8,
+     "layers": 2
+    }
+   },
+   {
+    "label": "hpo_types_39",
+    "params": {
+     "input_dropout": 0.2,
+     "norm": "graph",
+     "residual": true,
+     "lr": 0.0008879306816069241,
+     "batch": 1.0,
+     "weight_decay": 0.0,
+     "pooling": "sum",
+     "jk": false,
+     "head": 0,
+     "aggregation": "sum",
+     "dropout": 0.0,
+     "hidden": 128,
+     "layers": 2
+    }
+   },
+   {
+    "label": "hpo_types_32",
+    "params": {
+     "input_dropout": 0.0,
+     "norm": "graph",
+     "residual": true,
+     "lr": 0.0007873214237620788,
+     "batch": 1.0,
+     "weight_decay": 0.0,
+     "pooling": "sum",
+     "jk": true,
+     "head": 64,
+     "aggregation": "sum",
+     "dropout": 0.4,
+     "hidden": 16,
+     "layers": 2
+    }
+   }
+  ],
+  "gat": [
+   {
+    "label": "hpo_types_3",
+    "params": {
+     "input_dropout": 0.2,
+     "norm": "graph",
+     "heads": 1,
+     "lr": 0.0040698999633347,
+     "batch": 2.0,
+     "weight_decay": 0.0001,
+     "pooling": "mean",
+     "jk": true,
+     "head": 0,
+     "dropout": 0.0,
+     "hidden": 16,
+     "layers": 4
+    }
+   },
+   {
+    "label": "hpo_types_8",
+    "params": {
+     "input_dropout": 0.1,
+     "norm": "none",
+     "heads": 2,
+     "lr": 0.00015998881492631506,
+     "batch": 0.5,
+     "weight_decay": 0.001,
+     "pooling": "multistat",
+     "jk": false,
+     "head": 64,
+     "dropout": 0.1,
+     "hidden": 64,
+     "layers": 4
+    }
+   },
+   {
+    "label": "hpo_types_7",
+    "params": {
+     "input_dropout": 0.5,
+     "norm": "batch",
+     "heads": 2,
+     "lr": 0.00010975815419380165,
+     "batch": 1.0,
+     "weight_decay": 1e-05,
+     "pooling": "size",
+     "jk": false,
+     "head": 64,
+     "dropout": 0.5,
+     "hidden": 64,
+     "layers": 1
+    }
+   }
+  ],
+  "gin": [
+   {
+    "label": "hpo_types_90",
+    "params": {
+     "input_dropout": 0.1,
+     "norm": "graph",
+     "residual": false,
+     "lr": 0.006108384026177656,
+     "batch": 1.0,
+     "weight_decay": 1e-05,
+     "pooling": "mean",
+     "jk": false,
+     "head": 0,
+     "dropout": 0.0,
+     "hidden": 128,
+     "layers": 1
+    }
+   },
+   {
+    "label": "hpo_types_93",
+    "params": {
+     "input_dropout": 0.0,
+     "norm": "graph",
+     "residual": false,
+     "lr": 0.007084962501655715,
+     "batch": 1.0,
+     "weight_decay": 0.0,
+     "pooling": "mean",
+     "jk": false,
+     "head": 0,
+     "dropout": 0.0,
+     "hidden": 128,
+     "layers": 1
+    }
+   },
+   {
+    "label": "hpo_types_110",
+    "params": {
+     "input_dropout": 0.0,
+     "norm": "graph",
+     "residual": false,
+     "lr": 0.005417770358838064,
+     "batch": 1.0,
+     "weight_decay": 0.0,
+     "pooling": "mean",
+     "jk": false,
+     "head": 0,
+     "dropout": 0.0,
+     "hidden": 64,
+     "layers": 1
+    }
+   }
+  ],
+  "sage": [
+   {
+    "label": "hpo_types_5",
+    "params": {
+     "input_dropout": 0.6,
+     "norm": "graph",
+     "residual": false,
+     "lr": 0.0011423254155608373,
+     "batch": 1.0,
+     "weight_decay": 0.001,
+     "pooling": "mean",
+     "jk": true,
+     "head": 0,
+     "dropout": 0.30000000000000004,
+     "hidden": 64,
+     "layers": 4
+    }
+   }
+  ],
+  "sgc": [
+   {
+    "label": "hpo_types_226",
+    "params": {
+     "input_dropout": 0.30000000000000004,
+     "norm": "graph",
+     "residual": false,
+     "lr": 0.003826706507966234,
+     "batch": 1.0,
+     "weight_decay": 0.001,
+     "pooling": "gated_attn",
+     "jk": false,
+     "head": 64,
+     "dropout": 0.0,
+     "hidden": 32,
+     "layers": 1
+    }
+   },
+   {
+    "label": "hpo_types_34",
+    "params": {
+     "input_dropout": 0.0,
+     "norm": "graph",
+     "residual": true,
+     "lr": 0.006763525376257949,
+     "batch": 1.0,
+     "weight_decay": 0.0,
+     "pooling": "gated_attn",
+     "jk": false,
+     "head": 0,
+     "dropout": 0.1,
+     "hidden": 32,
+     "layers": 3
+    }
+   },
+   {
+    "label": "hpo_types_25",
+    "params": {
+     "input_dropout": 0.0,
+     "norm": "graph",
+     "residual": false,
+     "lr": 0.0009838782118971078,
+     "batch": 2.0,
+     "weight_decay": 0.0,
+     "pooling": "gated_attn",
+     "jk": false,
+     "head": 0,
+     "dropout": 0.5,
+     "hidden": 32,
+     "layers": 2
+    }
+   }
+  ]
+ },
+ "ppi_bp": {
+  "ours": [
+   {
+    "label": "paper",
+    "params": {
+     "input_dropout": 0.5,
+     "norm": "layer",
+     "residual": false,
+     "lr": 0.0017328082091023654,
+     "batch": 2.0,
+     "weight_decay": 1e-05,
+     "pooling": "multistat",
+     "jk": true,
+     "head": 64,
+     "aggregation": "gcn",
+     "dropout": 0.6,
+     "hidden": 32,
+     "layers": 2
+    }
+   },
+   {
+    "label": "hpo_types_53",
+    "params": {
+     "input_dropout": 0.5,
+     "norm": "graph",
+     "residual": false,
+     "lr": 0.0025417383678745867,
+     "batch": 1.0,
+     "weight_decay": 0.0,
+     "pooling": "mean",
+     "jk": true,
+     "head": 64,
+     "aggregation": "gcn",
+     "dropout": 0.5,
+     "hidden": 32,
+     "layers": 3
+    }
+   },
+   {
+    "label": "hpo_types_63",
+    "params": {
+     "input_dropout": 0.4,
+     "norm": "graph",
+     "residual": true,
+     "lr": 0.0012579901695481707,
+     "batch": 1.0,
+     "weight_decay": 0.0,
+     "pooling": "mean",
+     "jk": true,
+     "head": 64,
+     "aggregation": "mean",
+     "dropout": 0.5,
+     "hidden": 32,
+     "layers": 1
+    }
+   }
+  ],
+  "gat": [
+   {
+    "label": "hpo_types_311",
+    "params": {
+     "input_dropout": 0.6,
+     "norm": "graph",
+     "heads": 2,
+     "lr": 0.002144814201797252,
+     "batch": 2.0,
+     "weight_decay": 1e-05,
+     "pooling": "multistat",
+     "jk": false,
+     "head": 0,
+     "dropout": 0.6,
+     "hidden": 32,
+     "layers": 2
+    }
+   },
+   {
+    "label": "hpo_types_215",
+    "params": {
+     "input_dropout": 0.6,
+     "norm": "graph",
+     "heads": 2,
+     "lr": 0.0012494529474857518,
+     "batch": 1.0,
+     "weight_decay": 1e-05,
+     "pooling": "mean",
+     "jk": false,
+     "head": 0,
+     "dropout": 0.30000000000000004,
+     "hidden": 64,
+     "layers": 2
+    }
+   },
+   {
+    "label": "hpo_types_9",
+    "params": {
+     "input_dropout": 0.4,
+     "norm": "layer",
+     "heads": 4,
+     "lr": 0.0011130024156730638,
+     "batch": 0.5,
+     "weight_decay": 1e-05,
+     "pooling": "gated_attn",
+     "jk": true,
+     "head": 64,
+     "dropout": 0.0,
+     "hidden": 128,
+     "layers": 2
+    }
+   }
+  ],
+  "gin": [
+   {
+    "label": "hpo_types_4",
+    "params": {
+     "input_dropout": 0.5,
+     "norm": "batch",
+     "residual": false,
+     "lr": 0.002267947900021111,
+     "batch": 0.5,
+     "weight_decay": 0.001,
+     "pooling": "size",
+     "jk": true,
+     "head": 0,
+     "dropout": 0.1,
+     "hidden": 256,
+     "layers": 1
+    }
+   },
+   {
+    "label": "hpo_types_8",
+    "params": {
+     "input_dropout": 0.0,
+     "norm": "batch",
+     "residual": true,
+     "lr": 0.0007537078298264387,
+     "batch": 2.0,
+     "weight_decay": 1e-05,
+     "pooling": "mean",
+     "jk": false,
+     "head": 64,
+     "dropout": 0.6,
+     "hidden": 256,
+     "layers": 3
+    }
+   }
+  ],
+  "sage": [
+   {
+    "label": "hpo_types_46",
+    "params": {
+     "input_dropout": 0.5,
+     "norm": "graph",
+     "residual": true,
+     "lr": 0.0015651604104093156,
+     "batch": 1.0,
+     "weight_decay": 0.0,
+     "pooling": "mean",
+     "jk": true,
+     "head": 64,
+     "dropout": 0.5,
+     "hidden": 32,
+     "layers": 1
+    }
+   },
+   {
+    "label": "hpo_types_5",
+    "params": {
+     "input_dropout": 0.5,
+     "norm": "batch",
+     "residual": false,
+     "lr": 0.002267947900021111,
+     "batch": 0.5,
+     "weight_decay": 0.001,
+     "pooling": "size",
+     "jk": true,
+     "head": 0,
+     "dropout": 0.1,
+     "hidden": 256,
+     "layers": 1
+    }
+   }
+  ],
+  "sgc": [
+   {
+    "label": "hpo_types_344",
+    "params": {
+     "input_dropout": 0.6,
+     "norm": "graph",
+     "residual": true,
+     "lr": 0.002124150385488424,
+     "batch": 1.0,
+     "weight_decay": 0.0001,
+     "pooling": "mean",
+     "jk": false,
+     "head": 0,
+     "dropout": 0.6,
+     "hidden": 32,
+     "layers": 2
+    }
+   },
+   {
+    "label": "hpo_types_129",
+    "params": {
+     "input_dropout": 0.6,
+     "norm": "graph",
+     "residual": true,
+     "lr": 0.0021506686504149464,
+     "batch": 1.0,
+     "weight_decay": 1e-05,
+     "pooling": "mean",
+     "jk": false,
+     "head": 0,
+     "dropout": 0.4,
+     "hidden": 32,
+     "layers": 2
+    }
+   },
+   {
+    "label": "hpo_types_178",
+    "params": {
+     "input_dropout": 0.6,
+     "norm": "graph",
+     "residual": true,
+     "lr": 0.0019612092664027837,
+     "batch": 1.0,
+     "weight_decay": 1e-05,
+     "pooling": "mean",
+     "jk": false,
+     "head": 0,
+     "dropout": 0.4,
+     "hidden": 32,
+     "layers": 2
+    }
+   }
+  ]
+ },
+ "coreness": {
+  "ours": [
+   {
+    "label": "paper",
+    "params": {
+     "input_dropout": 0.1,
+     "norm": "graph",
+     "residual": false,
+     "lr": 0.0030092852017063482,
+     "batch": 2.0,
+     "weight_decay": 1e-05,
+     "pooling": "gated_attn",
+     "jk": true,
+     "head": 0,
+     "aggregation": "sum",
+     "dropout": 0.1,
+     "hidden": 64,
+     "layers": 1
+    }
+   },
+   {
+    "label": "hpo_types_250",
+    "params": {
+     "input_dropout": 0.1,
+     "norm": "graph",
+     "residual": true,
+     "lr": 0.0039947575271332214,
+     "batch": 1.0,
+     "weight_decay": 0.001,
+     "pooling": "mean",
+     "jk": true,
+     "head": 0,
+     "aggregation": "sum",
+     "dropout": 0.0,
+     "hidden": 32,
+     "layers": 2
+    }
+   },
+   {
+    "label": "hpo_types_148",
+    "params": {
+     "input_dropout": 0.1,
+     "norm": "graph",
+     "residual": true,
+     "lr": 0.0034854368547985507,
+     "batch": 1.0,
+     "weight_decay": 0.001,
+     "pooling": "mean",
+     "jk": true,
+     "head": 0,
+     "aggregation": "sum",
+     "dropout": 0.0,
+     "hidden": 128,
+     "layers": 2
+    }
+   }
+  ],
+  "gat": [
+   {
+    "label": "hpo_types_3",
+    "params": {
+     "input_dropout": 0.6,
+     "norm": "graph",
+     "heads": 4,
+     "lr": 0.0011423254155608373,
+     "batch": 1.0,
+     "weight_decay": 0.001,
+     "pooling": "mean",
+     "jk": true,
+     "head": 0,
+     "dropout": 0.30000000000000004,
+     "hidden": 64,
+     "layers": 4
+    }
+   },
+   {
+    "label": "hpo_types_8",
+    "params": {
+     "input_dropout": 0.1,
+     "norm": "none",
+     "heads": 2,
+     "lr": 0.00015998881492631506,
+     "batch": 0.5,
+     "weight_decay": 0.001,
+     "pooling": "multistat",
+     "jk": false,
+     "head": 64,
+     "dropout": 0.1,
+     "hidden": 64,
+     "layers": 4
+    }
+   },
+   {
+    "label": "hpo_types_7",
+    "params": {
+     "input_dropout": 0.5,
+     "norm": "batch",
+     "heads": 2,
+     "lr": 0.00010975815419380165,
+     "batch": 1.0,
+     "weight_decay": 1e-05,
+     "pooling": "size",
+     "jk": false,
+     "head": 64,
+     "dropout": 0.5,
+     "hidden": 64,
+     "layers": 1
+    }
+   }
+  ],
+  "gin": [
+   {
+    "label": "hpo_types_270",
+    "params": {
+     "input_dropout": 0.0,
+     "norm": "graph",
+     "residual": true,
+     "lr": 0.0018837531032847893,
+     "batch": 1.0,
+     "weight_decay": 0.0001,
+     "pooling": "size",
+     "jk": true,
+     "head": 0,
+     "dropout": 0.0,
+     "hidden": 128,
+     "layers": 1
+    }
+   },
+   {
+    "label": "hpo_types_84",
+    "params": {
+     "input_dropout": 0.0,
+     "norm": "graph",
+     "residual": false,
+     "lr": 0.005446538265564476,
+     "batch": 1.0,
+     "weight_decay": 1e-05,
+     "pooling": "size",
+     "jk": true,
+     "head": 64,
+     "dropout": 0.1,
+     "hidden": 128,
+     "layers": 1
+    }
+   },
+   {
+    "label": "hpo_types_96",
+    "params": {
+     "input_dropout": 0.0,
+     "norm": "graph",
+     "residual": false,
+     "lr": 0.0047812453736297824,
+     "batch": 1.0,
+     "weight_decay": 1e-05,
+     "pooling": "size",
+     "jk": true,
+     "head": 64,
+     "dropout": 0.1,
+     "hidden": 128,
+     "layers": 1
+    }
+   }
+  ],
+  "sage": [
+   {
+    "label": "hpo_types_5",
+    "params": {
+     "input_dropout": 0.0,
+     "norm": "graph",
+     "residual": false,
+     "lr": 0.0016206567392037178,
+     "batch": 2.0,
+     "weight_decay": 0.0001,
+     "pooling": "gated_attn",
+     "jk": false,
+     "head": 0,
+     "dropout": 0.5,
+     "hidden": 64,
+     "layers": 4
+    }
+   }
+  ],
+  "sgc": [
+   {
+    "label": "hpo_types_6",
+    "params": {
+     "input_dropout": 0.1,
+     "norm": "graph",
+     "residual": true,
+     "lr": 0.007353688680879085,
+     "batch": 2.0,
+     "weight_decay": 0.0001,
+     "pooling": "gated_attn",
+     "jk": false,
+     "head": 0,
+     "dropout": 0.6,
+     "hidden": 64,
+     "layers": 4
+    }
+   },
+   {
+    "label": "hpo_types_20",
+    "params": {
+     "input_dropout": 0.1,
+     "norm": "batch",
+     "residual": false,
+     "lr": 0.007251538844129451,
+     "batch": 1.0,
+     "weight_decay": 0.0,
+     "pooling": "sum",
+     "jk": false,
+     "head": 64,
+     "dropout": 0.0,
+     "hidden": 32,
+     "layers": 2
+    }
+   },
+   {
+    "label": "hpo_types_16",
+    "params": {
+     "input_dropout": 0.30000000000000004,
+     "norm": "none",
+     "residual": true,
+     "lr": 0.00020458639680350047,
+     "batch": 1.0,
+     "weight_decay": 1e-05,
+     "pooling": "gated_attn",
+     "jk": true,
+     "head": 0,
+     "dropout": 0.0,
+     "hidden": 8,
+     "layers": 4
+    }
+   }
+  ]
+ }
+}

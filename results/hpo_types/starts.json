@@ -1,0 +1,2363 @@
+{
+ "ppi_bp": [
+  {
+   "label": "paper",
+   "hps": {
+    "coloring": [
+     [
+      "I"
+     ],
+     [
+      "O"
+     ]
+    ],
+    "copies": true,
+    "copy_clique": false,
+    "backbone": "rgcn",
+    "num_heads": 4,
+    "graph_agg": "gcn",
+    "readout": "multistat",
+    "gnn_embedding_dim": 32,
+    "gnn_hidden_dim": 32,
+    "k_gnn_layers": 2,
+    "jk": true,
+    "gnn_mlp_hidden_dims": 64,
+    "node_input": "glass_ft",
+    "feature_norm": "none",
+    "attn_pool_hidden_dim": 32,
+    "attn_pool_dropout": 0.0,
+    "pma_heads": 4,
+    "pma_sabs": 1,
+    "batch_size": 160,
+    "lr": 0.0017328082091023654,
+    "lr_on": "train",
+    "lr_factor": 0.2,
+    "glass_stop": true,
+    "norm": "layer",
+    "input_norm": "graph",
+    "input_dropout": 0.5,
+    "msg_dropout": 0.6,
+    "color_mlp_hidden_dims": 64,
+    "gnn_dropout_rate": 0.6,
+    "mlp_dropout_rate": 0.0,
+    "weight_decay": 1e-05,
+    "node_loss_weight": 0.0
+   }
+  },
+  {
+   "label": "current",
+   "hps": {
+    "coloring": [
+     [
+      "I"
+     ],
+     [
+      "O"
+     ]
+    ],
+    "copies": true,
+    "copy_clique": false,
+    "backbone": "rgcn",
+    "num_heads": 4,
+    "graph_agg": "gcn",
+    "readout": "multistat",
+    "gnn_embedding_dim": 32,
+    "gnn_hidden_dim": 32,
+    "k_gnn_layers": 1,
+    "jk": true,
+    "gnn_mlp_hidden_dims": 64,
+    "node_input": "glass_ft",
+    "feature_norm": "none",
+    "attn_pool_hidden_dim": 32,
+    "attn_pool_dropout": 0.0,
+    "pma_heads": 4,
+    "pma_sabs": 1,
+    "batch_size": 160,
+    "lr": 0.0049188177299360385,
+    "lr_on": "train",
+    "lr_factor": 0.2,
+    "glass_stop": true,
+    "norm": "layer",
+    "input_norm": "graph",
+    "input_dropout": 0.6,
+    "msg_dropout": 0.2,
+    "color_mlp_hidden_dims": 64,
+    "gnn_dropout_rate": 0.2,
+    "mlp_dropout_rate": 0.0,
+    "weight_decay": 1e-05,
+    "node_loss_weight": 0.0
+   }
+  },
+  {
+   "label": "gnn_types_ours",
+   "type": "ours",
+   "params": {
+    "pooling": "mean",
+    "hidden": 256,
+    "layers": 2,
+    "lr": 0.0038322168504927897,
+    "dropout": 0.30000000000000004,
+    "input_dropout": 0.30000000000000004,
+    "batch": 0.5,
+    "weight_decay": 0.001,
+    "norm": "graph",
+    "jk": false,
+    "head": 64,
+    "aggregation": "gcn",
+    "residual": false
+   },
+   "hps": {
+    "coloring": [
+     [
+      "I"
+     ],
+     [
+      "O"
+     ]
+    ],
+    "copies": true,
+    "copy_clique": false,
+    "backbone": "rgcn",
+    "num_heads": 4,
+    "graph_agg": "gcn",
+    "readout": "mean",
+    "gnn_embedding_dim": 256,
+    "gnn_hidden_dim": 256,
+    "k_gnn_layers": 2,
+    "jk": false,
+    "gnn_mlp_hidden_dims": 64,
+    "node_input": "glass_ft",
+    "feature_norm": "none",
+    "attn_pool_hidden_dim": 32,
+    "attn_pool_dropout": 0.0,
+    "pma_heads": 4,
+    "pma_sabs": 1,
+    "batch_size": 40,
+    "lr": 0.0038322168504927897,
+    "lr_on": "train",
+    "lr_factor": 0.2,
+    "glass_stop": true,
+    "norm": "graph",
+    "input_norm": "graph",
+    "input_dropout": 0.30000000000000004,
+    "msg_dropout": 0.30000000000000004,
+    "color_mlp_hidden_dims": 64,
+    "gnn_dropout_rate": 0.30000000000000004,
+    "mlp_dropout_rate": 0.0,
+    "weight_decay": 0.001,
+    "node_loss_weight": 0.0
+   }
+  },
+  {
+   "label": "gnn_types_gat",
+   "type": "gat",
+   "params": {
+    "pooling": "multistat",
+    "hidden": 128,
+    "layers": 2,
+    "lr": 0.0007482796037620795,
+    "dropout": 0.4,
+    "input_dropout": 0.0,
+    "batch": 1.0,
+    "weight_decay": 0.001,
+    "norm": "batch",
+    "jk": false,
+    "head": 64,
+    "heads": 1
+   },
+   "hps": {
+    "coloring": [
+     [
+      "I"
+     ],
+     [
+      "O"
+     ]
+    ],
+    "copies": true,
+    "copy_clique": false,
+    "backbone": "rgat",
+    "num_heads": 1,
+    "graph_agg": "mean",
+    "readout": "multistat",
+    "gnn_embedding_dim": 128,
+    "gnn_hidden_dim": 128,
+    "k_gnn_layers": 2,
+    "jk": false,
+    "gnn_mlp_hidden_dims": 64,
+    "node_input": "glass_ft",
+    "feature_norm": "none",
+    "attn_pool_hidden_dim": 32,
+    "attn_pool_dropout": 0.0,
+    "pma_heads": 4,
+    "pma_sabs": 1,
+    "batch_size": 80,
+    "lr": 0.0007482796037620795,
+    "lr_on": "train",
+    "lr_factor": 0.2,
+    "glass_stop": true,
+    "norm": "batch",
+    "input_norm": "graph",
+    "input_dropout": 0.0,
+    "msg_dropout": 0.4,
+    "color_mlp_hidden_dims": 64,
+    "gnn_dropout_rate": 0.4,
+    "mlp_dropout_rate": 0.0,
+    "weight_decay": 0.001,
+    "node_loss_weight": 0.0,
+    "explicit_edges": true
+   }
+  },
+  {
+   "label": "gnn_types_gin",
+   "type": "gin",
+   "params": {
+    "pooling": "size",
+    "hidden": 256,
+    "layers": 1,
+    "lr": 0.002267947900021111,
+    "dropout": 0.1,
+    "input_dropout": 0.5,
+    "batch": 0.5,
+    "weight_decay": 0.001,
+    "norm": "batch",
+    "jk": true,
+    "head": 0,
+    "residual": false
+   },
+   "hps": {
+    "coloring": [
+     [
+      "I"
+     ],
+     [
+      "O"
+     ]
+    ],
+    "copies": true,
+    "copy_clique": false,
+    "backbone": "rgcn",
+    "num_heads": 4,
+    "graph_agg": "gin",
+    "readout": "size",
+    "gnn_embedding_dim": 256,
+    "gnn_hidden_dim": 256,
+    "k_gnn_layers": 1,
+    "jk": true,
+    "gnn_mlp_hidden_dims": 64,
+    "node_input": "glass_ft",
+    "feature_norm": "none",
+    "attn_pool_hidden_dim": 32,
+    "attn_pool_dropout": 0.0,
+    "pma_heads": 4,
+    "pma_sabs": 1,
+    "batch_size": 40,
+    "lr": 0.002267947900021111,
+    "lr_on": "train",
+    "lr_factor": 0.2,
+    "glass_stop": true,
+    "norm": "batch",
+    "input_norm": "graph",
+    "input_dropout": 0.5,
+    "msg_dropout": 0.1,
+    "color_mlp_hidden_dims": 0,
+    "gnn_dropout_rate": 0.1,
+    "mlp_dropout_rate": 0.0,
+    "weight_decay": 0.001,
+    "node_loss_weight": 0.0
+   }
+  },
+  {
+   "label": "gnn_types_sage",
+   "type": "sage",
+   "params": {
+    "pooling": "size",
+    "hidden": 256,
+    "layers": 1,
+    "lr": 0.002267947900021111,
+    "dropout": 0.1,
+    "input_dropout": 0.5,
+    "batch": 0.5,
+    "weight_decay": 0.001,
+    "norm": "batch",
+    "jk": true,
+    "head": 0,
+    "residual": false
+   },
+   "hps": {
+    "coloring": [
+     [
+      "I"
+     ],
+     [
+      "O"
+     ]
+    ],
+    "copies": true,
+    "copy_clique": false,
+    "backbone": "rgcn",
+    "num_heads": 4,
+    "graph_agg": "sage",
+    "readout": "size",
+    "gnn_embedding_dim": 256,
+    "gnn_hidden_dim": 256,
+    "k_gnn_layers": 1,
+    "jk": true,
+    "gnn_mlp_hidden_dims": 64,
+    "node_input": "glass_ft",
+    "feature_norm": "none",
+    "attn_pool_hidden_dim": 32,
+    "attn_pool_dropout": 0.0,
+    "pma_heads": 4,
+    "pma_sabs": 1,
+    "batch_size": 40,
+    "lr": 0.002267947900021111,
+    "lr_on": "train",
+    "lr_factor": 0.2,
+    "glass_stop": true,
+    "norm": "batch",
+    "input_norm": "graph",
+    "input_dropout": 0.5,
+    "msg_dropout": 0.1,
+    "color_mlp_hidden_dims": 0,
+    "gnn_dropout_rate": 0.1,
+    "mlp_dropout_rate": 0.0,
+    "weight_decay": 0.001,
+    "node_loss_weight": 0.0
+   }
+  },
+  {
+   "label": "gnn_types_sgc",
+   "type": "sgc",
+   "params": {
+    "pooling": "mean",
+    "hidden": 32,
+    "layers": 1,
+    "lr": 0.002482318741925866,
+    "dropout": 0.30000000000000004,
+    "input_dropout": 0.5,
+    "batch": 1.0,
+    "weight_decay": 0.0001,
+    "norm": "graph",
+    "jk": true,
+    "head": 64,
+    "residual": false
+   },
+   "hps": {
+    "coloring": [
+     [
+      "I"
+     ],
+     [
+      "O"
+     ]
+    ],
+    "copies": true,
+    "copy_clique": false,
+    "backbone": "rgcn",
+    "num_heads": 4,
+    "graph_agg": "sgc",
+    "readout": "mean",
+    "gnn_embedding_dim": 32,
+    "gnn_hidden_dim": 32,
+    "k_gnn_layers": 1,
+    "jk": true,
+    "gnn_mlp_hidden_dims": 64,
+    "node_input": "glass_ft",
+    "feature_norm": "none",
+    "attn_pool_hidden_dim": 32,
+    "attn_pool_dropout": 0.0,
+    "pma_heads": 4,
+    "pma_sabs": 1,
+    "batch_size": 80,
+    "lr": 0.002482318741925866,
+    "lr_on": "train",
+    "lr_factor": 0.2,
+    "glass_stop": true,
+    "norm": "graph",
+    "input_norm": "graph",
+    "input_dropout": 0.5,
+    "msg_dropout": 0.30000000000000004,
+    "color_mlp_hidden_dims": 64,
+    "gnn_dropout_rate": 0.30000000000000004,
+    "mlp_dropout_rate": 0.0,
+    "weight_decay": 0.0001,
+    "node_loss_weight": 0.0
+   }
+  }
+ ],
+ "hpo_metab": [
+  {
+   "label": "paper",
+   "hps": {
+    "coloring": [
+     [
+      "I"
+     ],
+     [
+      "O"
+     ]
+    ],
+    "copies": true,
+    "copy_clique": false,
+    "backbone": "rgcn",
+    "num_heads": 4,
+    "graph_agg": "sum",
+    "readout": "gated_attn",
+    "gnn_embedding_dim": 64,
+    "gnn_hidden_dim": 64,
+    "k_gnn_layers": 1,
+    "jk": false,
+    "gnn_mlp_hidden_dims": 64,
+    "node_input": "glass_ft",
+    "feature_norm": "none",
+    "attn_pool_hidden_dim": 32,
+    "attn_pool_dropout": 0.0,
+    "pma_heads": 4,
+    "pma_sabs": 1,
+    "batch_size": 118,
+    "lr": 0.0039021944040228697,
+    "lr_on": "train",
+    "lr_factor": 0.2,
+    "glass_stop": true,
+    "norm": "graph",
+    "input_norm": "graph",
+    "input_dropout": 0.5,
+    "msg_dropout": 0.2,
+    "color_mlp_hidden_dims": 0,
+    "gnn_dropout_rate": 0.2,
+    "mlp_dropout_rate": 0.0,
+    "weight_decay": 0.0,
+    "node_loss_weight": 0.0
+   }
+  },
+  {
+   "label": "current",
+   "hps": {
+    "coloring": [
+     [
+      "I"
+     ],
+     [
+      "O"
+     ]
+    ],
+    "copies": true,
+    "copy_clique": false,
+    "backbone": "rgcn",
+    "num_heads": 4,
+    "graph_agg": "sum",
+    "readout": "gated_attn",
+    "gnn_embedding_dim": 64,
+    "gnn_hidden_dim": 64,
+    "k_gnn_layers": 1,
+    "jk": false,
+    "gnn_mlp_hidden_dims": 64,
+    "node_input": "glass_ft",
+    "feature_norm": "none",
+    "attn_pool_hidden_dim": 32,
+    "attn_pool_dropout": 0.0,
+    "pma_heads": 4,
+    "pma_sabs": 1,
+    "batch_size": 118,
+    "lr": 0.003075528633683546,
+    "lr_on": "train",
+    "lr_factor": 0.2,
+    "glass_stop": true,
+    "norm": "graph",
+    "input_norm": "graph",
+    "input_dropout": 0.4,
+    "msg_dropout": 0.4,
+    "color_mlp_hidden_dims": 0,
+    "gnn_dropout_rate": 0.4,
+    "mlp_dropout_rate": 0.0,
+    "weight_decay": 0.0,
+    "node_loss_weight": 0.0
+   }
+  },
+  {
+   "label": "gnn_types_ours",
+   "type": "ours",
+   "params": {
+    "pooling": "gated_attn",
+    "hidden": 128,
+    "layers": 1,
+    "lr": 0.008044480865895105,
+    "dropout": 0.30000000000000004,
+    "input_dropout": 0.5,
+    "batch": 2.0,
+    "weight_decay": 0.001,
+    "norm": "none",
+    "jk": true,
+    "head": 0,
+    "aggregation": "mean",
+    "residual": false
+   },
+   "hps": {
+    "coloring": [
+     [
+      "I"
+     ],
+     [
+      "O"
+     ]
+    ],
+    "copies": true,
+    "copy_clique": false,
+    "backbone": "rgcn",
+    "num_heads": 4,
+    "graph_agg": "mean",
+    "readout": "gated_attn",
+    "gnn_embedding_dim": 128,
+    "gnn_hidden_dim": 128,
+    "k_gnn_layers": 1,
+    "jk": true,
+    "gnn_mlp_hidden_dims": 64,
+    "node_input": "glass_ft",
+    "feature_norm": "none",
+    "attn_pool_hidden_dim": 32,
+    "attn_pool_dropout": 0.0,
+    "pma_heads": 4,
+    "pma_sabs": 1,
+    "batch_size": 118,
+    "lr": 0.008044480865895105,
+    "lr_on": "train",
+    "lr_factor": 0.2,
+    "glass_stop": true,
+    "norm": null,
+    "input_norm": "graph",
+    "input_dropout": 0.5,
+    "msg_dropout": 0.30000000000000004,
+    "color_mlp_hidden_dims": 0,
+    "gnn_dropout_rate": 0.30000000000000004,
+    "mlp_dropout_rate": 0.0,
+    "weight_decay": 0.001,
+    "node_loss_weight": 0.0
+   }
+  },
+  {
+   "label": "gnn_types_gat",
+   "type": "gat",
+   "params": {
+    "pooling": "mean",
+    "hidden": 128,
+    "layers": 4,
+    "lr": 0.002505870079649552,
+    "dropout": 0.2,
+    "input_dropout": 0.5,
+    "batch": 1.0,
+    "weight_decay": 0.0,
+    "norm": "graph",
+    "jk": false,
+    "head": 0,
+    "heads": 1,
+    "attn_dropout": 0.1,
+    "residual": true
+   },
+   "hps": {
+    "coloring": [
+     [
+      "I"
+     ],
+     [
+      "O"
+     ]
+    ],
+    "copies": true,
+    "copy_clique": false,
+    "backbone": "rgcn",
+    "num_heads": 4,
+    "graph_agg": "sender_attn",
+    "readout": "mean",
+    "gnn_embedding_dim": 128,
+    "gnn_hidden_dim": 128,
+    "k_gnn_layers": 4,
+    "jk": false,
+    "gnn_mlp_hidden_dims": 64,
+    "node_input": "glass_ft",
+    "feature_norm": "none",
+    "attn_pool_hidden_dim": 32,
+    "attn_pool_dropout": 0.0,
+    "pma_heads": 4,
+    "pma_sabs": 1,
+    "batch_size": 59,
+    "lr": 0.002505870079649552,
+    "lr_on": "train",
+    "lr_factor": 0.2,
+    "glass_stop": true,
+    "norm": "graph",
+    "input_norm": "graph",
+    "input_dropout": 0.5,
+    "msg_dropout": 0.2,
+    "color_mlp_hidden_dims": 0,
+    "gnn_dropout_rate": 0.2,
+    "mlp_dropout_rate": 0.0,
+    "weight_decay": 0.0,
+    "node_loss_weight": 0.0,
+    "residual": true,
+    "attn_heads": 1,
+    "attn_dropout": 0.1
+   }
+  },
+  {
+   "label": "gnn_types_gin",
+   "type": "gin",
+   "params": {
+    "pooling": "mean",
+    "hidden": 256,
+    "layers": 2,
+    "lr": 0.0038322168504927897,
+    "dropout": 0.30000000000000004,
+    "input_dropout": 0.30000000000000004,
+    "batch": 0.5,
+    "weight_decay": 0.001,
+    "norm": "graph",
+    "jk": false,
+    "head": 64,
+    "residual": false
+   },
+   "hps": {
+    "coloring": [
+     [
+      "I"
+     ],
+     [
+      "O"
+     ]
+    ],
+    "copies": true,
+    "copy_clique": false,
+    "backbone": "rgcn",
+    "num_heads": 4,
+    "graph_agg": "gin",
+    "readout": "mean",
+    "gnn_embedding_dim": 256,
+    "gnn_hidden_dim": 256,
+    "k_gnn_layers": 2,
+    "jk": false,
+    "gnn_mlp_hidden_dims": 64,
+    "node_input": "glass_ft",
+    "feature_norm": "none",
+    "attn_pool_hidden_dim": 32,
+    "attn_pool_dropout": 0.0,
+    "pma_heads": 4,
+    "pma_sabs": 1,
+    "batch_size": 30,
+    "lr": 0.0038322168504927897,
+    "lr_on": "train",
+    "lr_factor": 0.2,
+    "glass_stop": true,
+    "norm": "graph",
+    "input_norm": "graph",
+    "input_dropout": 0.30000000000000004,
+    "msg_dropout": 0.30000000000000004,
+    "color_mlp_hidden_dims": 64,
+    "gnn_dropout_rate": 0.30000000000000004,
+    "mlp_dropout_rate": 0.0,
+    "weight_decay": 0.001,
+    "node_loss_weight": 0.0
+   }
+  },
+  {
+   "label": "gnn_types_sage",
+   "type": "sage",
+   "params": {
+    "pooling": "size",
+    "hidden": 256,
+    "layers": 1,
+    "lr": 0.002267947900021111,
+    "dropout": 0.1,
+    "input_dropout": 0.5,
+    "batch": 0.5,
+    "weight_decay": 0.001,
+    "norm": "batch",
+    "jk": true,
+    "head": 0,
+    "residual": false
+   },
+   "hps": {
+    "coloring": [
+     [
+      "I"
+     ],
+     [
+      "O"
+     ]
+    ],
+    "copies": true,
+    "copy_clique": false,
+    "backbone": "rgcn",
+    "num_heads": 4,
+    "graph_agg": "sage",
+    "readout": "size",
+    "gnn_embedding_dim": 256,
+    "gnn_hidden_dim": 256,
+    "k_gnn_layers": 1,
+    "jk": true,
+    "gnn_mlp_hidden_dims": 64,
+    "node_input": "glass_ft",
+    "feature_norm": "none",
+    "attn_pool_hidden_dim": 32,
+    "attn_pool_dropout": 0.0,
+    "pma_heads": 4,
+    "pma_sabs": 1,
+    "batch_size": 30,
+    "lr": 0.002267947900021111,
+    "lr_on": "train",
+    "lr_factor": 0.2,
+    "glass_stop": true,
+    "norm": "batch",
+    "input_norm": "graph",
+    "input_dropout": 0.5,
+    "msg_dropout": 0.1,
+    "color_mlp_hidden_dims": 0,
+    "gnn_dropout_rate": 0.1,
+    "mlp_dropout_rate": 0.0,
+    "weight_decay": 0.001,
+    "node_loss_weight": 0.0
+   }
+  },
+  {
+   "label": "gnn_types_sgc",
+   "type": "sgc",
+   "params": {
+    "pooling": "sum",
+    "hidden": 256,
+    "layers": 1,
+    "lr": 0.008972612866432512,
+    "dropout": 0.30000000000000004,
+    "input_dropout": 0.6,
+    "batch": 1.0,
+    "weight_decay": 0.0001,
+    "norm": "none",
+    "jk": true,
+    "head": 0,
+    "residual": true
+   },
+   "hps": {
+    "coloring": [
+     [
+      "I"
+     ],
+     [
+      "O"
+     ]
+    ],
+    "copies": true,
+    "copy_clique": false,
+    "backbone": "rgcn",
+    "num_heads": 4,
+    "graph_agg": "sgc",
+    "readout": "sum",
+    "gnn_embedding_dim": 256,
+    "gnn_hidden_dim": 256,
+    "k_gnn_layers": 1,
+    "jk": true,
+    "gnn_mlp_hidden_dims": 64,
+    "node_input": "glass_ft",
+    "feature_norm": "none",
+    "attn_pool_hidden_dim": 32,
+    "attn_pool_dropout": 0.0,
+    "pma_heads": 4,
+    "pma_sabs": 1,
+    "batch_size": 59,
+    "lr": 0.008972612866432512,
+    "lr_on": "train",
+    "lr_factor": 0.2,
+    "glass_stop": true,
+    "norm": null,
+    "input_norm": "graph",
+    "input_dropout": 0.6,
+    "msg_dropout": 0.30000000000000004,
+    "color_mlp_hidden_dims": 0,
+    "gnn_dropout_rate": 0.30000000000000004,
+    "mlp_dropout_rate": 0.0,
+    "weight_decay": 0.0001,
+    "node_loss_weight": 0.0,
+    "residual": true
+   }
+  }
+ ],
+ "hpo_neuro": [
+  {
+   "label": "paper",
+   "hps": {
+    "coloring": [
+     [
+      "I"
+     ],
+     [
+      "O"
+     ]
+    ],
+    "copies": true,
+    "copy_clique": false,
+    "backbone": "rgcn",
+    "num_heads": 4,
+    "graph_agg": "gcn",
+    "readout": "size",
+    "gnn_embedding_dim": 256,
+    "gnn_hidden_dim": 256,
+    "k_gnn_layers": 1,
+    "jk": false,
+    "gnn_mlp_hidden_dims": 64,
+    "node_input": "glass_ft",
+    "feature_norm": "none",
+    "attn_pool_hidden_dim": 32,
+    "attn_pool_dropout": 0.0,
+    "pma_heads": 4,
+    "pma_sabs": 1,
+    "batch_size": 198,
+    "lr": 0.0015441023748657102,
+    "lr_on": "train",
+    "lr_factor": 0.2,
+    "glass_stop": true,
+    "norm": "batch",
+    "input_norm": "graph",
+    "input_dropout": 0.5,
+    "msg_dropout": 0.5,
+    "color_mlp_hidden_dims": 64,
+    "gnn_dropout_rate": 0.5,
+    "mlp_dropout_rate": 0.0,
+    "weight_decay": 0.001,
+    "node_loss_weight": 0.0
+   }
+  },
+  {
+   "label": "current",
+   "hps": {
+    "coloring": [
+     [
+      "I"
+     ],
+     [
+      "O"
+     ]
+    ],
+    "copies": true,
+    "copy_clique": false,
+    "backbone": "rgcn",
+    "num_heads": 4,
+    "graph_agg": "gcn",
+    "readout": "size",
+    "gnn_embedding_dim": 256,
+    "gnn_hidden_dim": 256,
+    "k_gnn_layers": 1,
+    "jk": false,
+    "gnn_mlp_hidden_dims": 64,
+    "node_input": "glass_ft",
+    "feature_norm": "none",
+    "attn_pool_hidden_dim": 32,
+    "attn_pool_dropout": 0.0,
+    "pma_heads": 4,
+    "pma_sabs": 1,
+    "batch_size": 198,
+    "lr": 0.002679662246957298,
+    "lr_on": "train",
+    "lr_factor": 0.2,
+    "glass_stop": true,
+    "norm": "batch",
+    "input_norm": "graph",
+    "input_dropout": 0.5,
+    "msg_dropout": 0.6,
+    "color_mlp_hidden_dims": 64,
+    "gnn_dropout_rate": 0.6,
+    "mlp_dropout_rate": 0.0,
+    "weight_decay": 0.001,
+    "node_loss_weight": 0.0
+   }
+  },
+  {
+   "label": "gnn_types_ours",
+   "type": "ours",
+   "params": {
+    "pooling": "gated_attn",
+    "hidden": 128,
+    "layers": 1,
+    "lr": 0.008044480865895105,
+    "dropout": 0.30000000000000004,
+    "input_dropout": 0.5,
+    "batch": 2.0,
+    "weight_decay": 0.001,
+    "norm": "none",
+    "jk": true,
+    "head": 0,
+    "aggregation": "mean",
+    "residual": false
+   },
+   "hps": {
+    "coloring": [
+     [
+      "I"
+     ],
+     [
+      "O"
+     ]
+    ],
+    "copies": true,
+    "copy_clique": false,
+    "backbone": "rgcn",
+    "num_heads": 4,
+    "graph_agg": "mean",
+    "readout": "gated_attn",
+    "gnn_embedding_dim": 128,
+    "gnn_hidden_dim": 128,
+    "k_gnn_layers": 1,
+    "jk": true,
+    "gnn_mlp_hidden_dims": 64,
+    "node_input": "glass_ft",
+    "feature_norm": "none",
+    "attn_pool_hidden_dim": 32,
+    "attn_pool_dropout": 0.0,
+    "pma_heads": 4,
+    "pma_sabs": 1,
+    "batch_size": 198,
+    "lr": 0.008044480865895105,
+    "lr_on": "train",
+    "lr_factor": 0.2,
+    "glass_stop": true,
+    "norm": null,
+    "input_norm": "graph",
+    "input_dropout": 0.5,
+    "msg_dropout": 0.30000000000000004,
+    "color_mlp_hidden_dims": 0,
+    "gnn_dropout_rate": 0.30000000000000004,
+    "mlp_dropout_rate": 0.0,
+    "weight_decay": 0.001,
+    "node_loss_weight": 0.0
+   }
+  },
+  {
+   "label": "gnn_types_gat",
+   "type": "gat",
+   "params": {
+    "pooling": "mean",
+    "hidden": 128,
+    "layers": 4,
+    "lr": 0.002505870079649552,
+    "dropout": 0.2,
+    "input_dropout": 0.5,
+    "batch": 1.0,
+    "weight_decay": 0.0,
+    "norm": "graph",
+    "jk": false,
+    "head": 0,
+    "heads": 1,
+    "attn_dropout": 0.1,
+    "residual": true
+   },
+   "hps": {
+    "coloring": [
+     [
+      "I"
+     ],
+     [
+      "O"
+     ]
+    ],
+    "copies": true,
+    "copy_clique": false,
+    "backbone": "rgcn",
+    "num_heads": 4,
+    "graph_agg": "sender_attn",
+    "readout": "mean",
+    "gnn_embedding_dim": 128,
+    "gnn_hidden_dim": 128,
+    "k_gnn_layers": 4,
+    "jk": false,
+    "gnn_mlp_hidden_dims": 64,
+    "node_input": "glass_ft",
+    "feature_norm": "none",
+    "attn_pool_hidden_dim": 32,
+    "attn_pool_dropout": 0.0,
+    "pma_heads": 4,
+    "pma_sabs": 1,
+    "batch_size": 99,
+    "lr": 0.002505870079649552,
+    "lr_on": "train",
+    "lr_factor": 0.2,
+    "glass_stop": true,
+    "norm": "graph",
+    "input_norm": "graph",
+    "input_dropout": 0.5,
+    "msg_dropout": 0.2,
+    "color_mlp_hidden_dims": 0,
+    "gnn_dropout_rate": 0.2,
+    "mlp_dropout_rate": 0.0,
+    "weight_decay": 0.0,
+    "node_loss_weight": 0.0,
+    "residual": true,
+    "attn_heads": 1,
+    "attn_dropout": 0.1
+   }
+  },
+  {
+   "label": "gnn_types_gin",
+   "type": "gin",
+   "params": {
+    "pooling": "mean",
+    "hidden": 256,
+    "layers": 2,
+    "lr": 0.0038322168504927897,
+    "dropout": 0.30000000000000004,
+    "input_dropout": 0.30000000000000004,
+    "batch": 0.5,
+    "weight_decay": 0.001,
+    "norm": "graph",
+    "jk": false,
+    "head": 64,
+    "residual": false
+   },
+   "hps": {
+    "coloring": [
+     [
+      "I"
+     ],
+     [
+      "O"
+     ]
+    ],
+    "copies": true,
+    "copy_clique": false,
+    "backbone": "rgcn",
+    "num_heads": 4,
+    "graph_agg": "gin",
+    "readout": "mean",
+    "gnn_embedding_dim": 256,
+    "gnn_hidden_dim": 256,
+    "k_gnn_layers": 2,
+    "jk": false,
+    "gnn_mlp_hidden_dims": 64,
+    "node_input": "glass_ft",
+    "feature_norm": "none",
+    "attn_pool_hidden_dim": 32,
+    "attn_pool_dropout": 0.0,
+    "pma_heads": 4,
+    "pma_sabs": 1,
+    "batch_size": 50,
+    "lr": 0.0038322168504927897,
+    "lr_on": "train",
+    "lr_factor": 0.2,
+    "glass_stop": true,
+    "norm": "graph",
+    "input_norm": "graph",
+    "input_dropout": 0.30000000000000004,
+    "msg_dropout": 0.30000000000000004,
+    "color_mlp_hidden_dims": 64,
+    "gnn_dropout_rate": 0.30000000000000004,
+    "mlp_dropout_rate": 0.0,
+    "weight_decay": 0.001,
+    "node_loss_weight": 0.0
+   }
+  },
+  {
+   "label": "gnn_types_sage",
+   "type": "sage",
+   "params": {
+    "pooling": "mean",
+    "hidden": 32,
+    "layers": 1,
+    "lr": 0.002482318741925866,
+    "dropout": 0.30000000000000004,
+    "input_dropout": 0.5,
+    "batch": 1.0,
+    "weight_decay": 0.0001,
+    "norm": "graph",
+    "jk": true,
+    "head": 64,
+    "residual": false
+   },
+   "hps": {
+    "coloring": [
+     [
+      "I"
+     ],
+     [
+      "O"
+     ]
+    ],
+    "copies": true,
+    "copy_clique": false,
+    "backbone": "rgcn",
+    "num_heads": 4,
+    "graph_agg": "sage",
+    "readout": "mean",
+    "gnn_embedding_dim": 32,
+    "gnn_hidden_dim": 32,
+    "k_gnn_layers": 1,
+    "jk": true,
+    "gnn_mlp_hidden_dims": 64,
+    "node_input": "glass_ft",
+    "feature_norm": "none",
+    "attn_pool_hidden_dim": 32,
+    "attn_pool_dropout": 0.0,
+    "pma_heads": 4,
+    "pma_sabs": 1,
+    "batch_size": 99,
+    "lr": 0.002482318741925866,
+    "lr_on": "train",
+    "lr_factor": 0.2,
+    "glass_stop": true,
+    "norm": "graph",
+    "input_norm": "graph",
+    "input_dropout": 0.5,
+    "msg_dropout": 0.30000000000000004,
+    "color_mlp_hidden_dims": 64,
+    "gnn_dropout_rate": 0.30000000000000004,
+    "mlp_dropout_rate": 0.0,
+    "weight_decay": 0.0001,
+    "node_loss_weight": 0.0
+   }
+  },
+  {
+   "label": "gnn_types_sgc",
+   "type": "sgc",
+   "params": {
+    "pooling": "mean",
+    "hidden": 32,
+    "layers": 1,
+    "lr": 0.002482318741925866,
+    "dropout": 0.30000000000000004,
+    "input_dropout": 0.5,
+    "batch": 1.0,
+    "weight_decay": 0.0001,
+    "norm": "graph",
+    "jk": true,
+    "head": 64,
+    "residual": false
+   },
+   "hps": {
+    "coloring": [
+     [
+      "I"
+     ],
+     [
+      "O"
+     ]
+    ],
+    "copies": true,
+    "copy_clique": false,
+    "backbone": "rgcn",
+    "num_heads": 4,
+    "graph_agg": "sgc",
+    "readout": "mean",
+    "gnn_embedding_dim": 32,
+    "gnn_hidden_dim": 32,
+    "k_gnn_layers": 1,
+    "jk": true,
+    "gnn_mlp_hidden_dims": 64,
+    "node_input": "glass_ft",
+    "feature_norm": "none",
+    "attn_pool_hidden_dim": 32,
+    "attn_pool_dropout": 0.0,
+    "pma_heads": 4,
+    "pma_sabs": 1,
+    "batch_size": 99,
+    "lr": 0.002482318741925866,
+    "lr_on": "train",
+    "lr_factor": 0.2,
+    "glass_stop": true,
+    "norm": "graph",
+    "input_norm": "graph",
+    "input_dropout": 0.5,
+    "msg_dropout": 0.30000000000000004,
+    "color_mlp_hidden_dims": 64,
+    "gnn_dropout_rate": 0.30000000000000004,
+    "mlp_dropout_rate": 0.0,
+    "weight_decay": 0.0001,
+    "node_loss_weight": 0.0
+   }
+  }
+ ],
+ "em_user": [
+  {
+   "label": "paper",
+   "hps": {
+    "coloring": [
+     [
+      "I"
+     ],
+     [
+      "O"
+     ]
+    ],
+    "copies": true,
+    "copy_clique": false,
+    "backbone": "rgcn",
+    "num_heads": 4,
+    "graph_agg": "gcn",
+    "readout": "mean",
+    "gnn_embedding_dim": 128,
+    "gnn_hidden_dim": 128,
+    "k_gnn_layers": 1,
+    "jk": true,
+    "gnn_mlp_hidden_dims": 64,
+    "node_input": "glass_ft",
+    "feature_norm": "none",
+    "attn_pool_hidden_dim": 32,
+    "attn_pool_dropout": 0.0,
+    "pma_heads": 4,
+    "pma_sabs": 1,
+    "lr": 0.001,
+    "n_batches": 1,
+    "norm": null,
+    "gnn_dropout_rate": 0.5,
+    "mlp_dropout_rate": 0.0,
+    "weight_decay": 0.0,
+    "color_mlp_hidden_dims": 64,
+    "node_loss_weight": 1.0,
+    "batch_size": null,
+    "lr_on": "val",
+    "glass_stop": false,
+    "input_norm": null,
+    "input_dropout": 0.0,
+    "msg_dropout": 0.0
+   }
+  },
+  {
+   "label": "current",
+   "hps": {
+    "coloring": [
+     [
+      "I"
+     ],
+     [
+      "O"
+     ]
+    ],
+    "copies": true,
+    "copy_clique": false,
+    "backbone": "rgcn",
+    "num_heads": 4,
+    "graph_agg": "mean",
+    "readout": "size",
+    "gnn_embedding_dim": 32,
+    "gnn_hidden_dim": 32,
+    "k_gnn_layers": 2,
+    "jk": false,
+    "gnn_mlp_hidden_dims": 64,
+    "node_input": "glass_ft",
+    "feature_norm": "none",
+    "attn_pool_hidden_dim": 32,
+    "attn_pool_dropout": 0.0,
+    "pma_heads": 4,
+    "pma_sabs": 1,
+    "batch_size": 12,
+    "lr": 0.003124399654200153,
+    "lr_on": "train",
+    "lr_factor": 0.7,
+    "glass_stop": true,
+    "norm": null,
+    "input_norm": "graph",
+    "input_dropout": 0.6,
+    "msg_dropout": 0.30000000000000004,
+    "color_mlp_hidden_dims": 64,
+    "gnn_dropout_rate": 0.30000000000000004,
+    "mlp_dropout_rate": 0.0,
+    "weight_decay": 1e-05,
+    "node_loss_weight": 0.0,
+    "residual": true
+   }
+  },
+  {
+   "label": "gnn_types_ours",
+   "type": "ours",
+   "params": {
+    "pooling": "size",
+    "hidden": 128,
+    "layers": 2,
+    "lr": 0.00102073433110746,
+    "dropout": 0.4,
+    "input_dropout": 0.0,
+    "batch": 1.0,
+    "weight_decay": 0.0001,
+    "norm": "graph",
+    "jk": false,
+    "head": 64,
+    "aggregation": "mean",
+    "residual": false,
+    "recipe": "full"
+   },
+   "hps": {
+    "coloring": [
+     [
+      "I"
+     ],
+     [
+      "O"
+     ]
+    ],
+    "copies": true,
+    "copy_clique": false,
+    "backbone": "rgcn",
+    "num_heads": 4,
+    "graph_agg": "mean",
+    "readout": "size",
+    "gnn_embedding_dim": 128,
+    "gnn_hidden_dim": 128,
+    "k_gnn_layers": 2,
+    "jk": false,
+    "gnn_mlp_hidden_dims": 64,
+    "node_input": "glass_ft",
+    "feature_norm": "none",
+    "attn_pool_hidden_dim": 32,
+    "attn_pool_dropout": 0.0,
+    "pma_heads": 4,
+    "pma_sabs": 1,
+    "lr": 0.00102073433110746,
+    "n_batches": 1,
+    "norm": "graph",
+    "gnn_dropout_rate": 0.4,
+    "mlp_dropout_rate": 0.0,
+    "weight_decay": 0.0001,
+    "color_mlp_hidden_dims": 64,
+    "node_loss_weight": 1.0,
+    "batch_size": null,
+    "lr_on": "val",
+    "glass_stop": false,
+    "input_norm": null,
+    "input_dropout": 0.0,
+    "msg_dropout": 0.0
+   }
+  },
+  {
+   "label": "gnn_types_gat",
+   "type": "gat",
+   "params": {
+    "pooling": "mean",
+    "hidden": 256,
+    "layers": 2,
+    "lr": 0.0038322168504927897,
+    "dropout": 0.30000000000000004,
+    "input_dropout": 0.30000000000000004,
+    "batch": 0.5,
+    "weight_decay": 0.001,
+    "norm": "graph",
+    "jk": false,
+    "head": 64,
+    "heads": 1,
+    "attn_dropout": 0.4,
+    "residual": true,
+    "recipe": "full"
+   },
+   "hps": {
+    "coloring": [
+     [
+      "I"
+     ],
+     [
+      "O"
+     ]
+    ],
+    "copies": true,
+    "copy_clique": false,
+    "backbone": "rgcn",
+    "num_heads": 4,
+    "graph_agg": "sender_attn",
+    "readout": "mean",
+    "gnn_embedding_dim": 256,
+    "gnn_hidden_dim": 256,
+    "k_gnn_layers": 2,
+    "jk": false,
+    "gnn_mlp_hidden_dims": 64,
+    "node_input": "glass_ft",
+    "feature_norm": "none",
+    "attn_pool_hidden_dim": 32,
+    "attn_pool_dropout": 0.0,
+    "pma_heads": 4,
+    "pma_sabs": 1,
+    "lr": 0.0038322168504927897,
+    "n_batches": 1,
+    "norm": "graph",
+    "gnn_dropout_rate": 0.30000000000000004,
+    "mlp_dropout_rate": 0.0,
+    "weight_decay": 0.001,
+    "color_mlp_hidden_dims": 64,
+    "node_loss_weight": 1.0,
+    "batch_size": null,
+    "lr_on": "val",
+    "glass_stop": false,
+    "input_norm": null,
+    "input_dropout": 0.0,
+    "msg_dropout": 0.0,
+    "residual": true,
+    "attn_heads": 1,
+    "attn_dropout": 0.4
+   }
+  },
+  {
+   "label": "gnn_types_gin",
+   "type": "gin",
+   "params": {
+    "pooling": "mean",
+    "hidden": 32,
+    "layers": 1,
+    "lr": 0.0035998001227445747,
+    "dropout": 0.2,
+    "input_dropout": 0.5,
+    "batch": 1.0,
+    "weight_decay": 0.0,
+    "norm": "graph",
+    "jk": false,
+    "head": 64,
+    "residual": false,
+    "recipe": "glass"
+   },
+   "hps": {
+    "coloring": [
+     [
+      "I"
+     ],
+     [
+      "O"
+     ]
+    ],
+    "copies": true,
+    "copy_clique": false,
+    "backbone": "rgcn",
+    "num_heads": 4,
+    "graph_agg": "gin",
+    "readout": "mean",
+    "gnn_embedding_dim": 32,
+    "gnn_hidden_dim": 32,
+    "k_gnn_layers": 1,
+    "jk": false,
+    "gnn_mlp_hidden_dims": 64,
+    "node_input": "glass_ft",
+    "feature_norm": "none",
+    "attn_pool_hidden_dim": 32,
+    "attn_pool_dropout": 0.0,
+    "pma_heads": 4,
+    "pma_sabs": 1,
+    "batch_size": 6,
+    "lr": 0.0035998001227445747,
+    "lr_on": "train",
+    "lr_factor": 0.7,
+    "glass_stop": true,
+    "norm": "graph",
+    "input_norm": "graph",
+    "input_dropout": 0.5,
+    "msg_dropout": 0.2,
+    "color_mlp_hidden_dims": 64,
+    "gnn_dropout_rate": 0.2,
+    "mlp_dropout_rate": 0.0,
+    "weight_decay": 0.0,
+    "node_loss_weight": 0.0
+   }
+  },
+  {
+   "label": "gnn_types_sage",
+   "type": "sage",
+   "params": {
+    "pooling": "mean",
+    "hidden": 32,
+    "layers": 1,
+    "lr": 0.0001559440429991103,
+    "dropout": 0.1,
+    "input_dropout": 0.2,
+    "batch": 2.0,
+    "weight_decay": 0.0,
+    "norm": "graph",
+    "jk": false,
+    "head": 64,
+    "residual": false,
+    "recipe": "glass"
+   },
+   "hps": {
+    "coloring": [
+     [
+      "I"
+     ],
+     [
+      "O"
+     ]
+    ],
+    "copies": true,
+    "copy_clique": false,
+    "backbone": "rgcn",
+    "num_heads": 4,
+    "graph_agg": "sage",
+    "readout": "mean",
+    "gnn_embedding_dim": 32,
+    "gnn_hidden_dim": 32,
+    "k_gnn_layers": 1,
+    "jk": false,
+    "gnn_mlp_hidden_dims": 64,
+    "node_input": "glass_ft",
+    "feature_norm": "none",
+    "attn_pool_hidden_dim": 32,
+    "attn_pool_dropout": 0.0,
+    "pma_heads": 4,
+    "pma_sabs": 1,
+    "batch_size": 12,
+    "lr": 0.0001559440429991103,
+    "lr_on": "train",
+    "lr_factor": 0.7,
+    "glass_stop": true,
+    "norm": "graph",
+    "input_norm": "graph",
+    "input_dropout": 0.2,
+    "msg_dropout": 0.1,
+    "color_mlp_hidden_dims": 64,
+    "gnn_dropout_rate": 0.1,
+    "mlp_dropout_rate": 0.0,
+    "weight_decay": 0.0,
+    "node_loss_weight": 0.0
+   }
+  },
+  {
+   "label": "gnn_types_sgc",
+   "type": "sgc",
+   "params": {
+    "pooling": "mean",
+    "hidden": 32,
+    "layers": 2,
+    "lr": 0.0004931784354603502,
+    "dropout": 0.6,
+    "input_dropout": 0.1,
+    "batch": 2.0,
+    "weight_decay": 0.0,
+    "norm": "batch",
+    "jk": false,
+    "head": 0,
+    "residual": false,
+    "recipe": "glass"
+   },
+   "hps": {
+    "coloring": [
+     [
+      "I"
+     ],
+     [
+      "O"
+     ]
+    ],
+    "copies": true,
+    "copy_clique": false,
+    "backbone": "rgcn",
+    "num_heads": 4,
+    "graph_agg": "sgc",
+    "readout": "mean",
+    "gnn_embedding_dim": 32,
+    "gnn_hidden_dim": 32,
+    "k_gnn_layers": 2,
+    "jk": false,
+    "gnn_mlp_hidden_dims": 64,
+    "node_input": "glass_ft",
+    "feature_norm": "none",
+    "attn_pool_hidden_dim": 32,
+    "attn_pool_dropout": 0.0,
+    "pma_heads": 4,
+    "pma_sabs": 1,
+    "batch_size": 12,
+    "lr": 0.0004931784354603502,
+    "lr_on": "train",
+    "lr_factor": 0.7,
+    "glass_stop": true,
+    "norm": "batch",
+    "input_norm": "graph",
+    "input_dropout": 0.1,
+    "msg_dropout": 0.6,
+    "color_mlp_hidden_dims": 0,
+    "gnn_dropout_rate": 0.6,
+    "mlp_dropout_rate": 0.0,
+    "weight_decay": 0.0,
+    "node_loss_weight": 0.0
+   }
+  }
+ ],
+ "cut_ratio": [
+  {
+   "label": "paper",
+   "hps": {
+    "coloring": [
+     [
+      "I"
+     ],
+     [
+      "O"
+     ]
+    ],
+    "copies": true,
+    "copy_clique": false,
+    "backbone": "rgcn",
+    "num_heads": 4,
+    "graph_agg": "sum",
+    "readout": "size",
+    "gnn_embedding_dim": 8,
+    "gnn_hidden_dim": 8,
+    "k_gnn_layers": 2,
+    "jk": true,
+    "gnn_mlp_hidden_dims": 64,
+    "node_input": "one",
+    "feature_norm": "none",
+    "attn_pool_hidden_dim": 32,
+    "attn_pool_dropout": 0.0,
+    "pma_heads": 4,
+    "pma_sabs": 1,
+    "batch_size": 6,
+    "lr": 0.007499091798140278,
+    "lr_on": "train",
+    "lr_factor": 0.9,
+    "glass_stop": true,
+    "norm": "graph",
+    "input_norm": null,
+    "input_dropout": 0.30000000000000004,
+    "msg_dropout": 0.1,
+    "color_mlp_hidden_dims": 0,
+    "gnn_dropout_rate": 0.1,
+    "mlp_dropout_rate": 0.0,
+    "weight_decay": 0.0,
+    "node_loss_weight": 0.0,
+    "node_input_dim": 8
+   }
+  },
+  {
+   "label": "current",
+   "hps": {
+    "coloring": [
+     [
+      "I"
+     ],
+     [
+      "O"
+     ]
+    ],
+    "copies": true,
+    "copy_clique": false,
+    "backbone": "rgcn",
+    "num_heads": 4,
+    "graph_agg": "sum",
+    "readout": "size",
+    "gnn_embedding_dim": 8,
+    "gnn_hidden_dim": 8,
+    "k_gnn_layers": 2,
+    "jk": true,
+    "gnn_mlp_hidden_dims": 64,
+    "node_input": "one",
+    "feature_norm": "none",
+    "attn_pool_hidden_dim": 32,
+    "attn_pool_dropout": 0.0,
+    "pma_heads": 4,
+    "pma_sabs": 1,
+    "batch_size": 2,
+    "lr": 0.0019220077093695326,
+    "lr_on": "train",
+    "lr_factor": 0.9,
+    "glass_stop": true,
+    "norm": "graph",
+    "input_norm": null,
+    "input_dropout": 0.4,
+    "msg_dropout": 0.0,
+    "color_mlp_hidden_dims": 0,
+    "gnn_dropout_rate": 0.0,
+    "mlp_dropout_rate": 0.0,
+    "weight_decay": 0.0,
+    "node_loss_weight": 0.0,
+    "node_input_dim": 8,
+    "residual": true
+   }
+  },
+  {
+   "label": "gnn_types_ours",
+   "type": "ours",
+   "params": {
+    "pooling": "sum",
+    "hidden": 16,
+    "layers": 1,
+    "lr": 0.00043022503006563407,
+    "dropout": 0.2,
+    "input_dropout": 0.0,
+    "batch": 1.0,
+    "weight_decay": 0.0,
+    "norm": "graph",
+    "jk": true,
+    "head": 64,
+    "aggregation": "sum",
+    "residual": true
+   },
+   "hps": {
+    "coloring": [
+     [
+      "I"
+     ],
+     [
+      "O"
+     ]
+    ],
+    "copies": true,
+    "copy_clique": false,
+    "backbone": "rgcn",
+    "num_heads": 4,
+    "graph_agg": "sum",
+    "readout": "sum",
+    "gnn_embedding_dim": 16,
+    "gnn_hidden_dim": 16,
+    "k_gnn_layers": 1,
+    "jk": true,
+    "gnn_mlp_hidden_dims": 64,
+    "node_input": "one",
+    "feature_norm": "none",
+    "attn_pool_hidden_dim": 32,
+    "attn_pool_dropout": 0.0,
+    "pma_heads": 4,
+    "pma_sabs": 1,
+    "batch_size": 3,
+    "lr": 0.00043022503006563407,
+    "lr_on": "train",
+    "lr_factor": 0.9,
+    "glass_stop": true,
+    "norm": "graph",
+    "input_norm": null,
+    "input_dropout": 0.0,
+    "msg_dropout": 0.2,
+    "color_mlp_hidden_dims": 64,
+    "gnn_dropout_rate": 0.2,
+    "mlp_dropout_rate": 0.0,
+    "weight_decay": 0.0,
+    "node_loss_weight": 0.0,
+    "node_input_dim": 16,
+    "residual": true
+   }
+  },
+  {
+   "label": "gnn_types_gat",
+   "type": "gat",
+   "params": {
+    "pooling": "mean",
+    "hidden": 16,
+    "layers": 4,
+    "lr": 0.0040698999633347,
+    "dropout": 0.0,
+    "input_dropout": 0.2,
+    "batch": 2.0,
+    "weight_decay": 0.0001,
+    "norm": "graph",
+    "jk": true,
+    "head": 0,
+    "heads": 1
+   },
+   "hps": {
+    "coloring": [
+     [
+      "I"
+     ],
+     [
+      "O"
+     ]
+    ],
+    "copies": true,
+    "copy_clique": false,
+    "backbone": "rgat",
+    "num_heads": 1,
+    "graph_agg": "mean",
+    "readout": "mean",
+    "gnn_embedding_dim": 16,
+    "gnn_hidden_dim": 16,
+    "k_gnn_layers": 4,
+    "jk": true,
+    "gnn_mlp_hidden_dims": 64,
+    "node_input": "one",
+    "feature_norm": "none",
+    "attn_pool_hidden_dim": 32,
+    "attn_pool_dropout": 0.0,
+    "pma_heads": 4,
+    "pma_sabs": 1,
+    "batch_size": 6,
+    "lr": 0.0040698999633347,
+    "lr_on": "train",
+    "lr_factor": 0.9,
+    "glass_stop": true,
+    "norm": "graph",
+    "input_norm": null,
+    "input_dropout": 0.2,
+    "msg_dropout": 0.0,
+    "color_mlp_hidden_dims": 0,
+    "gnn_dropout_rate": 0.0,
+    "mlp_dropout_rate": 0.0,
+    "weight_decay": 0.0001,
+    "node_loss_weight": 0.0,
+    "node_input_dim": 16,
+    "explicit_edges": true
+   }
+  },
+  {
+   "label": "gnn_types_gin",
+   "type": "gin",
+   "params": {
+    "pooling": "gated_attn",
+    "hidden": 32,
+    "layers": 2,
+    "lr": 0.001485087398157501,
+    "dropout": 0.1,
+    "input_dropout": 0.0,
+    "batch": 1.0,
+    "weight_decay": 0.0,
+    "norm": "graph",
+    "jk": false,
+    "head": 0,
+    "residual": false
+   },
+   "hps": {
+    "coloring": [
+     [
+      "I"
+     ],
+     [
+      "O"
+     ]
+    ],
+    "copies": true,
+    "copy_clique": false,
+    "backbone": "rgcn",
+    "num_heads": 4,
+    "graph_agg": "gin",
+    "readout": "gated_attn",
+    "gnn_embedding_dim": 32,
+    "gnn_hidden_dim": 32,
+    "k_gnn_layers": 2,
+    "jk": false,
+    "gnn_mlp_hidden_dims": 64,
+    "node_input": "one",
+    "feature_norm": "none",
+    "attn_pool_hidden_dim": 32,
+    "attn_pool_dropout": 0.0,
+    "pma_heads": 4,
+    "pma_sabs": 1,
+    "batch_size": 3,
+    "lr": 0.001485087398157501,
+    "lr_on": "train",
+    "lr_factor": 0.9,
+    "glass_stop": true,
+    "norm": "graph",
+    "input_norm": null,
+    "input_dropout": 0.0,
+    "msg_dropout": 0.1,
+    "color_mlp_hidden_dims": 0,
+    "gnn_dropout_rate": 0.1,
+    "mlp_dropout_rate": 0.0,
+    "weight_decay": 0.0,
+    "node_loss_weight": 0.0,
+    "node_input_dim": 32
+   }
+  },
+  {
+   "label": "gnn_types_sage",
+   "type": "sage",
+   "params": {
+    "pooling": "mean",
+    "hidden": 64,
+    "layers": 4,
+    "lr": 0.0011423254155608373,
+    "dropout": 0.30000000000000004,
+    "input_dropout": 0.6,
+    "batch": 1.0,
+    "weight_decay": 0.001,
+    "norm": "graph",
+    "jk": true,
+    "head": 0,
+    "residual": false
+   },
+   "hps": {
+    "coloring": [
+     [
+      "I"
+     ],
+     [
+      "O"
+     ]
+    ],
+    "copies": true,
+    "copy_clique": false,
+    "backbone": "rgcn",
+    "num_heads": 4,
+    "graph_agg": "sage",
+    "readout": "mean",
+    "gnn_embedding_dim": 64,
+    "gnn_hidden_dim": 64,
+    "k_gnn_layers": 4,
+    "jk": true,
+    "gnn_mlp_hidden_dims": 64,
+    "node_input": "one",
+    "feature_norm": "none",
+    "attn_pool_hidden_dim": 32,
+    "attn_pool_dropout": 0.0,
+    "pma_heads": 4,
+    "pma_sabs": 1,
+    "batch_size": 3,
+    "lr": 0.0011423254155608373,
+    "lr_on": "train",
+    "lr_factor": 0.9,
+    "glass_stop": true,
+    "norm": "graph",
+    "input_norm": null,
+    "input_dropout": 0.6,
+    "msg_dropout": 0.30000000000000004,
+    "color_mlp_hidden_dims": 0,
+    "gnn_dropout_rate": 0.30000000000000004,
+    "mlp_dropout_rate": 0.0,
+    "weight_decay": 0.001,
+    "node_loss_weight": 0.0,
+    "node_input_dim": 64
+   }
+  },
+  {
+   "label": "gnn_types_sgc",
+   "type": "sgc",
+   "params": {
+    "pooling": "multistat",
+    "hidden": 32,
+    "layers": 2,
+    "lr": 0.00248463381689824,
+    "dropout": 0.0,
+    "input_dropout": 0.4,
+    "batch": 0.5,
+    "weight_decay": 0.0001,
+    "norm": "graph",
+    "jk": true,
+    "head": 0,
+    "residual": false
+   },
+   "hps": {
+    "coloring": [
+     [
+      "I"
+     ],
+     [
+      "O"
+     ]
+    ],
+    "copies": true,
+    "copy_clique": false,
+    "backbone": "rgcn",
+    "num_heads": 4,
+    "graph_agg": "sgc",
+    "readout": "multistat",
+    "gnn_embedding_dim": 32,
+    "gnn_hidden_dim": 32,
+    "k_gnn_layers": 2,
+    "jk": true,
+    "gnn_mlp_hidden_dims": 64,
+    "node_input": "one",
+    "feature_norm": "none",
+    "attn_pool_hidden_dim": 32,
+    "attn_pool_dropout": 0.0,
+    "pma_heads": 4,
+    "pma_sabs": 1,
+    "batch_size": 2,
+    "lr": 0.00248463381689824,
+    "lr_on": "train",
+    "lr_factor": 0.9,
+    "glass_stop": true,
+    "norm": "graph",
+    "input_norm": null,
+    "input_dropout": 0.4,
+    "msg_dropout": 0.0,
+    "color_mlp_hidden_dims": 0,
+    "gnn_dropout_rate": 0.0,
+    "mlp_dropout_rate": 0.0,
+    "weight_decay": 0.0001,
+    "node_loss_weight": 0.0,
+    "node_input_dim": 32
+   }
+  }
+ ],
+ "coreness": [
+  {
+   "label": "paper",
+   "hps": {
+    "coloring": [
+     [
+      "I"
+     ],
+     [
+      "O"
+     ]
+    ],
+    "copies": true,
+    "copy_clique": false,
+    "backbone": "rgcn",
+    "num_heads": 4,
+    "graph_agg": "sum",
+    "readout": "gated_attn",
+    "gnn_embedding_dim": 64,
+    "gnn_hidden_dim": 64,
+    "k_gnn_layers": 1,
+    "jk": true,
+    "gnn_mlp_hidden_dims": 64,
+    "node_input": "one",
+    "feature_norm": "none",
+    "attn_pool_hidden_dim": 32,
+    "attn_pool_dropout": 0.0,
+    "pma_heads": 4,
+    "pma_sabs": 1,
+    "batch_size": 4,
+    "lr": 0.0030092852017063482,
+    "lr_on": "train",
+    "lr_factor": 0.9,
+    "glass_stop": true,
+    "norm": "graph",
+    "input_norm": null,
+    "input_dropout": 0.1,
+    "msg_dropout": 0.1,
+    "color_mlp_hidden_dims": 0,
+    "gnn_dropout_rate": 0.1,
+    "mlp_dropout_rate": 0.0,
+    "weight_decay": 1e-05,
+    "node_loss_weight": 0.0,
+    "node_input_dim": 64
+   }
+  },
+  {
+   "label": "current",
+   "hps": {
+    "coloring": [
+     [
+      "I"
+     ],
+     [
+      "O"
+     ]
+    ],
+    "copies": true,
+    "copy_clique": false,
+    "backbone": "rgcn",
+    "num_heads": 4,
+    "graph_agg": "sum",
+    "readout": "gated_attn",
+    "gnn_embedding_dim": 64,
+    "gnn_hidden_dim": 64,
+    "k_gnn_layers": 1,
+    "jk": true,
+    "gnn_mlp_hidden_dims": 64,
+    "node_input": "one",
+    "feature_norm": "none",
+    "attn_pool_hidden_dim": 32,
+    "attn_pool_dropout": 0.0,
+    "pma_heads": 4,
+    "pma_sabs": 1,
+    "batch_size": 4,
+    "lr": 0.0013206631761031862,
+    "lr_on": "train",
+    "lr_factor": 0.9,
+    "glass_stop": true,
+    "norm": "graph",
+    "input_norm": null,
+    "input_dropout": 0.0,
+    "msg_dropout": 0.30000000000000004,
+    "color_mlp_hidden_dims": 0,
+    "gnn_dropout_rate": 0.30000000000000004,
+    "mlp_dropout_rate": 0.0,
+    "weight_decay": 0.0,
+    "node_loss_weight": 0.0,
+    "node_input_dim": 64,
+    "residual": true
+   }
+  },
+  {
+   "label": "gnn_types_ours",
+   "type": "ours",
+   "params": {
+    "pooling": "mean",
+    "hidden": 64,
+    "layers": 4,
+    "lr": 0.0011423254155608373,
+    "dropout": 0.30000000000000004,
+    "input_dropout": 0.6,
+    "batch": 1.0,
+    "weight_decay": 0.001,
+    "norm": "graph",
+    "jk": true,
+    "head": 0,
+    "aggregation": "sum",
+    "residual": true
+   },
+   "hps": {
+    "coloring": [
+     [
+      "I"
+     ],
+     [
+      "O"
+     ]
+    ],
+    "copies": true,
+    "copy_clique": false,
+    "backbone": "rgcn",
+    "num_heads": 4,
+    "graph_agg": "sum",
+    "readout": "mean",
+    "gnn_embedding_dim": 64,
+    "gnn_hidden_dim": 64,
+    "k_gnn_layers": 4,
+    "jk": true,
+    "gnn_mlp_hidden_dims": 64,
+    "node_input": "one",
+    "feature_norm": "none",
+    "attn_pool_hidden_dim": 32,
+    "attn_pool_dropout": 0.0,
+    "pma_heads": 4,
+    "pma_sabs": 1,
+    "batch_size": 2,
+    "lr": 0.0011423254155608373,
+    "lr_on": "train",
+    "lr_factor": 0.9,
+    "glass_stop": true,
+    "norm": "graph",
+    "input_norm": null,
+    "input_dropout": 0.6,
+    "msg_dropout": 0.30000000000000004,
+    "color_mlp_hidden_dims": 0,
+    "gnn_dropout_rate": 0.30000000000000004,
+    "mlp_dropout_rate": 0.0,
+    "weight_decay": 0.001,
+    "node_loss_weight": 0.0,
+    "node_input_dim": 64,
+    "residual": true
+   }
+  },
+  {
+   "label": "gnn_types_gat",
+   "type": "gat",
+   "params": {
+    "pooling": "mean",
+    "hidden": 64,
+    "layers": 4,
+    "lr": 0.0011423254155608373,
+    "dropout": 0.30000000000000004,
+    "input_dropout": 0.6,
+    "batch": 1.0,
+    "weight_decay": 0.001,
+    "norm": "graph",
+    "jk": true,
+    "head": 0,
+    "heads": 4
+   },
+   "hps": {
+    "coloring": [
+     [
+      "I"
+     ],
+     [
+      "O"
+     ]
+    ],
+    "copies": true,
+    "copy_clique": false,
+    "backbone": "rgat",
+    "num_heads": 4,
+    "graph_agg": "mean",
+    "readout": "mean",
+    "gnn_embedding_dim": 64,
+    "gnn_hidden_dim": 64,
+    "k_gnn_layers": 4,
+    "jk": true,
+    "gnn_mlp_hidden_dims": 64,
+    "node_input": "one",
+    "feature_norm": "none",
+    "attn_pool_hidden_dim": 32,
+    "attn_pool_dropout": 0.0,
+    "pma_heads": 4,
+    "pma_sabs": 1,
+    "batch_size": 2,
+    "lr": 0.0011423254155608373,
+    "lr_on": "train",
+    "lr_factor": 0.9,
+    "glass_stop": true,
+    "norm": "graph",
+    "input_norm": null,
+    "input_dropout": 0.6,
+    "msg_dropout": 0.30000000000000004,
+    "color_mlp_hidden_dims": 0,
+    "gnn_dropout_rate": 0.30000000000000004,
+    "mlp_dropout_rate": 0.0,
+    "weight_decay": 0.001,
+    "node_loss_weight": 0.0,
+    "node_input_dim": 64,
+    "explicit_edges": true
+   }
+  },
+  {
+   "label": "gnn_types_gin",
+   "type": "gin",
+   "params": {
+    "pooling": "gated_attn",
+    "hidden": 64,
+    "layers": 4,
+    "lr": 0.006973287085672924,
+    "dropout": 0.6,
+    "input_dropout": 0.2,
+    "batch": 2.0,
+    "weight_decay": 0.0001,
+    "norm": "graph",
+    "jk": false,
+    "head": 0,
+    "residual": true
+   },
+   "hps": {
+    "coloring": [
+     [
+      "I"
+     ],
+     [
+      "O"
+     ]
+    ],
+    "copies": true,
+    "copy_clique": false,
+    "backbone": "rgcn",
+    "num_heads": 4,
+    "graph_agg": "gin",
+    "readout": "gated_attn",
+    "gnn_embedding_dim": 64,
+    "gnn_hidden_dim": 64,
+    "k_gnn_layers": 4,
+    "jk": false,
+    "gnn_mlp_hidden_dims": 64,
+    "node_input": "one",
+    "feature_norm": "none",
+    "attn_pool_hidden_dim": 32,
+    "attn_pool_dropout": 0.0,
+    "pma_heads": 4,
+    "pma_sabs": 1,
+    "batch_size": 4,
+    "lr": 0.006973287085672924,
+    "lr_on": "train",
+    "lr_factor": 0.9,
+    "glass_stop": true,
+    "norm": "graph",
+    "input_norm": null,
+    "input_dropout": 0.2,
+    "msg_dropout": 0.6,
+    "color_mlp_hidden_dims": 0,
+    "gnn_dropout_rate": 0.6,
+    "mlp_dropout_rate": 0.0,
+    "weight_decay": 0.0001,
+    "node_loss_weight": 0.0,
+    "node_input_dim": 64,
+    "residual": true
+   }
+  },
+  {
+   "label": "gnn_types_sage",
+   "type": "sage",
+   "params": {
+    "pooling": "gated_attn",
+    "hidden": 64,
+    "layers": 4,
+    "lr": 0.0016206567392037178,
+    "dropout": 0.5,
+    "input_dropout": 0.0,
+    "batch": 2.0,
+    "weight_decay": 0.0001,
+    "norm": "graph",
+    "jk": false,
+    "head": 0,
+    "residual": false
+   },
+   "hps": {
+    "coloring": [
+     [
+      "I"
+     ],
+     [
+      "O"
+     ]
+    ],
+    "copies": true,
+    "copy_clique": false,
+    "backbone": "rgcn",
+    "num_heads": 4,
+    "graph_agg": "sage",
+    "readout": "gated_attn",
+    "gnn_embedding_dim": 64,
+    "gnn_hidden_dim": 64,
+    "k_gnn_layers": 4,
+    "jk": false,
+    "gnn_mlp_hidden_dims": 64,
+    "node_input": "one",
+    "feature_norm": "none",
+    "attn_pool_hidden_dim": 32,
+    "attn_pool_dropout": 0.0,
+    "pma_heads": 4,
+    "pma_sabs": 1,
+    "batch_size": 4,
+    "lr": 0.0016206567392037178,
+    "lr_on": "train",
+    "lr_factor": 0.9,
+    "glass_stop": true,
+    "norm": "graph",
+    "input_norm": null,
+    "input_dropout": 0.0,
+    "msg_dropout": 0.5,
+    "color_mlp_hidden_dims": 0,
+    "gnn_dropout_rate": 0.5,
+    "mlp_dropout_rate": 0.0,
+    "weight_decay": 0.0001,
+    "node_loss_weight": 0.0,
+    "node_input_dim": 64
+   }
+  },
+  {
+   "label": "gnn_types_sgc",
+   "type": "sgc",
+   "params": {
+    "pooling": "gated_attn",
+    "hidden": 64,
+    "layers": 4,
+    "lr": 0.007353688680879085,
+    "dropout": 0.6,
+    "input_dropout": 0.1,
+    "batch": 2.0,
+    "weight_decay": 0.0001,
+    "norm": "graph",
+    "jk": false,
+    "head": 0,
+    "residual": true
+   },
+   "hps": {
+    "coloring": [
+     [
+      "I"
+     ],
+     [
+      "O"
+     ]
+    ],
+    "copies": true,
+    "copy_clique": false,
+    "backbone": "rgcn",
+    "num_heads": 4,
+    "graph_agg": "sgc",
+    "readout": "gated_attn",
+    "gnn_embedding_dim": 64,
+    "gnn_hidden_dim": 64,
+    "k_gnn_layers": 4,
+    "jk": false,
+    "gnn_mlp_hidden_dims": 64,
+    "node_input": "one",
+    "feature_norm": "none",
+    "attn_pool_hidden_dim": 32,
+    "attn_pool_dropout": 0.0,
+    "pma_heads": 4,
+    "pma_sabs": 1,
+    "batch_size": 4,
+    "lr": 0.007353688680879085,
+    "lr_on": "train",
+    "lr_factor": 0.9,
+    "glass_stop": true,
+    "norm": "graph",
+    "input_norm": null,
+    "input_dropout": 0.1,
+    "msg_dropout": 0.6,
+    "color_mlp_hidden_dims": 0,
+    "gnn_dropout_rate": 0.6,
+    "mlp_dropout_rate": 0.0,
+    "weight_decay": 0.0001,
+    "node_loss_weight": 0.0,
+    "node_input_dim": 64,
+    "residual": true
+   }
+  }
+ ]
+}

@@ -9,6 +9,11 @@ graphs do not fit in GPU memory); on the synthetic ones with copies (I_O: every 
 node replaced by one copy per subgraph). "plain" (the graph as is, coloring G) is kept
 as an optional baseline (--setups plain), off by default.
 
+"colors_fair" (--setups colors_fair, synthetic datasets only) is colors given nothing
+GLASS is not given: the nodes start from GLASS's input (one learned vector shared by
+every node, of the hidden size, without the input norm) instead of the structural
+features, and the edge-count features are out of the search space.
+
 Search space (SPACE): aggregation, pooling, hidden size, layers, lr, message dropout,
 input dropout, batch size (x0.5 / x1 / x2 GLASS's), weight decay, norm, jumping
 knowledge, head (linear or 64-unit MLP) and, on the synthetic datasets, the edge-count
@@ -30,6 +35,7 @@ Usage (server):
   python run_hpo.py --max-parallel 4
   python run_hpo.py --max-parallel 8 --jobs-per-gpu 2
   python run_hpo.py --dataset density --smoke     # 3 trials of 1 seed, 15 epochs, results/hpo_smoke/
+  python run_hpo.py --setups colors_fair --max-parallel 4   # the 4 synthetic datasets
   python run_hpo.py --collect                     # rebuild final.csv / trials.csv only
 
 Results (results/hpo/):
@@ -59,7 +65,11 @@ import time
 import torch
 
 SETUPS = {"plain": {"real": "G", "synthetic": "G"},
-          "colors": {"real": "Gin_Gout", "synthetic": "I_O"}}
+          "colors": {"real": "Gin_Gout", "synthetic": "I_O"},
+          # colors on the synthetic datasets, given nothing GLASS is not given: GLASS's start (one
+          # learned vector shared by every node) instead of the structural features, no edge counts
+          "colors_fair": {"synthetic": "I_O"}}
+GLASS_START = ("colors_fair",)
 # Trials per study; a hpo_neuro seed takes ~11 minutes at GLASS's size
 TRIALS = {"hpo_neuro": 40, "hpo_metab": 80, "em_user": 80}
 DEFAULT_TRIALS = 150
@@ -71,7 +81,11 @@ RESULTS = join("results", "hpo")
 SMOKE = {"trials": 3, "trial_seeds": 1, "finalists": 1, "final_seeds": 2, "epochs": 15}
 
 
-def space(name):
+def kind_of(name):
+    return "real" if name in REAL else "synthetic"
+
+
+def space(name, setup="colors"):
     real = name in REAL
     d = {"aggregation": Cat(AGGREGATIONS),
          "pooling": Cat(POOLINGS),
@@ -85,13 +99,13 @@ def space(name):
          "norm": Cat(["graph", "batch", "layer", "none"]),
          "jk": Cat([True, False]),
          "head": Cat([0, 64])}
-    if not real:
+    if not real and setup not in GLASS_START:
         d["counts"] = Cat([False, True])
     return d
 
 
 def coloring_of(name, setup):
-    return SETUPS[setup]["real" if name in REAL else "synthetic"]
+    return SETUPS[setup][kind_of(name)]
 
 
 def trial_hps(name, setup, p):
@@ -110,6 +124,9 @@ def trial_hps(name, setup, p):
     if p.get("counts"):
         hps["count_skip"] = True
         hps["copy_counts"] = uses_copies(COLORINGS[coloring])
+    if setup in GLASS_START:
+        # The start vector has the hidden size, as in GLASS. No input norm: build_input says why
+        hps.update({"node_input": "one", "node_input_dim": hidden, "input_norm": None})
     return hps
 
 
@@ -254,9 +271,14 @@ def run_trial(job_path, data_root, epochs):
 def run_all(args, root, cfg):
     names = [n for n in ORDER if n not in args.exclude] if args.dataset == "all" else [args.dataset]
     setups = args.setups
-    studies = {(n, s): load_study(root, n, s, cfg["trials"](n)) for n in names for s in setups}
+    # A setup runs on the datasets it has a coloring for (colors_fair: the synthetic ones)
+    studies = {(n, s): load_study(root, n, s, cfg["trials"](n)) for n in names for s in setups
+               if kind_of(n) in SETUPS[s]}
     n_gpus = torch.cuda.device_count()
-    slots = [str(g) for _ in range(args.jobs_per_gpu) for g in range(n_gpus)][:args.max_parallel] or [None]
+    # The children get physical GPU ids: the ones CUDA_VISIBLE_DEVICES allows, if it is set
+    visible = os.environ.get("CUDA_VISIBLE_DEVICES", "").strip()
+    gpus = [g.strip() for g in visible.split(",") if g.strip()] if visible else [str(g) for g in range(n_gpus)]
+    slots = [g for _ in range(args.jobs_per_gpu) for g in gpus][:args.max_parallel] or [None]
     running = {}  # slot -> (proc, log, kind, name, setup, trial)
     failed_children, failed_finals = 0, set()  # a finalist whose seeds crashed is not retried this session
 
@@ -298,7 +320,7 @@ def run_all(args, root, cfg):
             states = (optuna.trial.TrialState.COMPLETE, optuna.trial.TrialState.PRUNED,
                       optuna.trial.TrialState.RUNNING)
             if len(st.get_trials(deepcopy=False, states=states)) < cfg["trials"](n):
-                trial = st.ask(space(n))
+                trial = st.ask(space(n, s))
                 params = trial.params
                 trial.set_user_attr("hps", trial_hps(n, s, params))
                 return ("trial", n, s, st.get_trials(deepcopy=False)[trial.number], list(range(cfg["trial_seeds"])),

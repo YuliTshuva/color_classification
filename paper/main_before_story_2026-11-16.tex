@@ -1,0 +1,513 @@
+%%%%%%%% ICML DRAFT (built on the ICML 2026 style; switch to the 2027 style when it is released) %%%%%%%%
+\documentclass{article}
+
+\usepackage{microtype}
+\usepackage{graphicx}
+\usepackage{subcaption}
+\usepackage{booktabs}
+\usepackage{hyperref}
+
+\newcommand{\theHalgorithm}{\arabic{algorithm}}
+
+% Blind submission. For a preprint use [preprint], for camera-ready [accepted].
+\usepackage{icml2026}
+
+\usepackage{amsmath}
+\usepackage{amssymb}
+\usepackage{mathtools}
+\usepackage{amsthm}
+\usepackage{multirow}
+\usepackage{tikz}
+\usetikzlibrary{positioning}
+\usepackage[capitalize,noabbrev]{cleveref}
+
+\theoremstyle{plain}
+\newtheorem{proposition}{Proposition}
+\theoremstyle{remark}
+\newtheorem{remark}{Remark}
+
+% Draft notes. Turn off with [disable].
+\usepackage[textsize=tiny]{todonotes}
+\newcommand{\note}[1]{\todo[inline,color=yellow!30]{#1}}
+
+\newcommand{\Gc}{\widehat{G}}
+\newcommand{\Vc}{\widehat{V}}
+\newcommand{\Ec}{\widehat{E}}
+\newcommand{\inn}{\mathrm{in}}
+\newcommand{\out}{\mathrm{out}}
+
+\icmltitlerunning{One Copy per Subgraph}
+
+\begin{document}
+
+\twocolumn[
+  \icmltitle{One Copy per Subgraph: Exact Inside/Outside Message Passing \\
+    for Subgraph Representation Learning}
+
+  \begin{icmlauthorlist}
+    \icmlauthor{Yuli Tshuva}{biu}
+    \icmlauthor{Yoram Louzoun}{biu}
+  \end{icmlauthorlist}
+
+  \icmlaffiliation{biu}{Department of Mathematics, Bar-Ilan University, Ramat Gan, Israel}
+  \icmlcorrespondingauthor{Yuli Tshuva}{TODO@biu.ac.il}
+
+  \icmlkeywords{Graph Neural Networks, Subgraph Representation Learning, Labeling Trick}
+
+  \vskip 0.3in
+]
+
+\printAffiliationsAndNotice{}
+
+\begin{abstract}
+Subgraph representation learning predicts a property of a set of nodes inside a large graph.
+The strongest simple approach marks, for each target subgraph, which nodes are inside it and
+which are outside, and runs a standard GNN on the marked graph. When subgraphs overlap, a node
+is inside some targets and outside others at the same time, so one shared mark per node is
+wrong for some of them; existing methods either relabel per subgraph, which is slow, or merge
+the marks of a batch, which is inexact. We propose a simple fix: give every subgraph its own
+copy of each of its nodes. On the resulting graph every edge is either inside one subgraph or
+outside it, for all subgraphs at once, and a relational GNN with separate weights for the two
+edge types computes every subgraph's representation in a single pass. We show how to compute
+the outside messages exactly without building the copied graph, which keeps memory close to
+that of the original graph. On eight standard benchmarks the method is the best on
+\textsc{hpo-metab} and \textsc{density}, and close to the strongest baselines elsewhere.
+\note{Abstract numbers and claims to be finalized with the last runs.}
+\end{abstract}
+
+\section{Introduction}
+\label{sec:intro}
+
+Many prediction problems ask about a \emph{set} of nodes rather than a single node, an edge or a
+whole graph: the cellular function of a group of proteins, the disease behind a set of
+phenotypes, or a property of the user who performed a set of workouts
+\citep{alsentzer2020subgnn}. These are subgraph-level tasks: given a large graph $G$ and many
+subgraphs $S_1,\dots,S_M$ of it, predict a label for each $S_i$. A useful model must see both
+the structure \emph{inside} each subgraph and how the subgraph sits in the rest of the graph.
+
+A plain GNN that pools the embeddings of a subgraph's nodes cannot tell an inside neighbor from
+an outside one, and fails on simple examples \citep{wang2022glass}. SubGNN
+\citep{alsentzer2020subgnn} addresses this with six hand-designed message channels between
+sampled patches. GLASS \citep{wang2022glass} showed that a much simpler change is enough: mark
+each node with a 0/1 label for ``inside the target subgraph'' and let the GNN use the mark
+(a labeling trick, \citealp{zhang2021labeling}).
+
+The difficulty is that real subgraphs overlap. In \textsc{em-user}, for example, most member
+nodes belong to more than one subgraph.\note{Exact share of shared member nodes per dataset; em\_user analysis gave 96\%.}
+A node in two subgraphs must be ``inside'' for one and ``outside'' for the other, so a single
+mark per node cannot serve both. The exact solution relabels the graph for each subgraph and
+reruns the GNN, which costs one full pass per subgraph. GLASS instead uses a
+\emph{max-zero-one} label, which marks a node as inside if it is inside \emph{any} subgraph of
+the current batch; this is fast but mixes the subgraphs of a batch, so GLASS trains with small
+batches.
+
+We take a different route: \textbf{we give each subgraph its own copy of every node it
+contains}. A node that belongs to $k$ subgraphs becomes $k$ nodes, one per subgraph, each keeping
+all of the original node's edges. On this copied graph every node belongs to at most one
+subgraph, so every edge is either \emph{inside} (both ends are copies of the same subgraph) or
+\emph{outside}, and this coloring is correct for all subgraphs simultaneously. A relational GNN
+\citep{schlichtkrull2018rgcn} with one weight matrix per color then computes every subgraph's
+representation in one forward pass, and each subgraph pools only its own copies.
+
+The copied graph can be much larger than the original, since an edge between two shared nodes
+turns into many edges. We show that for sum, mean and GCN-normalized aggregation the outside
+messages can be computed exactly from per-node sums on the original graph, so the copied graph
+is never built.
+
+\textbf{Contributions.}
+\begin{itemize}
+  \item A per-subgraph node copying that makes the inside/outside distinction exact for all
+        overlapping subgraphs at once, with no relabeling and no batch-dependent labels.
+  \item An exact factored computation of the outside messages whose cost does not depend on the
+        number of copied edges.
+  \item An evaluation on the eight standard benchmarks with a single model family and per-dataset
+        hyperparameter search, plus an ablation showing that the copies give +3 to +5 points on
+        the real datasets.
+\end{itemize}
+
+\section{Related Work}
+\label{sec:related}
+
+\textbf{Subgraph representation learning.}
+\citet{alsentzer2020subgnn} defined the task, released the eight benchmarks used here and
+proposed SubGNN, which passes messages from sampled anchor patches to the components of each
+subgraph through position, neighborhood and structure channels, each with an internal and a
+border part. Sub2Vec \citep{adhikari2018sub2vec} embeds subgraphs from random walks inside them.
+GLASS \citep{wang2022glass} replaced the channels with a node-level GNN plus a zero-one labeling
+trick, and handles a batch of subgraphs with the max-zero-one label. SSNP
+\citep{jacob2023ssnp} samples neighboring nodes of each subgraph during the readout to bring in
+outside context cheaply. S2N \citep{kim2024s2n} turns every subgraph into a single node of a new,
+much smaller graph whose edges connect overlapping subgraphs, and runs a GNN on that graph.
+GPEN \citep{wu2025gpen} adds a global position encoding based on distances in a spanning tree
+and a boundary-aware convolution. Our method stays at the node level like GLASS, but removes
+the conflict between overlapping subgraphs by copying nodes rather than by merging labels.
+
+\textbf{Labeling tricks.}
+SEAL \citep{zhang2018seal} labels nodes by their distance to a target link; ID-GNN
+\citep{you2021idgnn} gives the target node its own message weights; Distance Encoding
+\citep{li2020distance} uses distances to a target set. \citet{zhang2021labeling} show that
+labeling the target node set makes GNNs able to learn the most expressive multi-node
+representations. All of these label one target at a time. Our copies can be seen as a labeling
+trick in which each target subgraph has a private copy of its nodes, so all targets are labeled
+at once.
+
+\textbf{Subgraph-based GNNs.}
+A separate line uses subgraphs to make graph-level GNNs more expressive, for example nested GNNs
+\citep{zhang2021ngnn} and ESAN \citep{bevilacqua2022esan}, which run a GNN on many subgraphs of
+each input graph. Hierarchical pooling methods such as DiffPool \citep{ying2018diffpool} learn
+groups of nodes. These works build subgraphs to classify a whole graph; here the subgraphs are
+given and are themselves the objects to classify.
+
+\section{Problem Setup}
+\label{sec:setup}
+
+Let $G=(V,E,X)$ be a graph with node features $X$. We are given subgraphs $S_1,\dots,S_M$ with
+node sets $V_1,\dots,V_M\subseteq V$ (each $S_i$ is the subgraph induced by $V_i$) and labels
+$y_1,\dots,y_M$. The sets may overlap and a subgraph may have several connected components. The
+goal is a representation $z_i$ of each $S_i$ from which $y_i$ can be predicted. As in prior work,
+the setting is transductive: the graph and all subgraphs are available, and only the labels of
+the validation and test subgraphs are hidden.
+
+For a node $v$ let $m(v)=|\{i : v\in V_i\}|$ be the number of subgraphs that contain it.
+A node is \emph{shared} if $m(v)\ge 2$.
+
+\section{Method}
+\label{sec:method}
+
+\begin{figure}[t]
+\centering
+\begin{tikzpicture}[
+    every node/.style={circle, draw, minimum size=5.5mm, inner sep=0pt, font=\scriptsize},
+    sa/.style={fill=blue!20}, sb/.style={fill=orange!30}, sn/.style={fill=white},
+    inE/.style={very thick}, outE/.style={dashed, gray}]
+  % original graph
+  \node[sa] (a) at (0,1.2) {$a$};
+  \node[sa] (b) at (0,0) {$b$};
+  \node[sa, draw=orange!80!black, line width=1.2pt] (c) at (1.1,0.6) {$c$};
+  \node[sb] (d) at (2.2,0.6) {$d$};
+  \node[sn] (e) at (2.2,1.8) {$e$};
+  \draw (a)--(b); \draw (b)--(c); \draw (a)--(c); \draw (c)--(d); \draw (d)--(e); \draw (a)--(e);
+  \node[draw=none, font=\footnotesize] at (1.1,-0.7) {(a) $G$};
+  % copied graph
+  \begin{scope}[xshift=3.6cm]
+    \node[sa] (a2) at (0,1.2) {$a$};
+    \node[sa] (b2) at (0,0) {$b$};
+    \node[sa] (c1) at (1.1,0.2) {$c_1$};
+    \node[sb] (c2) at (1.1,1.2) {$c_2$};
+    \node[sb] (d2) at (2.2,0.6) {$d$};
+    \node[sn] (e2) at (2.2,1.8) {$e$};
+    \draw[inE] (a2)--(b2); \draw[inE] (b2)--(c1); \draw[inE] (a2)--(c1);
+    \draw[outE] (b2)--(c2); \draw[outE] (a2)--(c2);
+    \draw[inE] (c2)--(d2); \draw[outE] (c1)--(d2);
+    \draw[outE] (d2)--(e2); \draw[outE] (a2)--(e2);
+    \node[draw=none, font=\footnotesize] at (1.1,-0.7) {(b) copied graph $\Gc$};
+  \end{scope}
+\end{tikzpicture}
+\caption{(a) Two subgraphs, $S_1=\{a,b,c\}$ (blue) and $S_2=\{c,d\}$ (orange), share node $c$.
+(b) $c$ is replaced by one copy per subgraph, $c_1\in S_1$ and $c_2\in S_2$, each with all of
+$c$'s edges. Solid edges are inside one subgraph, dashed edges are outside. The edge $b$--$c_2$
+is outside for $S_2$ although $b$--$c$ is inside $S_1$ in $G$; one mark on $c$ could not express
+both.}
+\label{fig:copies}
+\end{figure}
+
+\subsection{The copied graph}
+
+We build a graph $\Gc=(\Vc,\Ec)$ in which every node belongs to at most one subgraph
+(\cref{fig:copies}). Every membership becomes its own node, and every node outside all
+subgraphs is kept once:
+\begin{equation}
+  \Vc = \{(v,i) : v\in V_i\} \;\cup\; \{(v,\varnothing) : m(v)=0\}.
+\end{equation}
+Let $\pi(v,\cdot)=v$ map a copy to its original node, and $\pi^{-1}(v)$ be the copies of $v$
+($m(v)$ of them, or one if $m(v)=0$). Every edge of $G$ joins every copy of one end to every copy
+of the other end:
+\begin{equation}
+  \Ec = \{\{x,y\} : x,y\in\Vc,\ \{\pi(x),\pi(y)\}\in E\}.
+\end{equation}
+Thus each copy keeps the full neighborhood of its node. An edge $\{(u,i),(v,j)\}$ is colored
+\emph{inside} if $i=j\neq\varnothing$ and \emph{outside} otherwise. We write
+$N_\inn(x)$ and $N_\out(x)$ for the inside and outside neighbors of $x$ in $\Gc$.
+
+Because a copy belongs to exactly one subgraph, the color of each edge seen from $(v,i)$ depends
+only on $S_i$. This is the zero-one label of \citet{zhang2021labeling} applied to all subgraphs
+at once: what a copy of $S_i$ receives is what $v$ would receive on $G$ relabeled for $S_i$ alone,
+except that outside neighbors appear as all of their copies.\note{State precisely what is and is
+not equal to the per-subgraph relabeling (outside neighbors are multiplied by their copy count).}
+
+\subsection{Model}
+
+Every copy starts from the input vector of its original node, $h^{(0)}_{(v,i)}=x_v$. A layer of
+our model is a relational GCN \citep{schlichtkrull2018rgcn} with the two colors as relations:
+\begin{equation}
+  h^{(\ell+1)}_x = \sigma\Big( W_0^{(\ell)} h^{(\ell)}_x
+     + \sum_{c\in\{\inn,\out\}} \operatorname*{AGG}_{y\in N_c(x)} W_c^{(\ell)} h^{(\ell)}_y \Big),
+  \label{eq:layer}
+\end{equation}
+where AGG is a sum, a mean, or the symmetric GCN normalization \citep{kipf2017gcn}, applied
+separately per color. Normalization (GraphNorm \citealp{cai2021graphnorm}, batch or layer norm),
+dropout and jumping knowledge are optional and chosen per dataset. The representation of
+$S_i$ pools only its own copies,
+\begin{equation}
+  z_i = \operatorname{POOL}\big(\{h^{(L)}_{(v,i)} : v\in V_i\}\big),
+\end{equation}
+with POOL chosen among mean, sum, max, size-normalized sum ($\sum/\sqrt{|V_i|}$), and
+gated attention, and $z_i$ is fed to a linear or one-hidden-layer MLP classifier. Since the
+colors are fixed for all subgraphs, one forward pass over $\Gc$ produces every $z_i$; batches
+only decide which subgraphs enter the loss.
+
+\subsection{Exact outside messages without building $\Gc$}
+
+The copied graph has $\sum_{\{u,v\}\in E}\tilde m(u)\tilde m(v)$ edges, where
+$\tilde m(v)=\max(m(v),1)$. On datasets with many shared nodes this reaches $10^7$--$10^9$
+edges.\note{Report the exact edge counts of $\Gc$ per dataset in a table.} The inside edges are
+few: each joins two members of the same subgraph, so there are at most
+$\sum_i |E(S_i)|$ of them. The outside edges are the many ones, and we never materialize them.
+
+For a node $x=(u,i)$, its outside neighbors are all copies of all neighbors of $u$ in $G$, except
+the copies $(v,i)$ that are inside edges. Let $A$ be the adjacency matrix of $G$ and define the
+per-node sum of copies $\bar h_v=\sum_{y\in\pi^{-1}(v)} W_\out h_y$. Then
+\begin{equation}
+  \sum_{y\in N_\out(x)} W_\out h_y
+  = (A\bar H)_u \;-\; \sum_{y\in N_\inn(x)} W_\out h_y ,
+  \label{eq:factor}
+\end{equation}
+where $\bar H$ stacks the $\bar h_v$. The first term is one sparse product on the original graph,
+shared by all copies of $u$; the second runs over inside edges only. The outside degree needed by
+mean and GCN aggregation follows in the same way with $h\equiv 1$. The cost of a layer is
+$O\big((|E|+|\Ec_\inn|+|\Vc|)\,d\big)$, independent of the number of outside edges.
+Attention-based aggregation does not factor this way, so we do not use it. We checked
+\cref{eq:factor} against the explicit $\Gc$ on \textsc{ppi-bp}: across all aggregations the
+largest relative difference was $1.7\cdot10^{-6}$.
+
+\subsection{What the copies can express}
+
+\begin{proposition}
+\label{prop:density}
+Let all nodes start from the same vector. There is a one-layer model of the form
+\cref{eq:layer} with sum aggregation and sum pooling whose representation $z_i$ determines
+$|V_i|$ and the number of edges $|E(S_i)|$ of every subgraph, and hence its density.
+\end{proposition}
+\begin{proof}[Proof sketch]
+With a constant input $x$, choose $W_0,W_\inn$ so that coordinate 1 of $W_0x$ is $1$ and
+coordinate 2 of $W_\inn x$ is $1$, all other used coordinates being zero, and use a ReLU. Then
+$h_{(v,i)}$ has coordinate 1 equal to $1$ and coordinate 2 equal to the number of inside
+neighbors of $(v,i)$, which is the degree of $v$ inside $S_i$. Summing over $v\in V_i$ gives
+$|V_i|$ and $2|E(S_i)|$.
+\end{proof}
+
+A plain GNN cannot compute $|E(S_i)|$ in general, since it does not know which neighbors are in
+$S_i$ \citep{wang2022glass}. GLASS can, but only when $S_i$ is labeled alone; under the
+max-zero-one label a neighbor that is in another subgraph of the same batch is counted as
+inside. In our model the count is exact for every subgraph in the same pass.
+\note{Cut ratio: the outside degree counts every copy of an outside neighbor, so the plain
+outside count is not the boundary size. Decide whether to add a mean-aggregation argument or to
+state this as a limitation.}
+
+\section{Experiments}
+\label{sec:experiments}
+
+\subsection{Setup}
+
+\textbf{Datasets.} We use the eight benchmarks of \citet{alsentzer2020subgnn} with the splits of
+\citet{wang2022glass} (\cref{tab:data}). \textsc{ppi-bp}: proteins in a biological process,
+labeled by cellular function. \textsc{hpo-metab} and \textsc{hpo-neuro}: sets of phenotypes of a
+rare disease in a knowledge graph, labeled by disease type (\textsc{hpo-neuro} is multi-label).
+\textsc{em-user}: the workouts of a user, labeled by gender. The four synthetic datasets
+(\textsc{density}, \textsc{cut-ratio}, \textsc{coreness}, \textsc{component}) plant subgraphs
+whose label is the named property.
+
+\begin{table}[t]
+\caption{Dataset statistics \citep{alsentzer2020subgnn,kim2024s2n}. Nodes and edges are of the
+whole graph $G$; ``size'' is the mean number of nodes per subgraph.}
+\label{tab:data}
+\centering
+\small
+\setlength{\tabcolsep}{3pt}
+\begin{tabular}{lrrrrr}
+\toprule
+Dataset & Nodes & Edges & Subgraphs & Size & Classes \\
+\midrule
+ppi-bp     & 17{,}080 & 316{,}951    & 1{,}591 & 10.2  & 6 \\
+hpo-metab  & 14{,}587 & 3{,}238{,}174 & 2{,}400 & 14.4  & 6 \\
+hpo-neuro  & 14{,}587 & 3{,}238{,}174 & 4{,}000 & 14.8  & 10 \\
+em-user    & 57{,}333 & 4{,}573{,}417 & 324     & 155.4 & 2 \\
+\midrule
+density    & 5{,}000  & 29{,}521  & 250 & 20.0 & 3 \\
+cut-ratio  & 5{,}000  & 83{,}969  & 250 & 20.0 & 3 \\
+coreness   & 5{,}000  & 118{,}785 & 221 & 20.0 & 3 \\
+component  & 19{,}555 & 43{,}701  & 250 & 74.2 & 2 \\
+\bottomrule
+\end{tabular}
+\end{table}
+
+\textbf{Inputs.} On the real datasets every node starts from the pretrained 64-dimensional
+embedding released with GLASS, fine-tuned during training. On the synthetic datasets every node
+starts from one shared learned vector, as in GLASS, so all structure must come from message
+passing. No hand-made features (degrees, edge counts, sizes) are given to the model.
+
+\textbf{Training and selection.} We use the training procedure of GLASS (its batch sizes up to a
+factor, learning-rate decay, early stopping on validation micro-F1). For each dataset we run a
+TPE search \citep{akiba2019optuna} over aggregation, pooling, hidden size, number of layers
+(1--3), learning rate, dropout, batch size, weight decay, normalization, jumping knowledge and
+classifier head (\cref{app:hpo}). Each trial is scored by the mean validation micro-F1 of three
+seeds; the three best trials are rerun on ten seeds and the one with the best ten-seed validation
+score is reported. The test set is never used for selection. We report the mean and standard
+deviation of test micro-F1 over the ten seeds.
+\note{em-user was selected from a 16-configuration grid (aggregation $\times$ pooling $\times$
+hidden size $\times$ training), not by the TPE search; ppi-bp and hpo-neuro use the hyperparameters
+of a search that also chose the edge coloring, with the coloring then fixed to inside/outside.
+Rerun all four real datasets with the single protocol before submission.}
+
+\textbf{Baselines.} MLP, GBDT, Sub2Vec \citep{adhikari2018sub2vec}, GNN-seg (a GNN on each
+subgraph cut out of $G$), SubGNN \citep{alsentzer2020subgnn}, GLASS \citep{wang2022glass} and
+S2N \citep{kim2024s2n}. Numbers are taken from the original papers. GLASS reports standard
+errors of the mean over ten seeds; we multiply them by $\sqrt{10}$ to report standard
+deviations. For S2N we report its best variant (S2N+A with GCNII and random-walk positional
+encoding).\note{Add SSNP numbers from its paper. GPEN is not in the table: no public code to
+reproduce it.}
+
+\subsection{Results}
+
+\begin{table*}[t]
+\caption{Test micro-F1 (\%), mean $\pm$ standard deviation over ten seeds. Baseline numbers are
+from the original papers. Bold: best in each column.}
+\label{tab:main}
+\centering
+\small
+\begin{tabular}{l|cccc|cccc}
+\toprule
+Method & ppi-bp & hpo-metab & hpo-neuro & em-user & density & cut-ratio & coreness & component \\
+\midrule
+MLP      & 44.5{\scriptsize$\pm$0.9} & 38.6{\scriptsize$\pm$3.5} & 40.4{\scriptsize$\pm$1.9} & 52.4{\scriptsize$\pm$6.0} & -- & -- & -- & -- \\
+GBDT     & 44.6{\scriptsize$\pm$0.0} & 40.4{\scriptsize$\pm$0.0} & 51.3{\scriptsize$\pm$0.0} & 69.4{\scriptsize$\pm$0.0} & -- & -- & -- & -- \\
+Sub2Vec  & 38.8{\scriptsize$\pm$0.3} & 47.2{\scriptsize$\pm$3.2} & 61.8{\scriptsize$\pm$0.9} & 77.9{\scriptsize$\pm$4.1} & 45.9{\scriptsize$\pm$3.8} & 35.4{\scriptsize$\pm$4.4} & 36.0{\scriptsize$\pm$6.0} & 65.7{\scriptsize$\pm$5.4} \\
+GNN-seg  & 36.1{\scriptsize$\pm$2.5} & 54.2{\scriptsize$\pm$2.8} & 64.7{\scriptsize$\pm$0.3} & 72.5{\scriptsize$\pm$0.9} & 95.2{\scriptsize$\pm$1.9} & 34.6{\scriptsize$\pm$3.5} & 59.3{\scriptsize$\pm$3.8} & \textbf{100.0}{\scriptsize$\pm$0.0} \\
+SubGNN   & 59.9{\scriptsize$\pm$2.4} & 53.7{\scriptsize$\pm$2.3} & 64.4{\scriptsize$\pm$1.9} & 81.6{\scriptsize$\pm$4.0} & 91.9{\scriptsize$\pm$1.6} & 62.9{\scriptsize$\pm$3.9} & 65.9{\scriptsize$\pm$9.2} & 95.8{\scriptsize$\pm$9.8} \\
+GLASS    & 61.9{\scriptsize$\pm$2.2} & 61.4{\scriptsize$\pm$1.6} & 68.5{\scriptsize$\pm$1.6} & 88.8{\scriptsize$\pm$1.9} & 93.0{\scriptsize$\pm$2.8} & \textbf{93.5}{\scriptsize$\pm$1.9} & \textbf{84.0}{\scriptsize$\pm$2.8} & \textbf{100.0}{\scriptsize$\pm$0.0} \\
+S2N      & \textbf{64.3}{\scriptsize$\pm$1.8} & 63.9{\scriptsize$\pm$1.7} & \textbf{68.6}{\scriptsize$\pm$0.8} & \textbf{89.0}{\scriptsize$\pm$3.1} & 93.6{\scriptsize$\pm$2.0} & 89.2{\scriptsize$\pm$2.6} & 72.6{\scriptsize$\pm$6.2} & \textbf{100.0}{\scriptsize$\pm$0.0} \\
+\midrule
+Ours     & 60.6{\scriptsize$\pm$2.3} & \textbf{65.0}{\scriptsize$\pm$2.1} & 67.6{\scriptsize$\pm$1.1} & 87.6{\scriptsize$\pm$2.5} & \textbf{98.3}{\scriptsize$\pm$1.4} & 91.4{\scriptsize$\pm$4.5} & 83.3{\scriptsize$\pm$5.4} & \textbf{100.0}{\scriptsize$\pm$0.0} \\
+\bottomrule
+\end{tabular}
+\end{table*}
+
+\Cref{tab:main} shows the results. On the synthetic datasets our model is the best on
+\textsc{density} (98.3, +4.7 over the next method) and solves \textsc{component}, as do GLASS,
+GNN-seg and S2N. On \textsc{cut-ratio} and \textsc{coreness} it is within one standard deviation
+of GLASS. On the real datasets it is the best on \textsc{hpo-metab} (65.0 vs.\ 63.9 for S2N),
+close to GLASS and S2N on \textsc{hpo-neuro} and \textsc{em-user}, and below them on
+\textsc{ppi-bp}.
+
+The \textsc{em-user} test set has 49 subgraphs, so one subgraph is worth two points of
+micro-F1, and differences of a few points there are within the seed noise.
+We also found that the released GLASS code reports, among the epochs that tie on validation
+score, the one with the best test score (\cref{app:protocol}); with the first tied epoch, as in
+our protocol, its \textsc{em-user} run drops by about two points.\note{Decide with the advisors
+whether this belongs in the paper.}
+
+\subsection{Ablation: do the copies help?}
+
+\begin{table}[t]
+\caption{Test micro-F1 (\%) with and without copies. ``No copies'' runs the same two-color
+model on $G$, with an edge inside if both ends are in a common subgraph; both rows are tuned by
+the same kind of search.}
+\label{tab:ablation}
+\centering
+\small
+\setlength{\tabcolsep}{3pt}
+\begin{tabular}{lcccc}
+\toprule
+ & ppi-bp & hpo-metab & hpo-neuro & em-user \\
+\midrule
+No copies & 55.3{\scriptsize$\pm$0.9} & 60.5{\scriptsize$\pm$2.8} & 64.6{\scriptsize$\pm$0.7} & 82.9{\scriptsize$\pm$7.3} \\
+Copies    & 60.6{\scriptsize$\pm$2.3} & 65.0{\scriptsize$\pm$2.1} & 67.6{\scriptsize$\pm$1.1} & 87.6{\scriptsize$\pm$2.5} \\
+\midrule
+Gain      & +5.3 & +4.5 & +3.0 & +4.7 \\
+\bottomrule
+\end{tabular}
+\end{table}
+
+Without copies, a node shared by two subgraphs has one embedding, and an edge between two
+members of different subgraphs must get a single color. \Cref{tab:ablation} compares the model
+on $G$ with an inside/outside coloring against the model on $\Gc$. The copies improve all four
+real datasets by 3.0 to 5.3 points, and on \textsc{em-user} they also cut the standard deviation
+from 7.3 to 2.5.\note{The two rows were not selected by an identical protocol (see the note in
+Setup); rerun the no-copies row under the final protocol. Add the synthetic datasets.}
+
+\section{Limitations}
+\label{sec:limitations}
+
+The factored computation covers sum, mean and GCN-normalized aggregation but not attention.
+The number of nodes in $\Gc$ grows with $\sum_i|V_i|$, which is small on these benchmarks but
+can be large when subgraphs are big and heavily overlapping. Outside neighbors are counted once
+per copy, which weights shared outside nodes more than unshared ones. Finally, as in all prior
+work, the setting is transductive; new subgraphs require adding their copies to $\Gc$.
+\note{Add runtime and memory against GLASS and S2N.}
+
+\section{Conclusion}
+\label{sec:conclusion}
+
+Copying each node once per subgraph that contains it makes the inside/outside distinction exact
+for every subgraph at the same time. A two-relation GNN on the copied graph, computed without
+building it, matches or exceeds strong node-level baselines on most of the standard benchmarks
+and is best on \textsc{hpo-metab} and \textsc{density}.
+
+\section*{Software and Data}
+Code will be released at an anonymous link with the submission.\note{Anonymous repository link.}
+
+\section*{Impact Statement}
+This paper presents work whose goal is to advance the field of Machine Learning. There are many
+potential societal consequences of our work, none which we feel must be specifically
+highlighted here.
+
+\bibliography{refs}
+\bibliographystyle{icml2026}
+
+\newpage
+\appendix
+\onecolumn
+
+\section{Hyperparameter Search}
+\label{app:hpo}
+
+\Cref{tab:space} lists the search space. Batch size is a multiple of GLASS's batch size for the
+dataset. The search ran 160 trials on each real dataset (80 on \textsc{hpo-neuro}) and 300 on each
+synthetic dataset, with median pruning on the first seed.\note{Check trial counts against the
+final runs; add the chosen configuration of each dataset.}
+
+\begin{table}[h]
+\caption{Search space.}
+\label{tab:space}
+\centering
+\small
+\begin{tabular}{ll}
+\toprule
+Hyperparameter & Values \\
+\midrule
+Aggregation & sum, mean, GCN \\
+Pooling & mean, sum, max, size-normalized sum, gated attention, multi-statistic \\
+Hidden size & \{32, 64, 128, 256\} (real), \{8, 16, 32, 64, 128\} (synthetic) \\
+Layers & 1--3 \\
+Learning rate & $10^{-4}$--$10^{-2}$ (log scale) \\
+Message dropout, input dropout & 0--0.6, step 0.1 \\
+Batch size & $\times 0.5$, $\times 1$, $\times 2$ GLASS's \\
+Weight decay & 0, $10^{-5}$, $10^{-4}$, $10^{-3}$ \\
+Normalization & GraphNorm, batch, layer, none \\
+Jumping knowledge & yes, no \\
+Classifier & linear, MLP with 64 hidden units \\
+\bottomrule
+\end{tabular}
+\end{table}
+
+\section{Evaluation Protocol}
+\label{app:protocol}
+
+We pick the epoch with the best validation micro-F1 and break ties by the lower validation loss.
+The released GLASS evaluation reports the best test score among the epochs that tie on
+validation. Replaying our reproduction logs of GLASS with the first tied epoch instead changes
+\textsc{em-user} from 88.2 to 86.1 and \textsc{ppi-bp} from 61.3 to 60.8; the other datasets
+change by less than one point, except \textsc{component} (100 to 97.6) and \textsc{coreness}
+(83.1 to 80.5).\note{Verify these numbers and the code line before including.}
+
+\end{document}

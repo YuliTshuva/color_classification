@@ -1,0 +1,8 @@
+dataset,chosen,cv_mean,paper_cv_mean,paper_test,test_mean,test_std,seeds_from
+hpo_neuro,search_65,83.8,83.03,67.57,67.64,0.76,this run
+hpo_metab,search_156,87.85,87.48,64.98,65.32,2.28,this run
+em_user,grid_glass__gcn__mean__h128,80.73,75.27,87.55,84.69,5.38,earlier run
+ppi_bp,search_280,60.4,59.57,60.63,60.88,2.65,this run
+coreness,paper,90.34,90.34,83.27,83.27,5.41,earlier run
+density,paper,99.47,99.47,98.26,98.26,1.39,earlier run
+cut_ratio,paper,97.31,97.31,91.43,91.43,4.5,earlier run

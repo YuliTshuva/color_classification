@@ -33,8 +33,8 @@ COLORING_CHOICES = ["I_O", "Icopy_Iplain_O", "I_O_C"]
 _space, _trial_hps, _build_colored = rh.space, rh.trial_hps, rh.build_colored_relations
 
 
-def space(name):
-    d = _space(name)
+def space(name, setup="colors"):
+    d = _space(name, setup)
     d["aggregation"] = Cat([a for a in rh.AGGREGATIONS if a != "attention"])
     d["coloring"] = Cat(COLORING_CHOICES)
     return d

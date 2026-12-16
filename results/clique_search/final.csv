@@ -1,0 +1,8 @@
+dataset,trials,base_cv,base_fresh,base_test,base_test_std,best_trial,best_cv,mode,gate_lr_mult,gate_shared,ft_lr_factor,best_fresh,fresh_diff,fresh_diff_se,adopt,best_test,best_test_std,test_gates_by_layer
+hpo_neuro,50,83.62,83.3,67.68,0.88,48,84.02,finetune,9.276971897814727,True,0.9713776645909592,83.69,0.39,0.08,True,67.36,0.99,0.016
+em_user,53,82.18,80.54,88.37,4.31,44,83.82,scratch,19.657318641839243,False,,82.18,1.64,0.99,True,85.51,4.66,0.558 0.010
+hpo_metab,81,87.39,87.53,65.62,1.87,33,88.87,scratch,99.46250825694712,True,,88.15,0.62,0.53,True,59.11,1.52,29.620
+density,63,99.47,99.74,97.62,2.62,1,100.0,scratch,10.0,False,,99.47,-0.26,0.26,False,97.78,2.5,0.279 -1.243
+cut_ratio,50,98.38,98.12,89.68,3.2,18,97.85,scratch,54.04161030914781,True,,97.06,-1.06,0.98,False,88.73,2.53,0.374 0.374
+coreness,100,90.96,90.68,86.73,6.3,4,91.27,scratch,70.98936257405903,True,,90.68,0.0,0.64,False,86.0,5.29,-0.201
+ppi_bp,100,61.59,60.51,62.89,1.83,4,61.87,scratch,70.98936257405903,True,,60.55,0.04,0.78,False,63.58,1.66,0.024

@@ -555,17 +555,22 @@ class RGCN(nn.Module):
             sum_relations=(),
             norm=None,
             jk=False,
-            msg_dropout=0.0
+            msg_dropout=0.0,
+            residual=False
     ):
         """
         norm: None, "batch", "layer" or "graph" - a normalization after every layer (GLASS uses graph).
         jk: return every layer's output concatenated (jumping knowledge, GLASS's default), normalized
             as one; the output size is then out_dim plus hidden_dim per extra layer (self.out_dim).
         msg_dropout: dropout on each layer's aggregated messages (GLASS's dropout inside its conv).
+        residual: add each layer's input to its output when the sizes match (every layer but the
+            first, unless in_dim equals hidden_dim), so deep stacks keep the earlier features.
         """
         super().__init__()
         self.dropout = dropout
         self.jk = jk
+        self.residual = residual
+        self.linear = False  # True: no norm, activation or dropout between the layers (SGC)
 
         dims = [in_dim] + [hidden_dim] * (num_layers - 1) + [out_dim]
         self.out_dim = sum(dims[1:]) if jk else out_dim
@@ -582,9 +587,12 @@ class RGCN(nn.Module):
     def forward(self, x, edge_index, edge_type, edge_weight=None):
         xs = []
         for i, layer in enumerate(self.layers):
-            x = layer(x, edge_index, edge_type, edge_weight)
+            out = layer(x, edge_index, edge_type, edge_weight)
+            x = out + x if self.residual and out.shape == x.shape else out
             xs.append(x)
             last = i == len(self.layers) - 1
+            if self.linear and not last:
+                continue
             if self.norms is not None and not (last and self.jk):
                 x = self.norms[i](x)
             if not last:  # activation on all but last

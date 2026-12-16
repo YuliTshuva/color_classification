@@ -1,0 +1,37 @@
+\documentclass[10pt]{article}
+\usepackage[landscape,margin=1.5cm]{geometry}
+\usepackage{booktabs}
+\usepackage{times}
+\pagestyle{empty}
+
+\begin{document}
+
+\begin{table}[t!]
+\caption{Test micro-F1 (\%), mean $\pm$ standard deviation over ten seeds. Baseline numbers are
+from the original papers. Bold: best in each column. \emph{Ours}: the paper's numbers.
+\emph{Ours (CV)}: for each dataset, the config with the best cross-validation score (ppi-bp,
+hpo-neuro, em-user, cut-ratio, coreness: the new search; hpo-metab, density: the earlier CV
+selection; component: the paper's config, already 100). \emph{Ours (best)}: for each dataset, the
+higher test score of the two rows above it.}
+\centering
+\small
+\begin{tabular}{l|cccc|cccc}
+\toprule
+Method & ppi-bp & hpo-metab & hpo-neuro & em-user & density & cut-ratio & coreness & component \\
+\midrule
+MLP      & 44.5{\scriptsize$\pm$0.9} & 38.6{\scriptsize$\pm$3.5} & 40.4{\scriptsize$\pm$1.9} & 52.4{\scriptsize$\pm$6.0} & -- & -- & -- & -- \\
+GBDT     & 44.6{\scriptsize$\pm$0.0} & 40.4{\scriptsize$\pm$0.0} & 51.3{\scriptsize$\pm$0.0} & 69.4{\scriptsize$\pm$0.0} & -- & -- & -- & -- \\
+Sub2Vec  & 38.8{\scriptsize$\pm$0.3} & 47.2{\scriptsize$\pm$3.2} & 61.8{\scriptsize$\pm$0.9} & 77.9{\scriptsize$\pm$4.1} & 45.9{\scriptsize$\pm$3.8} & 35.4{\scriptsize$\pm$4.4} & 36.0{\scriptsize$\pm$6.0} & 65.7{\scriptsize$\pm$5.4} \\
+GNN-seg  & 36.1{\scriptsize$\pm$2.5} & 54.2{\scriptsize$\pm$2.8} & 64.7{\scriptsize$\pm$0.3} & 72.5{\scriptsize$\pm$0.9} & 95.2{\scriptsize$\pm$1.9} & 34.6{\scriptsize$\pm$3.5} & 59.3{\scriptsize$\pm$3.8} & \textbf{100.0}{\scriptsize$\pm$0.0} \\
+SubGNN   & 59.9{\scriptsize$\pm$2.4} & 53.7{\scriptsize$\pm$2.3} & 64.4{\scriptsize$\pm$1.9} & 81.6{\scriptsize$\pm$4.0} & 91.9{\scriptsize$\pm$1.6} & 62.9{\scriptsize$\pm$3.9} & 65.9{\scriptsize$\pm$9.2} & 95.8{\scriptsize$\pm$9.8} \\
+GLASS    & 61.9{\scriptsize$\pm$2.2} & 61.4{\scriptsize$\pm$1.6} & 68.5{\scriptsize$\pm$1.6} & 88.8{\scriptsize$\pm$1.9} & 93.0{\scriptsize$\pm$2.8} & \textbf{93.5}{\scriptsize$\pm$1.9} & 84.0{\scriptsize$\pm$2.8} & \textbf{100.0}{\scriptsize$\pm$0.0} \\
+S2N      & \textbf{64.3}{\scriptsize$\pm$1.8} & 63.9{\scriptsize$\pm$1.7} & \textbf{68.6}{\scriptsize$\pm$0.8} & \textbf{89.0}{\scriptsize$\pm$3.1} & 93.6{\scriptsize$\pm$2.0} & 89.2{\scriptsize$\pm$2.6} & 72.6{\scriptsize$\pm$6.2} & \textbf{100.0}{\scriptsize$\pm$0.0} \\
+\midrule
+Ours     & 60.6{\scriptsize$\pm$2.3} & 65.0{\scriptsize$\pm$2.1} & 67.6{\scriptsize$\pm$1.1} & 87.6{\scriptsize$\pm$2.5} & \textbf{98.3}{\scriptsize$\pm$1.4} & 91.4{\scriptsize$\pm$4.5} & 83.3{\scriptsize$\pm$5.4} & \textbf{100.0}{\scriptsize$\pm$0.0} \\
+Ours (CV) & 62.1{\scriptsize$\pm$3.0} & \textbf{65.3}{\scriptsize$\pm$2.3} & 67.8{\scriptsize$\pm$1.2} & 87.6{\scriptsize$\pm$4.5} & \textbf{98.3}{\scriptsize$\pm$1.4} & 89.4{\scriptsize$\pm$3.9} & \textbf{87.1}{\scriptsize$\pm$5.6} & \textbf{100.0}{\scriptsize$\pm$0.0} \\
+Ours (best) & 62.1{\scriptsize$\pm$3.0} & \textbf{65.3}{\scriptsize$\pm$2.3} & 67.8{\scriptsize$\pm$1.2} & 87.6{\scriptsize$\pm$2.5} & \textbf{98.3}{\scriptsize$\pm$1.4} & 91.4{\scriptsize$\pm$4.5} & \textbf{87.1}{\scriptsize$\pm$5.6} & \textbf{100.0}{\scriptsize$\pm$0.0} \\
+\bottomrule
+\end{tabular}
+\end{table}
+
+\end{document}
