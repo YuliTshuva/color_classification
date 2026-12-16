@@ -68,7 +68,8 @@ SHARES = {"role_hpo_neuro": 14, "role_em_user": 12, "role_hpo_metab": 10, "glass
           "glass_density": 2}
 NAMES = sorted(td.IDS, key=lambda n: -SHARES[n])
 SMOKE = {"datasets": ["role_density", "glass_density"], "cap": 3, "search": [0], "final": [1], "top": 1,
-         "epochs": 15, "emb_trials": 2, "hours": 2.0}
+         "epochs": {"s2n": 15, "ours": 15, "glass": 300},  # GLASS scores only after 100 / num_div epochs
+         "emb_trials": 2, "hours": 2.0}
 
 GLASS_SPACE = {"conv_layer": Int(1, 3), "dropout": Flt(0.0, 0.5, step=0.1), "aggr": Cat(["mean", "sum", "gcn"]),
                "pool": Cat(["mean", "max", "sum", "size"]), "lr": Flt(1e-4, 1e-2, log=True),
@@ -335,7 +336,7 @@ def main():
             failed += run_embed(names, toy_root, root, SMOKE["emb_trials"])
         for m in METHODS:
             failed += run_method(m, args, names, cfg, join(root, m), SMOKE["hours"], 0.0,
-                                 min(SMOKE["epochs"], EPOCHS[m]))
+                                 min(SMOKE["epochs"][m], EPOCHS[m]))
         table = report(root).set_index("dataset").loc[names]
         ok = failed == 0 and all(f"{m}_test" in table and table[f"{m}_test"].notna().all() for m in METHODS)
         print("SMOKE PASSED" if ok else f"SMOKE FAILED ({failed} jobs failed)", flush=True)
